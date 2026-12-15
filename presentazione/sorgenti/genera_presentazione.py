@@ -144,7 +144,7 @@ def pagina():
     <h2 data-r>Fassi ha la storia più lunga, <em>ma la racconta poco.</em></h2>
     <p class="lead" data-r>Fra le gelaterie storiche italiane Fassi è la più antica: ha aperto nel 1880, prima di Pepino, Giolitti, Vivoli e La Romana. Gli altri però hanno fatto della loro storia un marchio. Fassi non ancora.</p>
     <ol class="anni" data-r aria-label="Anni di attività al 2026">{anni}</ol>
-    <ul class="freni">{freni}</ul>
+    <ul class="freni" data-avvolgi="b .5">{freni}</ul>
     <p class="nota">Dati al 15 dicembre 2026, da sito, Google, Instagram e Libreria inserzioni di Meta.</p>
   </div>
 </section>
@@ -154,7 +154,7 @@ def pagina():
     <p class="lab" data-r>Come sono cresciuti gli altri</p>
     <h2 data-r>Sono partiti tutti da una bottega. <em>Poi hanno trovato un metodo.</em></h2>
     <p class="lead" data-r>Venchi, La Romana, Giolitti e Pepino nascono, come Fassi, da una bottega storica. Hanno cominciato a crescere quando hanno curato anche il marchio, con un prodotto simbolo, negozi progettati e un modo di lavorare che si ripete uguale.</p>
-    <div class="altri" data-avvolgi="b .4">{"".join(altri)}</div>
+    <div class="altri">{"".join(altri)}</div>
     <div class="vetrine">
       <div class="vetrine__top"><h3 data-r>E i loro siti? Eccoli.</h3><div class="frecce"><button type="button" data-v="-1" aria-label="Precedente">&larr;</button><button type="button" data-v="1" aria-label="Successivo">&rarr;</button></div></div>
       <div class="rullo" tabindex="0" aria-label="Le home dei competitor">{vetrine}</div>

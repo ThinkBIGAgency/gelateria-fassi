@@ -53,6 +53,8 @@ h2 em{font-style:italic;color:var(--bordeaux)}
 h3{font:600 clamp(24px,2.2vw,32px)/1.15 var(--serif);color:var(--dark)}
 .nota{margin-top:28px;font-size:16px;color:var(--ink2);max-width:70ch}
 .scuro{background:var(--dark);color:var(--crema)}
+/* «Gli altri»: la sezione intera (con il fondo) sta sopra il nastro, che le passa dietro e riappare sotto: le card restano leggibili */
+#altri{position:relative;z-index:4}
 .scuro h2,.scuro h3{color:var(--crema)}
 .scuro h2 em,.bord h2 em{color:#F59A4B}
 .scuro .lab,.scuro .nota{color:rgba(243,235,221,.7)}
