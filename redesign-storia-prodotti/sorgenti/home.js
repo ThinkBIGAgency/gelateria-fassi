@@ -58,9 +58,9 @@
     stampa();
 
     mat = new THREE.MeshPhysicalMaterial({
-      color: ARANCIO, map: tex, roughness: .2, metalness: 0,
-      sheen: .55, sheenRoughness: .3, sheenColor: new THREE.Color(0xff9a4a),
-      clearcoat: .5, clearcoatRoughness: .18, anisotropy: .9, side: THREE.DoubleSide
+      color: ARANCIO, map: tex, roughness: .6, metalness: 0,
+      sheen: .4, sheenRoughness: .6, sheenColor: new THREE.Color(0xff9a4a),
+      clearcoat: .12, clearcoatRoughness: .45, anisotropy: .45, side: THREE.DoubleSide
     });
     /* la scritta solo sul diritto: sul rovescio il raso è liscio e un po' più scuro */
     mat.onBeforeCompile = function (s) {
@@ -105,7 +105,7 @@
   function costruisci() {
     W = d.documentElement.clientWidth; H = w.innerHeight;
     var stretto = W < 700;
-    L = stretto ? Math.max(42, W * .12) : Math.max(58, Math.min(118, W * .07));
+    L = stretto ? Math.max(54, W * .15) : Math.max(76, Math.min(158, W * .095));
     /* sul telefono le curve stanno fuori dallo schermo: nella colonna stretta si vedono solo i passaggi */
     var A = W * (stretto ? .58 : .47), AZ = Math.min(360, W * .3);
     /* incroci: y nella pagina e tipo, ordinati e alternati */
