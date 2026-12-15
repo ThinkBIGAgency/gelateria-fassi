@@ -115,7 +115,7 @@ def pagina():
         extra = ('<div class="venchi" aria-label="Ricavi Venchi: circa 1,5 milioni nel 1998, 280 milioni nel 2025">'
                  '<div><span>1998</span><span><i style="--w:.54%"></i> circa 1,5 milioni €</span></div>'
                  '<div><span>2025</span><span><i style="--w:100%"></i></span></div><div><span></span><span>280 milioni €, oltre 220 negozi</span></div></div>') if ven else ""
-        altri.append('<article class="altro" data-r style="--d:%.2fs"><h3>%s</h3><p class="chi">%s</p>%s<p>%s</p><p class="leva"><span>La leva.</span> %s</p></article>'
+        altri.append('<article class="altro" data-r style="--d:%.2fs"><h3>%s</h3><p class="chi">%s</p>%s<p>%s</p><p class="leva"><span>Cosa ha funzionato:</span> %s</p></article>'
                      % (i % 2 * .1, E(n), E(d), extra, E(t), E(l)))
     vetrine = "".join('<figure>%s<figcaption><b>%s.</b> %s</figcaption></figure>' % (img(schermata(f), "La home di " + n), E(n), E(c)) for f, n, c in VETRINE)
     forti = "".join('<li data-r><div><h3>%s</h3><p>%s</p></div></li>' % (E(a), E(b)) for a, b in FORTI)
@@ -141,8 +141,8 @@ def pagina():
 <section class="sez" id="punto">
   <div class="in">
     <p class="lab" data-r>Il punto</p>
-    <h2 data-r>La storia più forte. <em>Raccontata meno di tutti.</em></h2>
-    <p class="lead" data-r>Fra i marchi storici del gelato italiano Fassi è il più antico: nasce nel 1880, prima di Pepino, Giolitti, Vivoli e La Romana. Chi è cresciuto però ha fatto una cosa che Fassi non ha ancora fatto: ha trasformato la storia in un marchio.</p>
+    <h2 data-r>Fassi ha la storia più lunga, <em>ma la racconta poco.</em></h2>
+    <p class="lead" data-r>Fra le gelaterie storiche italiane Fassi è la più antica: ha aperto nel 1880, prima di Pepino, Giolitti, Vivoli e La Romana. Gli altri però hanno fatto della loro storia un marchio. Fassi non ancora.</p>
     <ol class="anni" data-r aria-label="Anni di attività al 2026">{anni}</ol>
     <ul class="freni">{freni}</ul>
     <p class="nota">Dati al 15 dicembre 2026, da sito, Google, Instagram e Libreria inserzioni di Meta.</p>
@@ -152,13 +152,13 @@ def pagina():
 <section class="sez scuro" id="altri">
   <div class="in">
     <p class="lab" data-r>Come sono cresciuti gli altri</p>
-    <h2 data-r>Stessa partenza: una bottega e una data. <em>Poi un metodo.</em></h2>
-    <p class="lead" data-r>Venchi, La Romana, Giolitti e Pepino vengono da una bottega storica come Fassi. Sono cresciuti quando hanno lavorato anche sul marchio: un simbolo riconoscibile, negozi progettati, un modo di fare che si ripete.</p>
+    <h2 data-r>Sono partiti tutti da una bottega. <em>Poi hanno trovato un metodo.</em></h2>
+    <p class="lead" data-r>Venchi, La Romana, Giolitti e Pepino nascono, come Fassi, da una bottega storica. Hanno cominciato a crescere quando hanno curato anche il marchio, con un prodotto simbolo, negozi progettati e un modo di lavorare che si ripete uguale.</p>
     <div class="altri" data-avvolgi="b .4">{"".join(altri)}</div>
     <div class="vetrine">
-      <div class="vetrine__top"><h3 data-r>E i loro siti? Guardali.</h3><div class="frecce"><button type="button" data-v="-1" aria-label="Precedente">&larr;</button><button type="button" data-v="1" aria-label="Successivo">&rarr;</button></div></div>
+      <div class="vetrine__top"><h3 data-r>E i loro siti? Eccoli.</h3><div class="frecce"><button type="button" data-v="-1" aria-label="Precedente">&larr;</button><button type="button" data-v="1" aria-label="Successivo">&rarr;</button></div></div>
       <div class="rullo" tabindex="0" aria-label="Le home dei competitor">{vetrine}</div>
-      <p class="verdetto" data-r>Nessuno ha un sito memorabile. La crescita non l'ha fatta la vetrina: l'ha fatta il metodo.</p>
+      <p class="verdetto" data-r>Sono siti nella media, qualcuno anche meno. Non è la vetrina che li ha fatti crescere, è il metodo.</p>
     </div>
   </div>
 </section>
@@ -168,8 +168,8 @@ def pagina():
     <figure class="diff__pic" data-r data-avvolgi="f .5">{img(imp, "La vecchia impastatrice esposta nel salone del Palazzo del Freddo")}<figcaption>La vecchia impastatrice, nel salone del Palazzo del Freddo.</figcaption></figure>
     <div>
       <p class="lab" data-r>La differenza di Fassi</p>
-      <h2 data-r>Quello che gli altri <em>non hanno.</em></h2>
-      <p class="lead" data-r>Fassi non deve copiare nessuno. Ha già quattro cose che non si comprano e non si imitano.</p>
+      <h2 data-r>Cosa ha Fassi <em>che gli altri non hanno</em></h2>
+      <p class="lead" data-r>Non serve copiare nessuno. Fassi ha già quattro cose che gli altri non possono comprare né imitare.</p>
       <ul class="forti">{forti}</ul>
     </div>
   </div>
@@ -184,18 +184,18 @@ def pagina():
   <div class="in">
     <p class="lab" data-r>Il posizionamento</p>
     <p class="pos__frase" data-r>Non la gelateria più antica. <em>Quella dove si torna.</em></p>
-    <p class="lead" data-r>Fassi non deve vincere la gara dei primati, che altri contestano. Deve essere il posto dove si torna e dove si porta qualcuno per la prima volta.</p>
+    <p class="lead" data-r>Sui primati c'è sempre qualcuno che li contesta, e non conviene inseguirli. Conviene essere il posto dove si torna, e dove si porta qualcuno per la prima volta.</p>
     <div class="sedi">
-      <article data-r><h3>Il Palazzo del Freddo</h3><p class="chi">Via Principe Eugenio, vicino a Termini</p><p>Il posto dove il gelato si vive: il salone, il laboratorio, il tour. Chi entra, anche solo per un cono, vive un pezzo di storia.</p></article>
-      <article data-r style="--d:.1s"><h3>Via Piave</h3><p class="chi">Angolo Piazza Fiume</p><p>Il posto dove si porta a casa, insieme alla sua storia. È erede della «Grande gelateria elettrica siciliana» che Giovanni aprì in questa via.</p></article>
+      <article data-r><h3>Il Palazzo del Freddo</h3><p class="chi">Via Principe Eugenio, vicino a Termini</p><p>Qui il gelato si vive: il salone, il laboratorio, il tour. Anche chi entra solo per un cono si porta via un pezzo di storia.</p></article>
+      <article data-r style="--d:.1s"><h3>Via Piave</h3><p class="chi">Angolo Piazza Fiume</p><p>Qui il gelato si porta a casa, con la sua storia. In questa via Giovanni aprì la «Grande gelateria elettrica siciliana», e il negozio di oggi ne è l'erede.</p></article>
     </div>
     <div class="pubblico"><h3 data-r>A chi parliamo</h3><ul class="pers">{pers}</ul></div>
     <div class="kit">
       <figure class="kit__pic" data-r data-avvolgi="b .5">{img(tele, "Manifesto d'epoca del Telegelato Giuseppina, Palazzo del Freddo")}</figure>
       <div>
         <p class="lab" data-r>Perché è replicabile</p>
-        <h2 data-r>Un concept in cinque elementi. <em>Si porta ovunque.</em></h2>
-        <p class="lead" data-r>Il Palazzo è già un concept: il nome è un'immagine. Ne ricaviamo cinque elementi, ciascuno con il suo valore, e li raccogliamo in un manuale unico di materiali, colori, luci, divise e confezioni. Si prova prima in via Piave; poi ogni nuovo punto vendita parte da lì, come fanno Venchi e La Romana.</p>
+        <h2 data-r>Cinque elementi <em>che si portano ovunque</em></h2>
+        <p class="lead" data-r>Il Palazzo è già un concept, basta il nome per vederlo. Da lì ricaviamo cinque elementi, ognuno legato a un valore, e li mettiamo in un manuale unico con materiali, colori, luci, divise e confezioni. Lo proviamo prima in via Piave; poi ogni nuovo punto vendita parte da quel manuale, come succede da Venchi e da La Romana.</p>
         <ul class="cinque" data-r>{cinque}</ul>
       </div>
     </div>
@@ -206,7 +206,7 @@ def pagina():
   <p class="lab" data-r>Il payoff</p>
   <p class="pay__big" data-r><span>Il solito,</span><span>dal 1880.</span></p>
   <p class="pay__spiega" data-r>«Il solito» è la tradizione: le stesse ricette, gli stessi gesti, lo stesso palazzo, da cinque generazioni.</p>
-  <p data-r>Mentre gli altri inseguono la novità, Fassi rivendica la continuità: Sanpietrino, Caterinetta e Telegelato si fanno come allora. «Dal 1880» dà la misura di questa storia senza primati da dimostrare, e fa sì che la frase possa firmarla solo Fassi. Prende il posto dei tre payoff di oggi.</p>
+  <p data-r>Mentre gli altri inseguono la novità, Fassi tiene il filo: Sanpietrino, Caterinetta e Telegelato si fanno ancora come allora. «Dal 1880» dice da quanto tempo, senza bisogno di primati, ed è una frase che può firmare solo Fassi. Sostituisce i tre payoff usati oggi.</p>
   <div class="tre">
     <article data-r><p class="lab">Contro</p><h3>Il gusto del momento</h3><p>Dura una stagione e a chi lo ha mangiato lascia poco. Per Fassi il gelato non è moda, ma tradizione.</p></article>
     <article data-r style="--d:.08s"><p class="lab">Per</p><h3>Un gusto che passa di mano</h3><p>Quasi nessuno ha scelto da solo il suo gusto di sempre: c'è stato un padre, una nonna, un'amica.</p></article>
@@ -216,7 +216,7 @@ def pagina():
     <figure data-r data-avvolgi="f .5">{img(copp, "Una coppetta di gelato Fassi con la scritta «dove il gelato è tradizione»")}</figure>
     <div>
       <h3 data-r>La tradizione viaggia</h3>
-      <p data-r style="margin-top:12px">Ogni nuovo negozio porta con sé le stesse ricette e la stessa storia. Per questo la frase regge la crescita: dove apre Fassi, a Roma o lontano, arriva il solito, dal 1880.</p>
+      <p data-r style="margin-top:12px">Ogni nuovo negozio si porta dietro le stesse ricette e la stessa storia. Per questo la frase funziona anche quando Fassi cresce: che apra a Roma o lontano, quello che arriva è il solito, dal 1880.</p>
       <form class="card" data-cartoncino data-r>
         <h3>La tua storia con Fassi</h3>
         <label><span>Dal</span><input name="dal" placeholder="1974" inputmode="numeric" maxlength="4" autocomplete="off"></label>
@@ -232,9 +232,9 @@ def pagina():
   <div class="in">
     <p class="lab" data-r>Come lo faremmo noi</p>
     <h2 data-r>Tre passi, <em>in quest'ordine.</em></h2>
-    <p class="lead" data-r>Non proponiamo di copiare Venchi. Famiglia, ricette e prezzo onesto restano fermi; attorno costruiamo esperienza, design e processi.</p>
+    <p class="lead" data-r>Non si tratta di copiare Venchi. Famiglia, ricette e prezzo onesto non si toccano; quello che costruiamo intorno sono l'esperienza, il design e i processi.</p>
     <div class="passi" data-avvolgi="b .3">{passi}</div>
-    <p class="ordine" data-r><b>L'ordine conta.</b> Prima il gusto, poi l'esperienza in sede, infine la pubblicità. Una campagna sulla qualità, se il gelato delude, porta altre recensioni negative.</p>
+    <p class="ordine" data-r><b>L'ordine conta.</b> Prima si sistema il gusto, poi l'esperienza nelle sedi, e solo alla fine si fa pubblicità. Se il gelato delude, una campagna sulla qualità porta soltanto altre recensioni negative.</p>
   </div>
 </section>
 
