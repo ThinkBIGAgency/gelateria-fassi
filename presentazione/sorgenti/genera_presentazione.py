@@ -131,25 +131,25 @@ def pagina():
 
 <section class="ap">
   <p class="lab" data-r>Una proposta di Think BIG per Andrea Fassi</p>
-  <h1 data-r style="--d:.08s"><span class="w2">Gelateria</span><span data-avvolgi="b .45">Fassi</span></h1>
+  <h1 data-r style="--d:.08s"><span class="w2">Gelateria</span><span>Fassi</span></h1>
   <p class="ap__pay" data-r style="--d:.18s">Il solito,<br>dal 1880.</p>
-  <figure class="ap__pic" data-avvolgi="f .5">{img(fac, "La facciata del Palazzo del Freddo Giovanni Fassi, a Roma", ' fetchpriority="high"')}</figure>
+  <figure class="ap__pic" data-avvolgi="b .5">{img(fac, "La facciata del Palazzo del Freddo Giovanni Fassi, a Roma", ' fetchpriority="high"')}</figure>
   <p class="ap__sub" data-r>Come far crescere un marchio che ha già quello che non si può copiare.</p>
   <p class="ap__chi">Dicembre 2026</p>
 </section>
 
-<section class="sez" id="punto">
+<section class="sez" id="punto" data-avvolgi="f 0px">
   <div class="in">
     <p class="lab" data-r>Il punto</p>
     <h2 data-r>Fassi ha la storia più lunga, <em>ma la racconta poco.</em></h2>
     <p class="lead" data-r>Fra le gelaterie storiche italiane Fassi è la più antica: ha aperto nel 1880, prima di Pepino, Giolitti, Vivoli e La Romana. Gli altri però hanno fatto della loro storia un marchio. Fassi non ancora.</p>
     <ol class="anni" data-r aria-label="Anni di attività al 2026">{anni}</ol>
-    <ul class="freni" data-avvolgi="b .5">{freni}</ul>
+    <ul class="freni">{freni}</ul>
     <p class="nota">Dati al 15 dicembre 2026, da sito, Google, Instagram e Libreria inserzioni di Meta.</p>
   </div>
 </section>
 
-<section class="sez scuro" id="altri">
+<section class="sez scuro" id="altri" data-avvolgi="b 0px">
   <div class="in">
     <p class="lab" data-r>Come sono cresciuti gli altri</p>
     <h2 data-r>Sono partiti tutti da una bottega. <em>Poi hanno trovato un metodo.</em></h2>
@@ -163,9 +163,9 @@ def pagina():
   </div>
 </section>
 
-<section class="sez chiaro" id="differenza">
+<section class="sez chiaro" id="differenza" data-avvolgi="f 40px">
   <div class="in diff">
-    <figure class="diff__pic" data-r data-avvolgi="f .5">{img(imp, "La vecchia impastatrice esposta nel salone del Palazzo del Freddo")}<figcaption>La vecchia impastatrice, nel salone del Palazzo del Freddo.</figcaption></figure>
+    <figure class="diff__pic" data-r>{img(imp, "La vecchia impastatrice esposta nel salone del Palazzo del Freddo")}<figcaption>La vecchia impastatrice, nel salone del Palazzo del Freddo.</figcaption></figure>
     <div>
       <p class="lab" data-r>La differenza di Fassi</p>
       <h2 data-r>Cosa ha Fassi <em>che gli altri non hanno</em></h2>
@@ -180,7 +180,7 @@ def pagina():
   </div>
 </section>
 
-<section class="sez" id="posizionamento">
+<section class="sez" id="posizionamento" data-avvolgi="b 0px">
   <div class="in">
     <p class="lab" data-r>Il posizionamento</p>
     <p class="pos__frase" data-r>Non la gelateria più antica. <em>Quella dove si torna.</em></p>
@@ -191,7 +191,7 @@ def pagina():
     </div>
     <div class="pubblico"><h3 data-r>A chi parliamo</h3><ul class="pers">{pers}</ul></div>
     <div class="kit">
-      <figure class="kit__pic" data-r data-avvolgi="b .5">{img(tele, "Manifesto d'epoca del Telegelato Giuseppina, Palazzo del Freddo")}</figure>
+      <figure class="kit__pic" data-r>{img(tele, "Manifesto d'epoca del Telegelato Giuseppina, Palazzo del Freddo")}</figure>
       <div>
         <p class="lab" data-r>Perché è replicabile</p>
         <h2 data-r>Cinque elementi <em>che si portano ovunque</em></h2>
@@ -202,7 +202,7 @@ def pagina():
   </div>
 </section>
 
-<section class="sez bord pay" id="payoff">
+<section class="sez bord pay" id="payoff" data-avvolgi="f 0px">
   <p class="lab" data-r>Il payoff</p>
   <p class="pay__big" data-r><span>Il solito,</span><span>dal 1880.</span></p>
   <p class="pay__spiega" data-r>«Il solito» è la tradizione: le stesse ricette, gli stessi gesti, lo stesso palazzo, da cinque generazioni.</p>
@@ -213,7 +213,7 @@ def pagina():
     <article data-r style="--d:.16s"><p class="lab">Il gesto</p><h3>Passa il tuo solito</h3><p>Porta al Palazzo del Freddo qualcuno che non c'è mai stato e fagli assaggiare quello che prendi tu da sempre.</p></article>
   </div>
   <div class="ovunque">
-    <figure data-r data-avvolgi="f .5">{img(copp, "Una coppetta di gelato Fassi con la scritta «dove il gelato è tradizione»")}</figure>
+    <figure data-r>{img(copp, "Una coppetta di gelato Fassi con la scritta «dove il gelato è tradizione»")}</figure>
     <div>
       <h3 data-r>La tradizione viaggia</h3>
       <p data-r style="margin-top:12px">Ogni nuovo negozio si porta dietro le stesse ricette e la stessa storia. Per questo la frase funziona anche quando Fassi cresce: che apra a Roma o lontano, quello che arriva è il solito, dal 1880.</p>
@@ -228,17 +228,17 @@ def pagina():
   </div>
 </section>
 
-<section class="sez chiaro" id="percorso">
+<section class="sez chiaro" id="percorso" data-avvolgi="b 0px">
   <div class="in">
     <p class="lab" data-r>Come lo faremmo noi</p>
     <h2 data-r>Tre passi, <em>in quest'ordine.</em></h2>
     <p class="lead" data-r>Non si tratta di copiare Venchi. Famiglia, ricette e prezzo onesto non si toccano; quello che costruiamo intorno sono l'esperienza, il design e i processi.</p>
-    <div class="passi" data-avvolgi="b .3">{passi}</div>
+    <div class="passi">{passi}</div>
     <p class="ordine" data-r><b>L'ordine conta.</b> Prima si sistema il gusto, poi l'esperienza nelle sedi, e solo alla fine si fa pubblicità. Se il gelato delude, una campagna sulla qualità porta soltanto altre recensioni negative.</p>
   </div>
 </section>
 
-<section class="sez" id="proposta">
+<section class="sez" id="proposta" data-avvolgi="f 0px">
   <div class="in">
     <p class="lab" data-r>La proposta</p>
     <h2 data-r>Cosa facciamo, <em>fase per fase.</em></h2>
@@ -247,7 +247,7 @@ def pagina():
   </div>
 </section>
 
-<section class="fine scuro">
+<section class="fine scuro" data-avvolgi="b 0px">
   <p class="f1" data-r>Il solito, <em>dal 1880.</em></p>
   <p class="f2" data-r>Il prossimo capitolo lo scriviamo insieme.</p>
 </section>
@@ -280,7 +280,7 @@ d.querySelectorAll("main section[id]").forEach(function(s){so.observe(s);});})()
 {rd("presentazione.css")}
 </style>
 </head>
-<body>
+<body data-nastro="fisso" data-nastro-ampiezza=".6">
 {corpo}
 <script>{js}</script>
 <script>{rd("vendor", "three-r158.min.js")}</script>

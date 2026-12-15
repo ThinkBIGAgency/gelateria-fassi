@@ -13,12 +13,17 @@
   var d = document, w = window, THREE = w.THREE;
   var calmo = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var TESTO = 'GELATERIA FASSI';
+  /* data-nastro="fisso" sul body: il nastro è già tutto disteso, scorre con la pagina ma non avanza */
+  var FISSO = d.body ? d.body.getAttribute('data-nastro') === 'fisso' : false;
+  /* i testi: il nastro non ci passa mai sotto. Quelli dentro una card col fondo pieno sono già coperti dalla card */
+  var TESTI = 'h1,h2,h3,h4,p,li,figcaption,dl,table,label,.lab,.anni', PIENE = '.altro,.passo,.vuoto,.pers li,.card,.ordine,.top';
+  var cx = parseFloat(d.body && d.body.getAttribute('data-nastro-centro')) || 0, ca = parseFloat(d.body && d.body.getAttribute('data-nastro-ampiezza')) || 0;
   var ARANCIO = 0xEC6608, INCHIOSTRO = '#3a1a06';
 
   if (!THREE || !d.querySelector('[data-avvolgi]')) return;
 
   var W, H, L, D, PAD = 0, HC = 0, TOP0 = 0, FOV = 30, rd = [], env = [], scena, cam, nastro, geo, luce, ombra, mat, tex, texCanvas;
-  var PX = [], PY = [], PZ = [], NV = 0, lento = null, mostra = -1, sporco = true, testo = TESTO;
+  var CXX = 0, FOTO = [], PX = [], PY = [], PZ = [], AX = 1, AZZ = 1, NV = 0, lento = null, mostra = -1, sporco = true, testo = TESTO;
 
   function alto(v, h) { return /px$/.test(v) ? parseFloat(v) : h * parseFloat(v); }
   function rett(el) { var r = el.getBoundingClientRect(), y = w.scrollY; return { l: r.left, r: r.right, t: r.top + y, h: r.height }; }
@@ -35,7 +40,8 @@
       r.domElement.className = 'nastro ' + (k ? 'nastro--davanti' : 'nastro--dietro');
       r.domElement.setAttribute('aria-hidden', 'true');
       /* il canvas di dietro tiene solo z < 0, quello davanti solo z > 0 */
-      r.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0, 0, k ? 1 : -1), 0)];
+      /* col nastro fisso quello di dietro è tutto il nastro: davanti esce solo sopra le foto (vedi disegna) */
+      r.clippingPlanes = (FISSO && !k) ? [] : [new THREE.Plane(new THREE.Vector3(0, 0, k ? 1 : -1), 0)];
       rd.push(r);
       env.push(new THREE.PMREMGenerator(r).fromScene(stanza(), .04).texture);
     }
@@ -50,7 +56,7 @@
     scena.add(new THREE.HemisphereLight(0xfff4e6, 0x6a3a18, .35));
 
     /* foglio che riceve l'ombra del nastro sulla pagina (solo nel canvas davanti) */
-    ombra = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShadowMaterial({ opacity: .13 }));
+    ombra = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShadowMaterial({ opacity: FISSO ? .06 : .13 }));
     ombra.receiveShadow = true; scena.add(ombra);
 
     texCanvas = d.createElement('canvas'); texCanvas.width = 3072; texCanvas.height = 256;
@@ -113,7 +119,8 @@
     var stretto = W < 700;
     L = stretto ? Math.max(54, W * .15) : Math.max(76, Math.min(158, W * .095));
     /* sul telefono le curve stanno fuori dallo schermo: nella colonna stretta si vedono solo i passaggi */
-    var A = W * (stretto ? .58 : .47), AZ = Math.min(360, W * .3);
+    var A = W * (ca ? (stretto ? Math.max(ca, .68) : ca) : (stretto ? .58 : .47)), AZ = Math.min(360, W * .3), CX = stretto ? 0 : W * cx;
+    AX = A; AZZ = AZ; CXX = CX;
     /* incroci: y nella pagina e tipo, ordinati e alternati */
     var X = [];
     d.querySelectorAll('[data-avvolgi]').forEach(function (el) {
@@ -122,6 +129,7 @@
       X.push({ y: y, f: a[0][0] === 'f' });
     });
     X.sort(function (p, q) { return p.y - q.y; });
+    FOTO = [].filter.call(d.querySelectorAll('[data-avvolgi]'), function (el) { return /^f/.test(el.getAttribute('data-avvolgi').trim()); });
     var inc = [X[0]], i;
     for (i = 1; i < X.length; i++) {
       var u = inc[inc.length - 1];
@@ -131,7 +139,7 @@
     /* fase dell'elica: incrocio davanti = 2πk, dietro = 2πk + π; si parte di lato */
     var fasi = [];
     inc.forEach(function (c, k) { fasi.push(k ? fasi[k - 1] + Math.PI : (c.f ? 0 : Math.PI)); });
-    var y0 = inc[0].y - (inc.length > 1 ? (inc[1].y - inc[0].y) * .8 : 400), f0 = fasi[0] - Math.PI / 2;
+    var y0 = inc[0].y - (FISSO ? Math.min(H * .45, 380) : inc.length > 1 ? (inc[1].y - inc[0].y) * .8 : 400), f0 = fasi[0] - Math.PI / 2;
     var piede = d.querySelector('.foot'), yf = piede ? rett(piede).t - L : d.documentElement.scrollHeight;
     var ultimo = inc[inc.length - 1], yEnd = Math.max(ultimo.y + 200, yf), fEnd = fasi[fasi.length - 1] + Math.PI / 2;
     var Ys = [y0].concat(inc.map(function (c) { return c.y; })).concat([yEnd]);
@@ -143,28 +151,36 @@
       for (var j = 0; j < n; j++) {
         var f = j / n, ph = Fs[i] + (Fs[i + 1] - Fs[i]) * f;
         /* davanti il nastro resta quasi in piano e occupa poca altezza; la discesa la fa dietro ai contenuti */
-        var g = Math.cos(Fs[i]) > .99 ? Math.pow(f, 1.9) : (Math.cos(Fs[i + 1]) > .99 ? 1 - Math.pow(1 - f, 1.9) : f);
+        /* nastro fisso: piatto agli incroci (fasce orizzontali negli spazi fra le sezioni), la discesa la fa ai lati, fuori dai testi */
+        var g = FISSO ? Math.pow(f, 4) / (Math.pow(f, 4) + Math.pow(1 - f, 4)) : Math.cos(Fs[i]) > .99 ? Math.pow(f, 1.9) : (Math.cos(Fs[i + 1]) > .99 ? 1 - Math.pow(1 - f, 1.9) : f);
         var yy = Ys[i] + (Ys[i + 1] - Ys[i]) * g;
         /* il primo tratto entra da fuori schermo, con un arco largo: il nastro non parte tagliato */
         var ap = i === 0 ? A * (1 + 1.1 * Math.pow(1 - f, 2)) : A;
-        PX.push(ap * Math.sin(ph) + W * .015 * Math.sin(yy / 900)); PY.push(-yy); PZ.push(AZ * Math.cos(ph));
+        PX.push(CX + ap * Math.sin(ph) + W * .015 * Math.sin(yy / 900)); PY.push(-yy); PZ.push(AZ * Math.cos(ph));
       }
     }
-    PX.push(A * Math.sin(fEnd)); PY.push(-yEnd); PZ.push(AZ * Math.cos(fEnd));
+    PX.push(CX + A * Math.sin(fEnd)); PY.push(-yEnd); PZ.push(AZ * Math.cos(fEnd));
     nastro3d();
-    misura(); sporco = true;
+    misura(); if (FISSO) maschera(); sporco = true;
   }
 
   /* striscia: per ogni punto due vertici, larghi L lungo «su» tolta la componente lungo il nastro */
   function nastro3d() {
     var n = PX.length, pos = new Float32Array(n * 6), uv = new Float32Array(n * 4), idx = [], s = 0;
-    var up = new THREE.Vector3(.12, 1, .18).normalize(), T = new THREE.Vector3(), Wv = new THREE.Vector3();
+    var T = new THREE.Vector3(), Wv = new THREE.Vector3(), N = new THREE.Vector3(), Wp = new THREE.Vector3();
     for (var i = 0; i < n; i++) {
       var a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1);
       T.set(PX[b] - PX[a], PY[b] - PY[a], PZ[b] - PZ[a]).normalize();
       if (i) s += Math.hypot(PX[i] - PX[i - 1], PY[i] - PY[i - 1], PZ[i] - PZ[i - 1]);
-      /* «su» senza la componente lungo il nastro, poi ruotato piano attorno al nastro: il raso si torce come uno vero */
-      Wv.copy(up).addScaledVector(T, -up.dot(T)).normalize().applyAxisAngle(T, .6 * Math.sin(s / 620 + 1) + .25 * Math.sin(s / 260)).multiplyScalar(L / 2);
+      /* il raso aderisce al pacco: la faccia guarda verso chi legge, piegata quanto basta verso l'esterno dell'elica.
+         Così il nastro non si mette mai di taglio (niente strozzature) e si torce appena, come uno vero */
+      N.set((PX[i] - CXX) / (AX || 1) * .55, 0, 1 + Math.max(0, PZ[i]) / (AZZ || 1) * .2).normalize();
+      Wv.crossVectors(T, N);
+      if (Wv.lengthSq() < 1e-6) Wv.set(0, 1, 0);
+      Wv.normalize();
+      if (i && Wv.dot(Wp) < 0) Wv.negate();
+      Wp.copy(Wv);
+      Wv.applyAxisAngle(T, .18 * Math.sin(s / 540 + 1)).multiplyScalar(L / 2);
       pos.set([PX[i] + Wv.x, PY[i] + Wv.y, PZ[i] + Wv.z, PX[i] - Wv.x, PY[i] - Wv.y, PZ[i] - Wv.z], i * 6);
       var u = s / (L * 12);   /* la tessera è lunga 12 volte la larghezza: una scritta sola per tessera */
       uv.set([u, 1, u, 0], i * 4);
@@ -187,6 +203,35 @@
     rd.forEach(function (r) { r.setPixelRatio(dpr); r.setSize(W, HC); });
     D = (H / 2) / Math.tan(FOV * Math.PI / 360);
     cam.left = -W / 2; cam.right = W / 2; cam.top = HC / 2; cam.bottom = -HC / 2; cam.updateProjectionMatrix();
+  }
+
+  /* maschera: i blocchi di testo (uniti quando sono vicini, così non restano fettine di nastro fra un paragrafo e l'altro)
+     sono buchi nel nastro. È un SVG grande quanto la pagina, spostato col canvas */
+  var MH = 0;
+  function maschera() {
+    var main = d.getElementById('content'), R = [], P = 10, G = 90;
+    main.querySelectorAll(TESTI).forEach(function (el) {
+      if (el.closest(PIENE) || !el.offsetParent) return;
+      /* l'ingombro vero delle righe di testo, non del blocco (un titolo centrato non occupa tutta la larghezza) */
+      var rg = d.createRange(); rg.selectNodeContents(el);
+      var q = rg.getBoundingClientRect(), b = { l: q.left, r: q.right, t: q.top + w.scrollY, h: q.height };
+      if (b.h < 2 || b.r - b.l < 2) return;
+      R.push([b.l - P, b.t - P - TOP0, b.r + P, b.t + b.h + P - TOP0]);
+    });
+    for (var cambi = true; cambi;) {
+      cambi = false;
+      for (var i = 0; i < R.length && !cambi; i++) for (var j = i + 1; j < R.length; j++) {
+        var a = R[i], b = R[j];
+        if (a[0] < b[2] && b[0] < a[2] && a[1] < b[3] + G && b[1] < a[3] + G) {
+          R[i] = [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])]; R.splice(j, 1); cambi = true; break;
+        }
+      }
+    }
+    MH = main.offsetHeight;
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + MH + '"><path fill-rule="evenodd" fill="#fff" d="M0 0H' + W + 'V' + MH + 'H0Z' +
+      R.map(function (r) { return 'M' + Math.round(r[0]) + ' ' + Math.round(r[1]) + 'H' + Math.round(r[2]) + 'V' + Math.round(r[3]) + 'H' + Math.round(r[0]) + 'Z'; }).join('') + '"/></svg>';
+    var u = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+    rd.forEach(function (r) { var st = r.domElement.style; st.webkitMaskImage = st.maskImage = u; st.webkitMaskSize = st.maskSize = W + 'px ' + MH + 'px'; });
   }
 
   /* il capo cresce in modo continuo (fra un punto e l'altro) ed è tagliato in diagonale, come un nastro vero */
@@ -215,23 +260,36 @@
     /* all'apertura il nastro è già disteso nella hero, con il capo che si arriccia sotto il payoff, e avanza subito con lo scroll */
     var lim = -(lento + H * .8), lo = 0, hi = NV - 1;
     while (lo < hi) { var k = (lo + hi) >> 1; if (PY[k] > lim) lo = k + 1; else hi = k; }
-    var meta = calmo ? NV - 1 : lo;
+    var meta = (calmo || FISSO) ? NV - 1 : lo;
     mostra = meta;
     taglia(Math.min(NV - 1.001, Math.max(1, mostra)));
 
     /* il canvas copre da sy-PAD a sy+H+PAD nella pagina, senza uscire dal contenuto */
     var main = d.getElementById('content'), maxT = TOP0 + main.offsetHeight - HC;
     var top = Math.max(TOP0, Math.min(sy - PAD, maxT));
-    rd.forEach(function (r) { r.domElement.style.transform = 'translate3d(0,' + (top - TOP0) + 'px,0)'; });
+    rd.forEach(function (r) {
+      var st = r.domElement.style; st.transform = 'translate3d(0,' + (top - TOP0) + 'px,0)';
+      if (FISSO) st.webkitMaskPosition = st.maskPosition = '0 ' + (TOP0 - top) + 'px';
+    });
     var cy = -(top + HC / 2);
     cam.position.set(0, cy, D); cam.lookAt(0, cy, 0);
-    luce.position.set(-W * .25, cy + H * .5, 2600); luce.target.position.set(0, cy, 0);
+    luce.position.set(-W * .25, cy + H * (FISSO ? .15 : .5), 2600); luce.target.position.set(0, cy, 0);
     var sc = luce.shadow.camera, m = Math.max(W, HC) * .8;
     sc.left = -m; sc.right = m; sc.top = m; sc.bottom = -m; sc.near = 10; sc.far = 5000; sc.updateProjectionMatrix();
     ombra.position.set(0, cy, 1.5); ombra.scale.set(W * 1.4, HC * 1.4, 1);
 
     ombra.visible = false; scena.environment = env[0]; rd[0].render(scena, cam);
-    ombra.visible = true; scena.environment = env[1]; rd[1].render(scena, cam);
+    ombra.visible = true; scena.environment = env[1];
+    if (!FISSO) { rd[1].render(scena, cam); return; }
+    /* nastro fisso: davanti passa solo sopra le foto degli incroci «f»; altrove resta dietro e i testi si leggono sempre */
+    var r1 = rd[1]; r1.autoClear = false; r1.setScissorTest(false); r1.clear();
+    FOTO.forEach(function (el) {
+      var b = el.getBoundingClientRect(), y = b.top + sy - top;
+      if (y > HC || y + b.height < 0) return;
+      r1.setScissorTest(true); r1.setScissor(b.left, HC - y - b.height, b.width, b.height);
+      r1.render(scena, cam);
+    });
+    r1.setScissorTest(false);
   }
 
   /* ---------------------------------------------------------------- avvio */
