@@ -2,7 +2,7 @@
    Un solo nastro scende per tutta la pagina e avvolge gli elementi segnati con data-avvolgi:
    passa davanti (diritto arancio, con la scritta) e dietro (rovescio scuro, come nel logo).
    Due canvas fissi: uno sotto i contenuti, uno sopra. Il nastro si srotola mentre si scorre,
-   la scritta scorre con la pagina, la velocità dello scorrimento lo fa ondeggiare e girare.
+   la scritta scorre con la pagina, la velocità dello scorrimento lo fa ondeggiare e girare. Nessun movimento al passaggio del mouse né col tempo: solo allo scroll.
    data-avvolgi="f- .2 .5 | b .5 .85": passaggi, ognuno davanti/dietro (f/b, con «-» si vede il rovescio)
    e l'altezza d'ingresso e d'uscita, in frazioni dell'elemento o in px dal suo bordo alto. Con «riduci movimento» non ondeggia. */
 (function () {
@@ -92,7 +92,7 @@
   function disegna(dt) {
     if (!n) return;
     var sy = w.scrollY, v = Math.max(-80, Math.min(80, scrollV));
-    if (!calmo) t += dt;
+    if (!calmo) t = sy / 500;   /* il nastro si muove solo con lo scorrimento, non col tempo né col mouse */
     if (intro < 1) intro = Math.min(1, intro + dt / 2.2);
     pk += (pkT - pk) * Math.min(1, dt * 4);
     /* quanto nastro è srotolato: fino a poco sopra il fondo dello schermo */
@@ -186,8 +186,6 @@
     var rz; w.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { costruisci(); disegna(0); }, 100); });
     w.addEventListener('load', function () { costruisci(); });
     if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { costruisci(); });
-    w.addEventListener('pointermove', function (e) { px = e.clientX; py = e.clientY; pkT = 1; }, { passive: true });
-    d.documentElement.addEventListener('pointerleave', function () { pkT = 0; });
     var prima = performance.now();
     function giro(ora) {
       var dt = Math.min(.05, Math.max(0, (ora - prima) / 1000)); prima = ora;
