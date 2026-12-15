@@ -852,7 +852,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 /* Gelateria Fassi — home (esplorazione): il nastro del logo come vero nastro di raso, in 3D (three.js).
    Il nastro scende per la pagina avvolgendola come un pacco regalo: un'elica attorno ai contenuti.
    Davanti alla pagina (z > 0) lo disegna il canvas sopra i contenuti, dietro (z < 0) quello sotto:
-   così passa davvero davanti e dietro a titoli, foto e card. Ha FASSI stampato sul diritto.
+   così passa davvero davanti e dietro a titoli, foto e card. Ha GELATERIA FASSI stampato sul diritto.
    Si muove solo con lo scorrimento: «nasce» e avanza mentre si scorre (niente mouse, niente animazioni a tempo).
 
    data-avvolgi="f .5" | "b .5": l'elemento è un incrocio del nastro, davanti (f) o dietro (b),
@@ -863,7 +863,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   'use strict';
   var d = document, w = window, THREE = w.THREE;
   var calmo = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var TESTO = 'FASSI';
+  var TESTO = 'GELATERIA FASSI';
   var ARANCIO = 0xEC6608, INCHIOSTRO = '#3a1a06';
 
   if (!THREE || !d.querySelector('[data-avvolgi]')) return;
@@ -936,7 +936,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     return s;
   }
 
-  /* la stampa: FASSI ripetuto, con le cimosse ai bordi */
+  /* la stampa: GELATERIA FASSI ripetuto, con le cimosse ai bordi */
   function stampa() {
     var c = texCanvas.getContext('2d'), Wt = texCanvas.width, Ht = texCanvas.height;
     c.fillStyle = '#fff'; c.fillRect(0, 0, Wt, Ht);
@@ -944,9 +944,13 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     c.fillStyle = INCHIOSTRO; c.textAlign = 'center'; c.textBaseline = 'middle';
     var parole = testo.split('\n'), fs = Ht * .5;
     for (var i = 0; i < 2; i++) {
-      var p = parole[i % parole.length], f = p.length > 8 ? fs * .5 : fs;
-      c.font = '600 ' + f + 'px "Cormorant Garamond",Garamond,serif';
-      if ('letterSpacing' in c) c.letterSpacing = (f * .14) + 'px';
+      /* corpo pieno, ridotto solo quanto basta perché la scritta stia nella sua metà */
+      var p = parole[i % parole.length], f = fs, lw = Wt / 2 - 90;
+      for (var t = 0; t < 6; t++) {
+        c.font = '600 ' + f + 'px "Cormorant Garamond",Garamond,serif';
+        if ('letterSpacing' in c) c.letterSpacing = (f * .14) + 'px';
+        var mw = c.measureText(p).width; if (mw <= lw) break; f *= lw / mw;
+      }
       c.fillText(p, Wt * (i + .5) / 2, Ht * .54, Wt / 2 - 60);
     }
     if (tex) tex.needsUpdate = true;
@@ -1048,12 +1052,13 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   function disegna(dt) {
     if (!NV) return;
     var sy = w.scrollY;
-    lento = lento == null || calmo || !dt ? sy : lento + (sy - lento) * Math.min(1, dt * 3.2);
+    /* il capo segue lo scroll alla lettera: nessun ritardo, così il nastro non «oscilla» su e giù */
+    lento = sy;
     /* il nastro nasce mentre si scorre: il capo avanza fino a poco sotto la metà dello schermo */
     var lim = -(lento + H * .62), lo = 0, hi = NV - 1;
     while (lo < hi) { var k = (lo + hi) >> 1; if (PY[k] > lim) lo = k + 1; else hi = k; }
     var meta = calmo ? NV - 1 : lo;
-    mostra = mostra < 0 || !dt ? meta : mostra + (meta - mostra) * Math.min(1, dt * 3.6);
+    mostra = meta;
     taglia(Math.min(NV - 1.001, Math.max(1, mostra)));
 
     var cy = -(sy + H / 2);
@@ -1071,7 +1076,16 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   function via() {
     try { prepara(); } catch (e) { return; }
     costruisci();
-    var rz; w.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(costruisci, 120); });
+    /* sul telefono la barra del browser cambia l'altezza mentre si scorre: si ricostruisce solo se cambia la larghezza
+       o l'altezza cambia davvero, altrimenti il nastro salterebbe su e giù */
+    var rz, w0 = W, h0 = H;
+    w.addEventListener('resize', function () {
+      clearTimeout(rz);
+      rz = setTimeout(function () {
+        var nw = d.documentElement.clientWidth, nh = w.innerHeight;
+        if (nw !== w0 || Math.abs(nh - h0) > h0 * .25) { w0 = nw; h0 = nh; costruisci(); }
+      }, 120);
+    });
     w.addEventListener('load', costruisci);
     if (d.fonts && d.fonts.load) d.fonts.load('600 100px "Cormorant Garamond"').then(function () { stampa(); sporco = true; });
     var prima = performance.now(), lastY = NaN, ult = -9;
