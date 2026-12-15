@@ -11,10 +11,10 @@
 .hh{position:relative;min-height:calc(100svh - var(--hh));padding:clamp(28px,7vh,84px) var(--pad) 0;text-align:center}
 .hh__kick{display:inline-flex;margin-bottom:clamp(14px,2.4vh,26px);color:var(--ink2)}
 .hh__kick.cap::before{background:var(--arancio)}
-.hh h1{font:400 clamp(46px,10.4vw,184px)/.9 var(--serif);letter-spacing:-.01em;text-transform:uppercase;color:var(--dark)}
+.hh h1{--hero:"Cormorant Garamond",var(--serif);font:600 clamp(50px,11vw,196px)/.86 var(--hero);letter-spacing:-.005em;text-transform:uppercase;color:var(--dark)}
 .hh h1 span{display:block}
-.hh h1 .w2{font-size:.62em;letter-spacing:.34em;margin-right:-.34em;margin-bottom:.12em;font-weight:500}
-.hh__pay{margin-top:clamp(12px,2.2vh,26px);font:italic 400 clamp(28px,4.1vw,70px)/1.05 var(--serif);color:var(--bordeaux)}
+.hh h1 .w2{font-size:.36em;letter-spacing:.42em;margin-right:-.42em;margin-bottom:.2em;font-weight:600}
+.hh__pay{margin-top:clamp(14px,2.4vh,28px);font:italic 500 clamp(32px,4.6vw,78px)/1 "Cormorant Garamond",var(--serif);color:var(--bordeaux)}
 .hh__pic{width:min(46vw,620px);margin:clamp(26px,5vh,56px) auto 0;aspect-ratio:1/.9;overflow:hidden}
 .hh__pic img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .hh__cue{position:absolute;left:var(--pad);bottom:28px;color:var(--ink2)}
@@ -23,7 +23,8 @@
 @media (max-width:699px){.hh{min-height:auto;padding-bottom:40px}.hh__cue{display:none}}
 
 /* ---------- la causa ---------- */
-.causa{background:var(--bg2);padding:clamp(80px,13vw,180px) var(--pad) clamp(70px,10vw,140px)}
+/* la sezione intera (con il fondo) sta sopra il nastro di dietro: il nastro le passa dietro e riappare sotto */
+.causa{position:relative;z-index:2;background:var(--bg2);padding:clamp(80px,13vw,180px) var(--pad) clamp(70px,10vw,140px)}
 .causa__q{max-width:20ch;margin:0 auto;text-align:center;font:400 clamp(30px,4.6vw,76px)/1.12 var(--serif);color:var(--dark)}
 .causa__q em{color:var(--bordeaux)}
 .causa__who{margin-top:24px;display:flex;justify-content:center;color:var(--ink2)}

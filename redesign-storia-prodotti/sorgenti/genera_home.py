@@ -9,6 +9,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import genera as G
 E = G.E
 
+def cormorant():
+    """Cormorant Garamond per la hero (scelta del 15/12: il Bodoni della hero non convinceva)."""
+    out = []
+    for f, st, wt in (("cormorant-600.woff2", "normal", "600"), ("cormorant-500-i.woff2", "italic", "500")):
+        out.append('@font-face{font-family:"Cormorant Garamond";font-style:%s;font-weight:%s;font-display:swap;src:url(%s) format("woff2")}' % (st, wt, G.uri(open(os.path.join(G.QUI, "fonts", f), "rb").read(), "font/woff2")))
+    return "\n".join(out) + "\n"
+
 def home():
     S = G.leggi_storia(); c = S["cap"]
     P = {p["pid"]: p for p in G.leggi_prodotti()[0]}
@@ -99,7 +106,7 @@ def home():
 <p class="nota-prova">Esplorazione di home per Gelateria Fassi: payoff e testi vengono dalla proposta di strategia e vanno verificati con la gelateria.</p>'''
 
     G.pagina("home.html", "Gelateria Fassi | Il solito, dal 1880.", "Gelateria Fassi a Roma, al Palazzo del Freddo. Il solito, dal 1880.",
-             G.SITE + "/", corpo, css_extra=G.rd(G.QUI, "home.css"),
+             G.SITE + "/", corpo, css_extra=cormorant() + G.rd(G.QUI, "home.css"),
              js_extra=G.rd(G.QUI, "vendor", "three-r158.min.js") + "\n</script>\n<script>\n" + G.rd(G.QUI, "home.js"))
     # descrizione per la ricerca delle pagine pubblicate su claude.ai
     out = os.path.join(G.SU, "home.html"); doc = G.rd(out)

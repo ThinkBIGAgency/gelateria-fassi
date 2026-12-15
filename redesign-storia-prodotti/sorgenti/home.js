@@ -125,7 +125,7 @@
     /* fase dell'elica: incrocio davanti = 2πk, dietro = 2πk + π; si parte di lato */
     var fasi = [];
     inc.forEach(function (c, k) { fasi.push(k ? fasi[k - 1] + Math.PI : (c.f ? 0 : Math.PI)); });
-    var y0 = inc[0].y - (inc.length > 1 ? (inc[1].y - inc[0].y) * .5 : 300), f0 = fasi[0] - Math.PI / 2;
+    var y0 = inc[0].y - (inc.length > 1 ? (inc[1].y - inc[0].y) * .8 : 400), f0 = fasi[0] - Math.PI / 2;
     var piede = d.querySelector('.foot'), yf = piede ? rett(piede).t - L : d.documentElement.scrollHeight;
     var ultimo = inc[inc.length - 1], yEnd = Math.max(ultimo.y + 200, yf), fEnd = fasi[fasi.length - 1] + Math.PI / 2;
     var Ys = [y0].concat(inc.map(function (c) { return c.y; })).concat([yEnd]);
@@ -139,7 +139,9 @@
         /* davanti il nastro resta quasi in piano e occupa poca altezza; la discesa la fa dietro ai contenuti */
         var g = Math.cos(Fs[i]) > .99 ? Math.pow(f, 1.9) : (Math.cos(Fs[i + 1]) > .99 ? 1 - Math.pow(1 - f, 1.9) : f);
         var yy = Ys[i] + (Ys[i + 1] - Ys[i]) * g;
-        PX.push(A * Math.sin(ph) + W * .015 * Math.sin(yy / 900)); PY.push(-yy); PZ.push(AZ * Math.cos(ph));
+        /* il primo tratto entra da fuori schermo, con un arco largo: il nastro non parte tagliato */
+        var ap = i === 0 ? A * (1 + 1.1 * Math.pow(1 - f, 2)) : A;
+        PX.push(ap * Math.sin(ph) + W * .015 * Math.sin(yy / 900)); PY.push(-yy); PZ.push(AZ * Math.cos(ph));
       }
     }
     PX.push(A * Math.sin(fEnd)); PY.push(-yEnd); PZ.push(AZ * Math.cos(fEnd));
@@ -166,7 +168,7 @@
     geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
     geo.setIndex(idx); geo.computeVertexNormals();
-    NV = n;
+    NV = n; ORIG = pos.slice(); capo = -1;
   }
 
   function misura() {
@@ -175,17 +177,33 @@
     cam.aspect = W / H; D = (H / 2) / Math.tan(FOV * Math.PI / 360); cam.updateProjectionMatrix();
   }
 
+  /* il capo cresce in modo continuo (fra un punto e l'altro) ed è tagliato in diagonale, come un nastro vero */
+  var ORIG = null, capo = -1;
+  function taglia(m) {
+    var P = geo.attributes.position, a = P.array, k = Math.floor(m), fr = m - k, j;
+    if (capo >= 0) for (j = 0; j < 6; j++) a[capo * 6 + j] = ORIG[capo * 6 + j];
+    capo = k + 1;
+    if (capo < NV) {
+      var o = k * 6, q = capo * 6, tx = ORIG[q] - ORIG[o], ty = ORIG[q + 1] - ORIG[o + 1], tz = ORIG[q + 2] - ORIG[o + 2];
+      var tl = Math.hypot(tx, ty, tz) || 1, c = L * .5;
+      for (j = 0; j < 6; j++) a[q + j] = ORIG[o + j] + (ORIG[q + j] - ORIG[o + j]) * fr;
+      a[q] += tx / tl * c; a[q + 1] += ty / tl * c; a[q + 2] += tz / tl * c;
+    } else capo = -1;
+    P.needsUpdate = true;
+    geo.setDrawRange(0, (k + 1) * 6);
+  }
+
   /* ---------------------------------------------------------------- disegno */
   function disegna(dt) {
     if (!NV) return;
     var sy = w.scrollY;
-    lento = lento == null || calmo || !dt ? sy : lento + (sy - lento) * Math.min(1, dt * 5);
+    lento = lento == null || calmo || !dt ? sy : lento + (sy - lento) * Math.min(1, dt * 3.2);
     /* il nastro nasce mentre si scorre: il capo avanza fino a poco sotto la metà dello schermo */
     var lim = -(lento + H * .62), lo = 0, hi = NV - 1;
     while (lo < hi) { var k = (lo + hi) >> 1; if (PY[k] > lim) lo = k + 1; else hi = k; }
     var meta = calmo ? NV - 1 : lo;
-    mostra = mostra < 0 || !dt ? meta : mostra + (meta - mostra) * Math.min(1, dt * 7);
-    geo.setDrawRange(0, Math.max(0, Math.round(mostra) - 1) * 6);
+    mostra = mostra < 0 || !dt ? meta : mostra + (meta - mostra) * Math.min(1, dt * 3.6);
+    taglia(Math.min(NV - 1.001, Math.max(1, mostra)));
 
     var cy = -(sy + H / 2);
     cam.position.set(0, cy, D); cam.lookAt(0, cy, 0);
