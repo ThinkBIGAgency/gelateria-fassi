@@ -2,7 +2,7 @@
 # Uso:  python genera_presentazione.py   (dalla cartella presentazione/sorgenti/)
 # Contenuti: dall'analisi «Gelateria Fassi: analisi digitale, competitor e SWOT» (dati al 15 dicembre 2026)
 # e dal payoff «Il solito, dal 1880.» della home (redesign-storia-prodotti, PR #1).
-# Caratteri, logo e foto del Palazzo vengono da ../../redesign-storia-prodotti/sorgenti/ (genera.py);
+# Carattere: Cormorant Garamond ovunque (fonts/). Logo e foto del Palazzo vengono da ../../redesign-storia-prodotti/sorgenti/ (genera.py);
 # le home dei competitor sono le schermate dell'analisi, in img/. Il nastro è nastro.js (copia di home.js della home, in 3D con three.js r158 in vendor/).
 import os, sys, io
 from PIL import Image
@@ -19,6 +19,14 @@ def schermata(nome, maxw=1100, q=78):
     if k < 1: im = im.resize((round(w * k), round(h * k)), Image.LANCZOS)
     b = io.BytesIO(); im.save(b, "JPEG", quality=q, progressive=True)
     return G.uri(b.getvalue(), "image/jpeg"), im.size[0], im.size[1]
+
+def cormorant():
+    """Cormorant Garamond per tutta la pagina (scelta di Andrea del 15/12: un solo carattere in tutti i file).
+    File variabili (gli stessi del redesign), sottoinsieme latino, pesi 300-700, OFL (fonts/cormorant-OFL.txt)."""
+    out = []
+    for f, st in (("cormorant.woff2", "normal"), ("cormorant-i.woff2", "italic")):
+        out.append('@font-face{font-family:"Cormorant Garamond";font-style:%s;font-weight:300 700;font-display:swap;src:url(%s) format("woff2")}' % (st, G.uri(open(os.path.join(QUI, "fonts", f), "rb").read(), "font/woff2")))
+    return "\n".join(out)
 
 def img(u_w_h, alt, extra=""):
     u, w, h = u_w_h
@@ -268,7 +276,7 @@ d.querySelectorAll("main section[id]").forEach(function(s){so.observe(s);});})()
 <meta name="claude:search" content="{E(cerca)}">
 <meta name="robots" content="noindex">
 <style>
-{G.caratteri()}
+{cormorant()}
 {rd("presentazione.css")}
 </style>
 </head>
