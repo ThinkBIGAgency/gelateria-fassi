@@ -152,7 +152,7 @@
         var f = j / n, ph = Fs[i] + (Fs[i + 1] - Fs[i]) * f;
         /* davanti il nastro resta quasi in piano e occupa poca altezza; la discesa la fa dietro ai contenuti */
         /* nastro fisso: piatto agli incroci (fasce orizzontali negli spazi fra le sezioni), la discesa la fa ai lati, fuori dai testi */
-        var g = FISSO ? Math.pow(f, 4) / (Math.pow(f, 4) + Math.pow(1 - f, 4)) : Math.cos(Fs[i]) > .99 ? Math.pow(f, 1.9) : (Math.cos(Fs[i + 1]) > .99 ? 1 - Math.pow(1 - f, 1.9) : f);
+        var g = FISSO ? Math.pow(f, 3) / (Math.pow(f, 3) + Math.pow(1 - f, 3)) : Math.cos(Fs[i]) > .99 ? Math.pow(f, 1.9) : (Math.cos(Fs[i + 1]) > .99 ? 1 - Math.pow(1 - f, 1.9) : f);
         var yy = Ys[i] + (Ys[i + 1] - Ys[i]) * g;
         /* il primo tratto entra da fuori schermo, con un arco largo: il nastro non parte tagliato */
         var ap = i === 0 ? A * (1 + 1.1 * Math.pow(1 - f, 2)) : A;
@@ -167,20 +167,18 @@
   /* striscia: per ogni punto due vertici, larghi L lungo «su» tolta la componente lungo il nastro */
   function nastro3d() {
     var n = PX.length, pos = new Float32Array(n * 6), uv = new Float32Array(n * 4), idx = [], s = 0;
-    var T = new THREE.Vector3(), Wv = new THREE.Vector3(), N = new THREE.Vector3(), Wp = new THREE.Vector3();
+    var UP = new THREE.Vector3(.12, 1, .18).normalize(), T = new THREE.Vector3(), Wv = new THREE.Vector3(), Wp = new THREE.Vector3(0, 1, 0);
     for (var i = 0; i < n; i++) {
       var a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1);
       T.set(PX[b] - PX[a], PY[b] - PY[a], PZ[b] - PZ[a]).normalize();
       if (i) s += Math.hypot(PX[i] - PX[i - 1], PY[i] - PY[i - 1], PZ[i] - PZ[i - 1]);
       /* il raso aderisce al pacco: la faccia guarda verso chi legge, piegata quanto basta verso l'esterno dell'elica.
          Così il nastro non si mette mai di taglio (niente strozzature) e si torce appena, come uno vero */
-      N.set((PX[i] - CXX) / (AX || 1) * .55, 0, 1 + Math.max(0, PZ[i]) / (AZZ || 1) * .2).normalize();
-      Wv.crossVectors(T, N);
-      if (Wv.lengthSq() < 1e-6) Wv.set(0, 1, 0);
-      Wv.normalize();
-      if (i && Wv.dot(Wp) < 0) Wv.negate();
-      Wp.copy(Wv);
-      Wv.applyAxisAngle(T, .18 * Math.sin(s / 540 + 1)).multiplyScalar(L / 2);
+      /* «su» senza la componente lungo il nastro, poi ruotato piano attorno al nastro: il raso si torce come uno vero
+         (le parti dove andrebbe di taglio, ai lati, col nastro fisso stanno fuori dallo schermo) */
+      Wv.copy(UP).addScaledVector(T, -UP.dot(T));
+      if (Wv.lengthSq() < 1e-6) Wv.copy(Wp); Wv.normalize(); Wp.copy(Wv);
+      Wv.applyAxisAngle(T, .6 * Math.sin(s / 620 + 1) + .25 * Math.sin(s / 260)).multiplyScalar(L / 2);
       pos.set([PX[i] + Wv.x, PY[i] + Wv.y, PZ[i] + Wv.z, PX[i] - Wv.x, PY[i] - Wv.y, PZ[i] - Wv.z], i * 6);
       var u = s / (L * 12);   /* la tessera è lunga 12 volte la larghezza: una scritta sola per tessera */
       uv.set([u, 1, u, 0], i * 4);
@@ -228,7 +226,7 @@
       }
     }
     MH = main.offsetHeight;
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + MH + '"><path fill-rule="evenodd" fill="#fff" d="M0 0H' + W + 'V' + MH + 'H0Z' +
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + MH + '"><filter id="m"><feGaussianBlur stdDeviation="7"/></filter><path filter="url(#m)" fill-rule="evenodd" fill="#fff" d="M-40 -40H' + (W + 40) + 'V' + (MH + 40) + 'H-40Z' +
       R.map(function (r) { return 'M' + Math.round(r[0]) + ' ' + Math.round(r[1]) + 'H' + Math.round(r[2]) + 'V' + Math.round(r[3]) + 'H' + Math.round(r[0]) + 'Z'; }).join('') + '"/></svg>';
     var u = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
     rd.forEach(function (r) { var st = r.domElement.style; st.webkitMaskImage = st.maskImage = u; st.webkitMaskSize = st.maskSize = W + 'px ' + MH + 'px'; });

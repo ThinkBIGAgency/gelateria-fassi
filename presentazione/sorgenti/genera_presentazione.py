@@ -280,7 +280,7 @@ d.querySelectorAll("main section[id]").forEach(function(s){so.observe(s);});})()
 {rd("presentazione.css")}
 </style>
 </head>
-<body data-nastro="fisso" data-nastro-ampiezza=".6">
+<body data-nastro="fisso" data-nastro-ampiezza=".57">
 {corpo}
 <script>{js}</script>
 <script>{rd("vendor", "three-r158.min.js")}</script>
