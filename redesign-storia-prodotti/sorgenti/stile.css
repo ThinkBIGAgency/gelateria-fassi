@@ -6,7 +6,7 @@
   --bg:#FEFFF6; --bg2:#F5F2E6; --ink:#212121; --ink2:#6A6358; --line:#DDD8C6;
   --dark:#2F2B24; --crema:#F3EBDD; --bordeaux:#900042; --arancio:#EC6608;
   --carta1:#EFE7D8; --carta2:#EBD9CD; --carta3:#E2E3D3;
-  --serif:"Bodoni Moda","Bodoni MT",Didot,"Times New Roman",serif;
+  --serif:"Cormorant Garamond",Garamond,"Times New Roman",serif;
   --sans:"Jost","Century Gothic",Futura,system-ui,sans-serif;
   --ease:cubic-bezier(.22,.8,.2,1);
   --hh:76px;

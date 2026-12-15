@@ -94,7 +94,7 @@
     var parole = testo.split('\n'), fs = Ht * .5;
     for (var i = 0; i < 2; i++) {
       var p = parole[i % parole.length], f = p.length > 8 ? fs * .5 : fs;
-      c.font = '600 ' + f + 'px "Bodoni Moda","Bodoni MT",Didot,serif';
+      c.font = '600 ' + f + 'px "Cormorant Garamond",Garamond,serif';
       if ('letterSpacing' in c) c.letterSpacing = (f * .14) + 'px';
       c.fillText(p, Wt * (i + .5) / 2, Ht * .54, Wt / 2 - 60);
     }
@@ -222,7 +222,7 @@
     costruisci();
     var rz; w.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(costruisci, 120); });
     w.addEventListener('load', costruisci);
-    if (d.fonts && d.fonts.load) d.fonts.load('600 100px "Bodoni Moda"').then(function () { stampa(); sporco = true; });
+    if (d.fonts && d.fonts.load) d.fonts.load('600 100px "Cormorant Garamond"').then(function () { stampa(); sporco = true; });
     var prima = performance.now(), lastY = NaN, ult = -9;
     function giro(ora) {
       var dt = Math.min(.05, Math.max(0, (ora - prima) / 1000)); prima = ora;
