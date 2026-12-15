@@ -32,16 +32,16 @@ def home():
 
     corpo = f'''<section class="hh">
   <p class="hh__kick cap" data-r>Palazzo del Freddo <i></i> Roma</p>
-  <h1 data-r style="--d:.08s"><span class="w2">Gelateria</span><span class="w1" data-avvolgi="b! .38 .5">Fassi</span></h1>
+  <h1 data-r style="--d:.08s"><span class="w2">Gelateria</span><span class="w1" data-avvolgi="b .45">Fassi</span></h1>
   <p class="hh__pay" data-r style="--d:.18s">Il solito,<br>dal 1880.</p>
-  <figure class="hh__pic" data-avvolgi="f .2 .4 | b- .4 .74"><img src="{hu}" alt="La facciata del Palazzo del Freddo Giovanni Fassi, a Roma" width="{hw}" height="{hh}" fetchpriority="high"></figure>
+  <figure class="hh__pic" data-avvolgi="f .5"><img src="{hu}" alt="La facciata del Palazzo del Freddo Giovanni Fassi, a Roma" width="{hw}" height="{hh}" fetchpriority="high"></figure>
   <p class="hh__cue cap">Scorri</p>
   <p class="hh__side">A Roma, a pochi minuti da Termini, c'è un palazzo intero fatto per il gelato.</p>
 </section>
 
 <section class="causa">
-  <p class="causa__q" data-r data-avvolgi="b! .45 .6">«Il solito» è il gelato che a Roma si fa allo stesso modo <em>dal 1880</em>.</p>
-  <div class="tre">
+  <p class="causa__q" data-r data-avvolgi="b .5">«Il solito» è il gelato che a Roma si fa allo stesso modo <em>dal 1880</em>.</p>
+  <div class="tre" data-avvolgi="f 1.55">
     <article data-r><p class="lab">1880</p><h3>La stessa famiglia</h3><p>Giacomo e Giuseppina Fassi aprono a Roma la loro bottega. Oggi la gelateria è alla quinta generazione.</p></article>
     <article data-r style="--d:.08s"><p class="lab">Le ricette</p><h3>Le stesse ricette</h3><p>Ricette semplici e pochi ingredienti, senza inseguire le novità. Per noi il gelato non è moda, ma tradizione.</p></article>
     <article data-r style="--d:.16s"><p class="lab">1928</p><h3>Lo stesso palazzo</h3><p>Dal 1928 il Palazzo del Freddo all'Esquilino è la casa del gelato Fassi, con il laboratorio a vista.</p></article>
@@ -49,17 +49,17 @@ def home():
 </section>
 
 <section class="casa">
-  <div class="casa__head"><h2 data-r data-avvolgi="b! .55 .4">I classici<br>della casa</h2><p data-r style="--d:.08s">Ninetto, Caterinetta, Sanpietrini: le ricette di casa, uguali da generazioni. <a class="link" href="prodotti.html">Tutti i prodotti{G.FRECCIA}</a></p></div>
-  <div class="casa__grid" data-avvolgi="b .3 .62">
+  <div class="casa__head"><h2 data-r>I classici<br>della casa</h2><p data-r style="--d:.08s">Ninetto, Caterinetta, Sanpietrini: le ricette di casa, uguali da generazioni. <a class="link" href="prodotti.html">Tutti i prodotti{G.FRECCIA}</a></p></div>
+  <div class="casa__grid" data-avvolgi="b .5">
 {chr(10).join(carte)}
   </div>
 </section>
 
-<section class="breve">
+<section class="breve" data-avvolgi="f .96">
   <div class="breve__img"><img src="{tu}" alt="Pubblicità d'epoca del Telegelato Giuseppina, Palazzo del Freddo" width="{tw}" height="{th}" decoding="async"></div>
   <div class="breve__txt">
     <p class="cap" data-r><i></i>{E(S["h1"])}</p>
-    <h2 data-r data-avvolgi="b! .45 .7">Dal 1880<br>le stesse cose,<br>fatte bene</h2>
+    <h2 data-r>Dal 1880<br>le stesse cose,<br>fatte bene</h2>
     <ol class="anni" data-r style="--d:.1s">{righe}</ol>
     <a class="link" href="storia.html" data-r>Leggi la storia{G.FRECCIA}</a>
   </div>
@@ -68,12 +68,12 @@ def home():
 <section class="solito">
   <div class="solito__in">
     <div>
-      <h2 data-r data-avvolgi="b! .35 .6">Da quando<em>conosci Fassi?</em></h2>
+      <h2 data-r>Da quando<em>conosci Fassi?</em></h2>
       <p data-r style="--d:.08s">Il gelato di Fassi passa di generazione in generazione: chi ci veniva da bambino oggi ci porta figli e nipoti. Scrivi la tua storia sul cartoncino: la vedi correre sul nastro, per tutta la pagina.</p>
       <p class="lab" data-r style="--d:.14s">Di generazione in generazione</p>
       <p data-r style="--d:.18s">Ogni storia si aggiunge a quella della casa, cominciata nel 1880.</p>
     </div>
-    <form class="card" data-cartoncino data-r data-avvolgi="b .45 .55">
+    <form class="card" data-cartoncino data-r data-avvolgi="b .5">
       <h3>La mia storia con Fassi</h3>
       <div class="row">
         <label><span>Dal</span><input name="dal" placeholder="1974" inputmode="numeric" maxlength="4" autocomplete="off"></label>
@@ -88,10 +88,10 @@ def home():
 </section>
 
 <section class="porta">
-  <div class="porta__img"><img src="{pu}" alt="Una coppetta di gelato Fassi con la scritta «dove il gelato è tradizione»" width="{pw}" height="{ph}" decoding="async"></div>
+  <div class="porta__img" data-avvolgi="f .9"><img src="{pu}" alt="Una coppetta di gelato Fassi con la scritta «dove il gelato è tradizione»" width="{pw}" height="{ph}" decoding="async"></div>
   <div class="porta__txt">
     <p class="cap" data-r><i></i>Via Principe Eugenio 65/67, Roma</p>
-    <h2 data-r data-avvolgi="b! .4 .55">Il Palazzo<br>del Freddo</h2>
+    <h2 data-r>Il Palazzo<br>del Freddo</h2>
     <p data-r style="--d:.08s">Un salone grande, i soffitti alti, il laboratorio a vista. Dal 1928 qui si fanno crema, cioccolato, zabaione e pistacchio con le ricette di sempre, a pochi minuti da Termini.</p>
     <div class="acts" data-r style="--d:.14s"><a class="pill" href="{MAPPA}" target="_blank" rel="noopener"><span data-t="Come arrivare">Come arrivare</span></a><a class="link" href="{G.SITE}/palazzo-del-freddo/">Scopri il Palazzo{G.FRECCIA}</a></div>
   </div>
@@ -99,7 +99,8 @@ def home():
 <p class="nota-prova">Esplorazione di home per Gelateria Fassi: payoff e testi vengono dalla proposta di strategia e vanno verificati con la gelateria.</p>'''
 
     G.pagina("home.html", "Gelateria Fassi | Il solito, dal 1880.", "Gelateria Fassi a Roma, al Palazzo del Freddo. Il solito, dal 1880.",
-             G.SITE + "/", corpo, css_extra=G.rd(G.QUI, "home.css"), js_extra=G.rd(G.QUI, "home.js"))
+             G.SITE + "/", corpo, css_extra=G.rd(G.QUI, "home.css"),
+             js_extra=G.rd(G.QUI, "vendor", "three-r158.min.js") + "\n</script>\n<script>\n" + G.rd(G.QUI, "home.js"))
     # descrizione per la ricerca delle pagine pubblicate su claude.ai
     out = os.path.join(G.SU, "home.html"); doc = G.rd(out)
     cerca = ("Prova di home page per una gelateria storica di Roma, con il titolo Gelateria Fassi e la frase «Il solito, dal 1880.». "
