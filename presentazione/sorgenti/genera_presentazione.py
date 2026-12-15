@@ -39,20 +39,20 @@ SEZ = [("punto", "Il punto"), ("altri", "Gli altri"), ("differenza", "La differe
 ANNI = [("Venchi", "Torino · nasce come cioccolato", 1878), ("Gelateria Fassi", "Roma", 1880), ("Pepino", "Torino", 1884),
         ("Giolitti", "Roma", 1890), ("Vivoli", "Firenze", 1929), ("La Romana", "Rimini", 1947)]
 
-FRENI = [("1", "lingua", "Il sito parla solo italiano, a cinque minuti a piedi da Termini. La versione inglese non esiste."),
-         ("0", "ingredienti", "Nelle schede prodotto mancano ingredienti, allergeni e origine. La tabella nutrizionale dei Sanpietrini è pubblicata vuota."),
-         ("19.500", "follower", "Su Instagram Giolitti racconta la stessa storia romana a 70.900 persone, quasi quattro volte tanto."),
-         ("3", "payoff", "«Dal 1880 il gelato più amato di Roma», «Dal 1880 il gelato di Roma», «Dove il gelato è tradizione». Nessuna voce unica.")]
+FRENI = [("1", "lingua", "Il sito è solo in italiano, anche se il Palazzo è a cinque minuti a piedi da Termini. Una versione inglese non c'è."),
+         ("0", "ingredienti", "Le schede prodotto non dicono ingredienti, allergeni e provenienza. Quella dei Sanpietrini ha la tabella nutrizionale vuota."),
+         ("19.500", "follower", "Giolitti racconta su Instagram una storia romana molto simile, ma a 70.900 persone: quasi quattro volte tanto."),
+         ("3", "payoff", "Oggi convivono «Dal 1880 il gelato più amato di Roma», «Dal 1880 il gelato di Roma» e «Dove il gelato è tradizione». Manca una voce sola.")]
 
 ALTRI = [
-    ("Venchi", "Torino, 1878", "Nel 1998, dopo un fallimento, il marchio passa a nuovi soci. Sceglie la fascia alta, un prodotto simbolo (la Nougatine del 1922) e aggiunge il gelato fresco: nasce la Cioccogelateria. Oggi è a Londra, New York, Shanghai, Tokyo, Parigi e Dubai.",
-     "Negozi progettati da architetti, tutti diversi ma riconoscibili; confezioni nate con artisti; filiera della nocciola.", True),
-    ("La Romana", "Rimini, 1947", "Una gelateria di quartiere diventata un format: design interno firmato da un architetto, formazione del personale, social seguiti negozio per negozio.",
-     "Un metodo che si ripete: oltre 50 punti vendita in Italia e all'estero, in franchising dal 2010.", False),
-    ("Giolitti", "Roma, 1890", "Una latteria fornitrice della Casa Reale che ha legato il suo nome al luogo e agli ospiti famosi, con visite dietro le quinte.",
-     "Il luogo come racconto: negozio all'Eur dal 1960 e franchising a Seoul, Tokyo e Kuwait City.", False),
-    ("Pepino", "Torino, 1884", "Ha costruito tutto su un solo prodotto con nome e data, il Pinguino del 1938, brevettato e rinnovato con gusti speciali.",
-     "Il prodotto simbolo: dal 2024 l'81% è del gruppo Eurofood, che punta su distribuzione ed estero.", False),
+    ("Venchi", "Torino, 1878", "Nel 1998, dopo un fallimento, il marchio passa a nuovi soci. Puntano sulla fascia alta e su un prodotto simbolo, la Nougatine del 1922, e più avanti aggiungono il gelato fresco nei negozi. Oggi Venchi è a Londra, New York, Shanghai, Tokyo, Parigi e Dubai.",
+     "negozi disegnati da architetti, ognuno diverso ma sempre riconoscibile, confezioni fatte con artisti e un accordo con i produttori di nocciola.", True),
+    ("La Romana", "Rimini, 1947", "Era una gelateria di quartiere ed è diventata un format, con interni disegnati da un architetto, il personale formato e i social seguiti negozio per negozio.",
+     "lo stesso metodo ripetuto in più di 50 punti vendita, in Italia e all'estero, in franchising dal 2010.", False),
+    ("Giolitti", "Roma, 1890", "Era una latteria che riforniva la Casa Reale. Ha legato il suo nome al locale e agli ospiti famosi, e organizza visite dietro le quinte.",
+     "raccontare il luogo. Dal 1960 ha un negozio all'Eur e oggi ha franchising a Seoul, Tokyo e Kuwait City.", False),
+    ("Pepino", "Torino, 1884", "Ha costruito quasi tutto su un prodotto con un nome e una data, il Pinguino del 1938, brevettato e poi rinnovato con gusti speciali.",
+     "il prodotto simbolo. Dal 2024 l'81% è del gruppo Eurofood, che lo porta nella distribuzione e all'estero.", False),
 ]
 
 VETRINE = [("hero-venchi.jpg", "Venchi", "Vende subito: regali di Natale, spedizione gratuita con scadenza, pulsante per acquistare."),
@@ -63,14 +63,14 @@ VETRINE = [("hero-venchi.jpg", "Venchi", "Vende subito: regali di Natale, spediz
            ("hero-teatro.jpg", "Gelateria del Teatro", "L'orario in italiano e inglese. La qualità degli ingredienti non si vede."),
            ("hero-fassi.jpg", "Fassi oggi", "Un prodotto alla volta. Mancano il Palazzo, il tour e l'inglese.")]
 
-FORTI = [("Un palazzo intero, dal 1928", "700 m² in una ex scuderia all'Esquilino, con laboratorio a vista e macchinari d'epoca. Nessun competitor mostra il proprio laboratorio."),
-         ("Una famiglia con un volto", "Cinque generazioni e Andrea Fassi davanti alla camera, con ironia romana. I commenti parlano di infanzia e affetto."),
-         ("Prodotti con nome e storia", "Sanpietrino, Caterinetta, Ninetto, il Telegelato del 1927: simboli pronti, come il Pinguino per Pepino."),
+FORTI = [("Un palazzo intero, dal 1928", "700 m² in una ex scuderia all'Esquilino, con il laboratorio a vista e i macchinari d'epoca. Nessuno dei competitor mostra il proprio laboratorio."),
+         ("Una famiglia con un volto", "Cinque generazioni, e Andrea Fassi che ci mette la faccia con ironia romana. Nei commenti la gente parla di infanzia e di affetto."),
+         ("Prodotti con nome e storia", "Sanpietrino, Caterinetta, Ninetto, il Telegelato del 1927: simboli che ci sono già, come il Pinguino per Pepino."),
          ("Un prezzo onesto e un pubblico che lo dice", "4,5 su 12.017 recensioni Google, primo nelle classifiche di Time Out e National Geographic.")]
 
-PERS = [("Il pubblico principale", "Il viaggiatore", "Compra un'esperienza da raccontare. Teme la trappola per turisti e la fila."),
-        ("Il pubblico del cuore", "Il romano che torna", "Compra un pezzo della sua storia da condividere. Teme che non sia più come una volta."),
-        ("Il pubblico di tutti i giorni", "Chi porta il dolce", "Compra la bella figura a cena. Teme che si sciolga, la fila, il parcheggio.")]
+PERS = [("Il pubblico principale", "Il viaggiatore", "Cerca qualcosa da raccontare al ritorno. Ha paura della trappola per turisti e della fila."),
+        ("Il pubblico del cuore", "Il romano che torna", "Vuole ritrovare un pezzo della sua storia e farlo vedere a qualcuno. Ha paura che non sia più come una volta."),
+        ("Il pubblico di tutti i giorni", "Chi porta il dolce", "Vuole fare bella figura a cena. Si preoccupa che si sciolga, della fila e del parcheggio.")]
 
 CINQUE = [("Il freddo", "Innovazione", "Vetro, ghiaccio e luce chiara: la «Grande gelateria elettrica» di Giovanni, oggi."),
           ("Il palazzo", "Storicità", "Gli archi del logo tornano in cornici, insegne, menù e ingressi."),
@@ -82,23 +82,23 @@ PASSI = [("1", "Mettere le basi", ["Prima il gusto: assaggio alla cieca e verifi
                                     "Una sola storia verificata, con una risposta chiara sulla proprietà",
                                     "Manuale di marca: payoff, valori e tono, in italiano e inglese",
                                     "Sito in inglese, nuova home con il Palazzo, schede con ingredienti e origine",
-                                    "Una pagina tour con calendario, prezzo unico e pagamento"], "Quello che oggi fa perdere clienti e credibilità"),
+                                    "Una pagina tour con calendario, prezzo unico e pagamento"], "Si parte da ciò che oggi fa perdere clienti e credibilità"),
          ("2", "Costruire l'esperienza", ["Design concept che nasce dal Palazzo e arriva in via Piave",
                                           "Percorso in sala in cinque tappe, dal banco al laboratorio",
                                           "Il cartoncino con la storia in ogni scatola di Sanpietrini",
                                           "Degustazione mensile con Andrea; omaggi al posto degli sconti",
-                                          "Tre rubriche social: un oggetto dell'archivio, un prodotto in laboratorio, Andrea risponde"], "Quello che rende Fassi riconoscibile ovunque"),
+                                          "Tre rubriche social: un oggetto dell'archivio, un prodotto in laboratorio, Andrea risponde"], "È la parte che rende Fassi riconoscibile ovunque"),
          ("3", "Crescere", ["Una scatola regalo «Telegelato», prima a Roma",
                             "Spedizioni in Italia solo dopo un test su costi e temperature",
                             "Nuovi punti vendita quando il concept funziona nelle due sedi",
-                            "Il 2030: 150 anni di Fassi, quattro anni per costruire l'evento"], "Quello che porta Fassi fuori da Roma")]
+                            "Il 2030: 150 anni di Fassi, quattro anni per costruire l'evento"], "È la parte che porta Fassi fuori da Roma")]
 
 PROP = [("Fase 1", "Le basi", ["Verifica di storia, documenti e primati con la famiglia", "Manuale di marca e payoff", "Sito: home, storia, schede e tour, in italiano e inglese"],
          "Un marchio con una voce sola", "Fassi si presenta allo stesso modo ovunque, anche agli stranieri."),
         ("Fase 2", "L'esperienza", ["Design concept e manuale per le due sedi", "Cartoncino e confezioni", "Piano editoriale e rubriche social"],
-         "Un format replicabile", "Un kit pronto per ogni nuovo punto vendita."),
+         "Un format replicabile", "Ogni nuovo punto vendita parte da un kit già pronto."),
         ("Fase 3", "La crescita", ["Scatola regalo e test del Telegelato", "Campagne per sede, in italiano e inglese", "Controllo mensile di vendite, tour e recensioni"],
-         "Crescita misurata", "Si apre solo quello che ha già funzionato.")]
+         "Crescita misurata", "Si apre solo quando una cosa ha già dimostrato di funzionare.")]
 
 def pagina():
     fac = G.foto("palazzo/Palazzo_del_Freddo_05_01_2020.jpg", maxw=1300, q=80)
