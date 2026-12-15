@@ -3,7 +3,7 @@
 # Contenuti: dall'analisi «Gelateria Fassi: analisi digitale, competitor e SWOT» (dati al 15 dicembre 2026)
 # e dal payoff «Il solito, dal 1880.» della home (redesign-storia-prodotti, PR #1).
 # Caratteri, logo e foto del Palazzo vengono da ../../redesign-storia-prodotti/sorgenti/ (genera.py);
-# le home dei competitor sono le schermate dell'analisi, in img/. Il nastro è nastro.js.
+# le home dei competitor sono le schermate dell'analisi, in img/. Il nastro è nastro.js (copia di home.js della home, in 3D con three.js r158 in vendor/).
 import os, sys, io
 from PIL import Image
 QUI = os.path.dirname(os.path.abspath(__file__))
@@ -123,9 +123,9 @@ def pagina():
 
 <section class="ap">
   <p class="lab" data-r>Una proposta di Think BIG per Andrea Fassi</p>
-  <h1 data-r style="--d:.08s"><span class="w2">Gelateria</span><span data-avvolgi="b .5 .62">Fassi</span></h1>
+  <h1 data-r style="--d:.08s"><span class="w2">Gelateria</span><span data-avvolgi="b .45">Fassi</span></h1>
   <p class="ap__pay" data-r style="--d:.18s">Il solito,<br>dal 1880.</p>
-  <figure class="ap__pic" data-avvolgi="f .22 .4 | b- .42 .76">{img(fac, "La facciata del Palazzo del Freddo Giovanni Fassi, a Roma", ' fetchpriority="high"')}</figure>
+  <figure class="ap__pic" data-avvolgi="f .5">{img(fac, "La facciata del Palazzo del Freddo Giovanni Fassi, a Roma", ' fetchpriority="high"')}</figure>
   <p class="ap__sub" data-r>Come far crescere un marchio che ha già quello che non si può copiare.</p>
   <p class="ap__chi">Dicembre 2026</p>
 </section>
@@ -146,7 +146,7 @@ def pagina():
     <p class="lab" data-r>Come sono cresciuti gli altri</p>
     <h2 data-r>Stessa partenza: una bottega e una data. <em>Poi un metodo.</em></h2>
     <p class="lead" data-r>Venchi, La Romana, Giolitti e Pepino vengono da una bottega storica come Fassi. Sono cresciuti quando hanno lavorato anche sul marchio: un simbolo riconoscibile, negozi progettati, un modo di fare che si ripete.</p>
-    <div class="altri" data-avvolgi="b .3 .45">{"".join(altri)}</div>
+    <div class="altri" data-avvolgi="b .4">{"".join(altri)}</div>
     <div class="vetrine">
       <div class="vetrine__top"><h3 data-r>E i loro siti? Guardali.</h3><div class="frecce"><button type="button" data-v="-1" aria-label="Precedente">&larr;</button><button type="button" data-v="1" aria-label="Successivo">&rarr;</button></div></div>
       <div class="rullo" tabindex="0" aria-label="Le home dei competitor">{vetrine}</div>
@@ -157,7 +157,7 @@ def pagina():
 
 <section class="sez chiaro" id="differenza">
   <div class="in diff">
-    <figure class="diff__pic" data-r data-avvolgi="b .55 .75">{img(imp, "La vecchia impastatrice esposta nel salone del Palazzo del Freddo")}<figcaption>La vecchia impastatrice, nel salone del Palazzo del Freddo.</figcaption></figure>
+    <figure class="diff__pic" data-r data-avvolgi="f .5">{img(imp, "La vecchia impastatrice esposta nel salone del Palazzo del Freddo")}<figcaption>La vecchia impastatrice, nel salone del Palazzo del Freddo.</figcaption></figure>
     <div>
       <p class="lab" data-r>La differenza di Fassi</p>
       <h2 data-r>Quello che gli altri <em>non hanno.</em></h2>
@@ -183,7 +183,7 @@ def pagina():
     </div>
     <div class="pubblico"><h3 data-r>A chi parliamo</h3><ul class="pers">{pers}</ul></div>
     <div class="kit">
-      <figure class="kit__pic" data-r data-avvolgi="f .3 .55">{img(tele, "Manifesto d'epoca del Telegelato Giuseppina, Palazzo del Freddo")}</figure>
+      <figure class="kit__pic" data-r data-avvolgi="b .5">{img(tele, "Manifesto d'epoca del Telegelato Giuseppina, Palazzo del Freddo")}</figure>
       <div>
         <p class="lab" data-r>Perché è replicabile</p>
         <h2 data-r>Un concept in cinque elementi. <em>Si porta ovunque.</em></h2>
@@ -205,7 +205,7 @@ def pagina():
     <article data-r style="--d:.16s"><p class="lab">Il gesto</p><h3>Passa il tuo solito</h3><p>Porta al Palazzo del Freddo qualcuno che non c'è mai stato e fagli assaggiare quello che prendi tu da sempre.</p></article>
   </div>
   <div class="ovunque">
-    <figure data-r data-avvolgi="f .25 .45 | b- .5 .85">{img(copp, "Una coppetta di gelato Fassi con la scritta «dove il gelato è tradizione»")}</figure>
+    <figure data-r data-avvolgi="f .5">{img(copp, "Una coppetta di gelato Fassi con la scritta «dove il gelato è tradizione»")}</figure>
     <div>
       <h3 data-r>La tradizione viaggia</h3>
       <p data-r style="margin-top:12px">Ogni nuovo negozio porta con sé le stesse ricette e la stessa storia. Per questo la frase regge la crescita: dove apre Fassi, a Roma o lontano, arriva il solito, dal 1880.</p>
@@ -225,7 +225,7 @@ def pagina():
     <p class="lab" data-r>Come lo faremmo noi</p>
     <h2 data-r>Tre passi, <em>in quest'ordine.</em></h2>
     <p class="lead" data-r>Non proponiamo di copiare Venchi. Famiglia, ricette e prezzo onesto restano fermi; attorno costruiamo esperienza, design e processi.</p>
-    <div class="passi" data-avvolgi="b .2 .4">{passi}</div>
+    <div class="passi" data-avvolgi="b .3">{passi}</div>
     <p class="ordine" data-r><b>L'ordine conta.</b> Prima il gusto, poi l'esperienza in sede, infine la pubblicità. Una campagna sulla qualità, se il gelato delude, porta altre recensioni negative.</p>
   </div>
 </section>
@@ -240,7 +240,7 @@ def pagina():
 </section>
 
 <section class="fine scuro">
-  <p class="f1" data-r data-avvolgi="b .48 .54">Il solito, <em>dal 1880.</em></p>
+  <p class="f1" data-r>Il solito, <em>dal 1880.</em></p>
   <p class="f2" data-r>Il prossimo capitolo lo scriviamo insieme.</p>
 </section>
 <footer class="foot"><span>Think BIG Agency per Gelateria Fassi · Dicembre 2026</span><span>Fonti: sito e profili di Fassi e dei competitor, Google, TripAdvisor, Libreria inserzioni di Meta. Dati al 15 dicembre 2026.</span></footer>
@@ -275,6 +275,7 @@ d.querySelectorAll("main section[id]").forEach(function(s){so.observe(s);});})()
 <body>
 {corpo}
 <script>{js}</script>
+<script>{rd("vendor", "three-r158.min.js")}</script>
 <script>{rd("nastro.js")}</script>
 </body>
 </html>
