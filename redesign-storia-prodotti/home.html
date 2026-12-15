@@ -370,7 +370,8 @@ html:not(.js) [data-zoom]{cursor:default}
 
 /* ================= HOME (prova): «Il solito, dal 1880.» e il nastro del logo =================
    L'arancio del logo, che nelle altre pagine resta solo nel logo, qui torna nel nastro e solo lì. */
-.nastro{position:fixed;left:0;top:0;display:block;pointer-events:none}
+#content{position:relative}
+.nastro{position:absolute;left:0;top:0;display:block;pointer-events:none;will-change:transform}
 /* strati: sfondi delle sezioni < nastro dietro (1) < contenuti (2) < nastro davanti (3) < testata (50).
    Le sezioni non devono creare un contesto di sovrapposizione, altrimenti il nastro non ci passa in mezzo. */
 .nastro--dietro{z-index:1}.nastro--davanti{z-index:3}
@@ -868,7 +869,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 
   if (!THREE || !d.querySelector('[data-avvolgi]')) return;
 
-  var W, H, L, D, FOV = 30, rd = [], env = [], scena, cam, nastro, geo, luce, ombra, mat, tex, texCanvas;
+  var W, H, L, D, PAD = 0, HC = 0, TOP0 = 0, FOV = 30, rd = [], env = [], scena, cam, nastro, geo, luce, ombra, mat, tex, texCanvas;
   var PX = [], PY = [], PZ = [], NV = 0, lento = null, mostra = -1, sporco = true, testo = TESTO;
 
   function alto(v, h) { return /px$/.test(v) ? parseFloat(v) : h * parseFloat(v); }
@@ -893,7 +894,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     main.insertBefore(rd[0].domElement, main.firstChild); main.appendChild(rd[1].domElement);
 
     scena = new THREE.Scene();
-    cam = new THREE.PerspectiveCamera(FOV, 1, 10, 20000);
+    /* camera ortografica: il nastro scorre esattamente come la pagina, senza parallasse */
+    cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 10, 20000);
     luce = new THREE.DirectionalLight(0xfff3e4, 2.4);
     luce.castShadow = true; luce.shadow.mapSize.set(2048, 2048); luce.shadow.radius = 6; luce.shadow.bias = -.0004;
     scena.add(luce); scena.add(luce.target);
@@ -1029,8 +1031,14 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 
   function misura() {
     var dpr = Math.min(w.devicePixelRatio || 1, 2);
-    rd.forEach(function (r) { r.setPixelRatio(dpr); r.setSize(W, H); });
-    cam.aspect = W / H; D = (H / 2) / Math.tan(FOV * Math.PI / 360); cam.updateProjectionMatrix();
+    /* il canvas sta nella pagina (non fisso) ed è più alto dello schermo: scorre insieme al contenuto
+       anche fra un disegno e l'altro, quindi non resta mai indietro rispetto agli strati sopra */
+    PAD = Math.round(H * .3); HC = H + 2 * PAD;
+    var main = d.getElementById('content');
+    TOP0 = main.getBoundingClientRect().top + w.scrollY;
+    rd.forEach(function (r) { r.setPixelRatio(dpr); r.setSize(W, HC); });
+    D = (H / 2) / Math.tan(FOV * Math.PI / 360);
+    cam.left = -W / 2; cam.right = W / 2; cam.top = HC / 2; cam.bottom = -HC / 2; cam.updateProjectionMatrix();
   }
 
   /* il capo cresce in modo continuo (fra un punto e l'altro) ed è tagliato in diagonale, come un nastro vero */
@@ -1056,19 +1064,23 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     /* il capo segue lo scroll alla lettera: nessun ritardo, così il nastro non «oscilla» su e giù */
     lento = sy;
     /* il nastro nasce mentre si scorre: il capo avanza fino a poco sotto la metà dello schermo */
-    /* all'apertura il nastro è già disteso nella hero, con il capo che si arriccia sotto il payoff; poi avanza con lo scroll */
-    var lim = -Math.max(lento + H * .62, H * .8), lo = 0, hi = NV - 1;
+    /* all'apertura il nastro è già disteso nella hero, con il capo che si arriccia sotto il payoff, e avanza subito con lo scroll */
+    var lim = -(lento + H * .8), lo = 0, hi = NV - 1;
     while (lo < hi) { var k = (lo + hi) >> 1; if (PY[k] > lim) lo = k + 1; else hi = k; }
     var meta = calmo ? NV - 1 : lo;
     mostra = meta;
     taglia(Math.min(NV - 1.001, Math.max(1, mostra)));
 
-    var cy = -(sy + H / 2);
+    /* il canvas copre da sy-PAD a sy+H+PAD nella pagina, senza uscire dal contenuto */
+    var main = d.getElementById('content'), maxT = TOP0 + main.offsetHeight - HC;
+    var top = Math.max(TOP0, Math.min(sy - PAD, maxT));
+    rd.forEach(function (r) { r.domElement.style.transform = 'translate3d(0,' + (top - TOP0) + 'px,0)'; });
+    var cy = -(top + HC / 2);
     cam.position.set(0, cy, D); cam.lookAt(0, cy, 0);
     luce.position.set(-W * .25, cy + H * .5, 2600); luce.target.position.set(0, cy, 0);
-    var sc = luce.shadow.camera, m = Math.max(W, H) * .8;
+    var sc = luce.shadow.camera, m = Math.max(W, HC) * .8;
     sc.left = -m; sc.right = m; sc.top = m; sc.bottom = -m; sc.near = 10; sc.far = 5000; sc.updateProjectionMatrix();
-    ombra.position.set(0, cy, 1.5); ombra.scale.set(W * 1.4, H * 1.4, 1);
+    ombra.position.set(0, cy, 1.5); ombra.scale.set(W * 1.4, HC * 1.4, 1);
 
     ombra.visible = false; scena.environment = env[0]; rd[0].render(scena, cam);
     ombra.visible = true; scena.environment = env[1]; rd[1].render(scena, cam);

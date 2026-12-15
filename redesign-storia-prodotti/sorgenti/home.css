@@ -1,7 +1,8 @@
 
 /* ================= HOME (prova): «Il solito, dal 1880.» e il nastro del logo =================
    L'arancio del logo, che nelle altre pagine resta solo nel logo, qui torna nel nastro e solo lì. */
-.nastro{position:fixed;left:0;top:0;display:block;pointer-events:none}
+#content{position:relative}
+.nastro{position:absolute;left:0;top:0;display:block;pointer-events:none;will-change:transform}
 /* strati: sfondi delle sezioni < nastro dietro (1) < contenuti (2) < nastro davanti (3) < testata (50).
    Le sezioni non devono creare un contesto di sovrapposizione, altrimenti il nastro non ci passa in mezzo. */
 .nastro--dietro{z-index:1}.nastro--davanti{z-index:3}
