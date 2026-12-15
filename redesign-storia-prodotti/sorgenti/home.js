@@ -117,13 +117,13 @@
     /* lo scorrimento «morbido»: insegue quello vero con un'inerzia, così onde, riflessi e scritta scivolano */
     lento = lento == null || calmo || !dt ? sy : lento + (sy - lento) * Math.min(1, dt * 5);
     t = calmo ? 0 : lento / 150;
-    /* quanto nastro è srotolato: fino a poco sopra il fondo dello schermo */
-    var lim = lento + H * .9, k = 0, lo = 0, hi = n - 1;
+    /* il nastro «nasce» mentre si scorre: il capo avanza fino a poco sotto la metà dello schermo */
+    var lim = lento + H * .62, k = 0, lo = 0, hi = n - 1;
     while (lo < hi) { k = (lo + hi) >> 1; if (YMAX[k] < lim) lo = k + 1; else hi = k; }
     var meta = lo;
     mostra = mostra < 0 || calmo || !dt ? meta : mostra + (meta - mostra) * Math.min(1, dt * 8);
     var fine = Math.min(n - 1, Math.round(mostra));
-    var amp = calmo ? 0 : 6, gir = calmo ? 0 : .14;
+    var amp = calmo ? 0 : 3, gir = calmo ? 0 : .08;
 
     cb.clearRect(0, 0, W, H); cf.clearRect(0, 0, W, H);
     var y0 = sy - L * 3, y1 = sy + H + L * 3;
