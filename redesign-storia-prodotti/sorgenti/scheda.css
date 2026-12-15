@@ -1,0 +1,144 @@
+/* Gelateria Fassi — scheda prodotto. Si aggiunge a stile.css.
+   Riferimento: la scheda di Caffè Gilli (titolo e testo a sinistra, prodotto al centro su un pannello
+   verticale color carta, scelta e acquisto a destra, «guarda anche» su un pannello pieno);
+   da Lucciano's la parola grande dietro al prodotto. */
+
+.pd{padding:clamp(16px,2.4vw,34px) var(--pad) clamp(56px,7vw,110px)}
+.pd .crumbs{margin-bottom:clamp(22px,3.2vw,46px);line-height:1.7}
+.pd__grid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "stage" "buy" "desc";gap:clamp(24px,6vw,36px)}
+.pd__head{grid-area:head}.pd__stage{grid-area:stage}.pd__buy{grid-area:buy}.pd__desc{grid-area:desc}
+
+/* titolo */
+.pd__kick{color:var(--bordeaux);margin-bottom:14px}
+/* il corpo del titolo non supera mai quello che fa stare la parola più lunga nella colonna (--w = lettere della parola più lunga) */
+.pd h1{--fs:clamp(40px,11vw,64px);font:400 var(--fs)/1 var(--serif);font-size:min(var(--fs),calc(100cqw / (var(--w,10) * .7)));text-transform:uppercase;letter-spacing:.012em;text-wrap:balance;overflow-wrap:break-word}
+.pd--m h1{--fs:clamp(32px,8vw,46px);line-height:1.04}
+.pd--l h1{--fs:clamp(26px,6.4vw,36px);line-height:1.08}
+.pd__where{display:block;margin-top:14px;font:500 12px/1.5 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}
+
+/* pannello del prodotto */
+.pd__frame{position:relative;width:100%;aspect-ratio:4/4.9;overflow:hidden;background:var(--carta1);outline:none;touch-action:pan-y}
+.pd.k1 .pd__frame,.pd.k1 .pd__thumb{background:var(--carta2)}
+.pd.k2 .pd__frame,.pd.k2 .pd__thumb{background:var(--carta3)}
+.pd__frame:focus-visible{outline:2px solid var(--bordeaux);outline-offset:3px}
+.pd__frame .p__badge{left:14px;top:14px;z-index:3}
+/* ogni foto ha il suo fondo color carta: la fusione «multiply» resta dentro la foto anche mentre sfuma */
+.pd__slide{position:absolute;inset:0;background:inherit;container-type:inline-size;opacity:0;visibility:hidden;transition:opacity .7s var(--ease),visibility 0s .7s}
+.pd__slide.is-on{opacity:1;visibility:visible;transition:opacity .7s var(--ease)}
+.pd__slide::before{content:attr(data-ghost);position:absolute;left:50%;top:5%;transform:translateX(-50%);white-space:nowrap;font:italic 500 44px/1 var(--serif);font-size:min(30cqw,calc(185cqw / var(--n,8)));letter-spacing:-.02em;color:rgba(254,255,246,.62);pointer-events:none}
+.pd__slide button{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.pd__slide img{position:absolute;left:9%;top:17%;width:82%;height:72%;object-fit:contain;mix-blend-mode:multiply;transform:scale(.95);transition:transform 1.3s var(--ease);-webkit-user-drag:none;user-select:none}
+.pd__slide.is-on img{transform:none}
+.pd__slide--photo::before,.pd__slide--art::before{content:none}
+/* una grafica già impaginata (il pandoro) si mostra intera, come un manifesto appoggiato sulla carta */
+.pd__slide--art img{left:7%;top:7%;width:86%;height:86%;object-fit:contain;mix-blend-mode:normal;transform:none}
+.pd__slide--photo img{left:0;top:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:normal;transform:scale(1.05)}
+.pd__nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:12px;min-height:56px}
+.pd__thumbs{display:flex;flex-wrap:wrap;gap:8px}
+.pd__thumb{position:relative;width:56px;height:56px;padding:0;border:0;background:var(--carta1);cursor:pointer;overflow:hidden}
+.pd__thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:5px;mix-blend-mode:multiply}
+.pd__thumb--photo img{object-fit:cover;padding:0;mix-blend-mode:normal}
+.pd__thumb::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.pd__thumb[aria-current="true"]::after{transform:none}
+.pd__count{font:600 12px/1 var(--sans);letter-spacing:.2em;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* senza script restano la prima foto e il modulo: i comandi che non farebbero nulla si nascondono */
+html:not(.js) .pd__nav,html:not(.js) .pd__total{display:none}
+html:not(.js) .pd__slide button{cursor:default}
+html:not(.js) .qty{grid-template-columns:86px}
+html:not(.js) .qty button{display:none}
+
+/* testi */
+.pd__text{font-size:16px;line-height:1.7;max-width:34em}
+.pd__text p + p,.pd__text ul + p,.pd__text p + ul{margin-top:1em}
+.pd__text strong{font-weight:600}
+.pd__text a{text-underline-offset:3px}
+.pd__text .ev{color:var(--bordeaux)}   /* le offerte a tempo che il sito scrive in rosso */
+.pd__text ul.is-long{columns:130px 2;column-gap:26px}   /* due colonne solo se ci stanno larghe almeno 130 px l'una */
+.pd__text li{position:relative;padding-left:16px;break-inside:avoid}
+.pd__text li + li{margin-top:5px}
+.pd__text li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--bordeaux)}
+.pd__avail{margin-top:clamp(20px,2.4vw,30px);color:var(--ink2)}
+.acc{margin-top:clamp(20px,2.4vw,30px);border-bottom:1px solid var(--ink)}
+.acc summary{display:flex;justify-content:space-between;align-items:center;padding:14px 0;cursor:pointer;list-style:none;font:600 13px/1.3 var(--sans);letter-spacing:.04em}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font:300 22px/1 var(--sans)}
+.acc[open] summary::after{content:"–"}
+.acc table{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:13.5px}
+.acc td{padding:7px 8px 7px 0;border-top:1px solid var(--line);vertical-align:top}
+
+/* acquisto */
+.pd__buy{display:grid;gap:clamp(18px,2vw,24px);align-content:start}
+.pd__price{font:500 clamp(27px,2.3vw,34px)/1.1 var(--sans);font-variant-numeric:tabular-nums}
+.pd__price del{margin-right:.5em;font-size:.58em;font-weight:400;color:var(--ink2)}
+.pd__price ins{text-decoration:none}
+.pd__sub{display:block;margin-top:9px;font:400 13px/1.3 var(--sans);letter-spacing:.03em;color:var(--ink2)}
+.pd__sub strong{font-weight:600;color:var(--ink)}
+.opt{min-width:0;margin:0;padding:0;border:0}
+.opt legend{margin-bottom:11px;padding:0;font:600 12px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.opt__list{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:block}
+.chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.chip span{display:block;padding:10px 17px;border:1px solid rgba(33,33,33,.3);border-radius:22px;font:400 14.5px/1.35 var(--sans);transition:background-color .3s,color .3s,border-color .3s}
+.chip:hover span{border-color:var(--ink)}
+.chip input:checked + span{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip input:focus-visible + span{outline:2px solid var(--bordeaux);outline-offset:3px}
+.chip input:disabled{cursor:not-allowed}
+.chip input:disabled + span{border-style:dashed;border-color:rgba(33,33,33,.3);color:var(--ink2);text-decoration:line-through;opacity:.6}
+.pd__vdesc{font:400 14px/1.6 var(--sans);color:var(--ink2)}
+.pd__row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.qty__lab,.pd__total span{display:block;margin-bottom:9px;font:600 12px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.qty{display:inline-grid;grid-template-columns:46px 50px 46px;align-items:center;height:48px;border:1px solid rgba(33,33,33,.3);border-radius:999px}
+.qty button{height:100%;padding:0;border:0;border-radius:999px;background:none;cursor:pointer;font:300 22px/1 var(--sans)}
+.qty input{width:100%;padding:0;border:0;background:none;text-align:center;font:500 16px/1 var(--sans);color:inherit;-moz-appearance:textfield;appearance:textfield}
+.qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.pd__total{text-align:right}
+.pd__total b{font:500 22px/1 var(--sans);font-variant-numeric:tabular-nums}
+button.pill{cursor:pointer;background:none;-webkit-appearance:none;appearance:none}
+.pill--fill,button.pill--fill{--y:520%;width:100%;height:56px;background:var(--bordeaux);border-color:var(--bordeaux);color:#fff;font-size:12.5px}
+.pill--fill::before{background:var(--dark)}
+.pill--fill span::after{color:#fff}
+.pill--fill[aria-disabled="true"]{opacity:.5}
+.pd__msg{font:500 13.5px/1.5 var(--sans);color:var(--bordeaux)}
+.pd__msg:empty{display:none}
+.pd__reset{justify-self:start;padding:0;border:0;background:none;cursor:pointer;font:500 11.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px;color:var(--ink2)}
+.pd__note{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border:1px solid var(--line);background:var(--bg2);font:400 14px/1.6 var(--sans)}
+.pd__note svg{flex:none;width:26px;height:26px;margin-top:2px;color:var(--bordeaux)}
+.pd__note b{display:block;margin-bottom:5px;font:600 12px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.pd__note strong{font-weight:600}
+
+@media (min-width:1000px){
+  .pd__grid{grid-template-columns:minmax(0,1fr) minmax(330px,33vw) minmax(0,1fr);grid-template-areas:"head stage buy" "desc stage buy";grid-template-rows:auto 1fr;column-gap:clamp(34px,4.8vw,84px);row-gap:clamp(22px,2.6vw,38px)}
+  .pd__stage{align-self:start;position:sticky;top:calc(var(--hh) + 22px)}
+  /* la foto con le sue miniature deve stare nel primo schermo già all'apertura, quando sopra ci sono ancora le briciole */
+  .pd__frame{max-height:calc(100vh - var(--hh) - 176px);max-height:calc(100svh - var(--hh) - 176px);min-height:260px}
+  .pd__buy{padding-top:6px}
+  .pd h1{--fs:clamp(44px,4.5vw,78px)}
+  .pd--m h1{--fs:clamp(32px,3.1vw,52px)}
+  .pd--l h1{--fs:clamp(25px,2.25vw,38px)}
+}
+
+/* barra d'acquisto sul telefono */
+.buybar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(254,255,246,.97);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .5s var(--ease)}
+.buybar.on{transform:none}
+.buybar p{min-width:0;font:500 16px/1.2 var(--sans);font-variant-numeric:tabular-nums}
+.buybar .pill{--y:400%;flex:none;height:44px;background:var(--bordeaux);border-color:var(--bordeaux);color:#fff}
+.buybar .pill::before{background:var(--dark)}
+.buybar .pill span::after{color:#fff}
+@media (min-width:1000px){.buybar{display:none}}
+/* tablet in piedi: la foto non occupa tutto lo schermo, il prezzo resta in vista */
+@media (min-width:600px) and (max-width:999px){.pd__frame{max-height:54vh;max-height:54svh}}
+@media (max-width:999px){body:has(.buybar) .foot{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px) + 28px)}}
+
+/* frase dalla Storia */
+.pd-story{padding:clamp(60px,9vw,130px) var(--pad);background:var(--bg2);text-align:center}
+.pd-story .lab{color:var(--bordeaux)}
+.pd-story q{display:block;max-width:21em;margin:clamp(16px,2vw,26px) auto clamp(24px,3vw,38px);font:italic 400 clamp(25px,3.2vw,46px)/1.2 var(--serif);quotes:"«" "»";text-wrap:balance}
+
+/* prodotti correlati */
+.rel{padding:clamp(56px,8vw,120px) var(--pad) clamp(60px,8vw,120px);background:var(--carta1)}
+.rel h2{font:400 clamp(32px,4.6vw,68px)/1 var(--serif);text-transform:uppercase;letter-spacing:.012em}
+.rel__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4vw,56px) var(--gap);margin-top:clamp(28px,4vw,56px)}
+.rel .p{display:flex;flex-direction:column;grid-row:auto}
+.rel .p__media,.rel .k1 .p__media,.rel .k2 .p__media{background:var(--bg)}
+.rel .p__info{padding-bottom:0}
+@media (min-width:1000px){.rel__grid{grid-template-columns:repeat(4,minmax(0,1fr))}}

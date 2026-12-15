@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="it-IT" prefix="og: https://ogp.me/ns#">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="profile" href="https://gmpg.org/xfn/11">
+	<script data-cfasync="false" data-no-defer="1" data-no-minify="1" data-no-optimize="1">var ewww_webp_supported=!1;function check_webp_feature(A,e){var w;e=void 0!==e?e:function(){},ewww_webp_supported?e(ewww_webp_supported):((w=new Image).onload=function(){ewww_webp_supported=0<w.width&&0<w.height,e&&e(ewww_webp_supported)},w.onerror=function(){e&&e(!1)},w.src="data:image/webp;base64,"+{alpha:"UklGRkoAAABXRUJQVlA4WAoAAAAQAAAAAAAAAAAAQUxQSAwAAAARBxAR/Q9ERP8DAABWUDggGAAAABQBAJ0BKgEAAQAAAP4AAA3AAP7mtQAAAA=="}[A])}check_webp_feature("alpha");</script><script data-cfasync="false" data-no-defer="1" data-no-minify="1" data-no-optimize="1">var Arrive=function(c,w){"use strict";if(c.MutationObserver&&"undefined"!=typeof HTMLElement){var r,a=0,u=(r=HTMLElement.prototype.matches||HTMLElement.prototype.webkitMatchesSelector||HTMLElement.prototype.mozMatchesSelector||HTMLElement.prototype.msMatchesSelector,{matchesSelector:function(e,t){return e instanceof HTMLElement&&r.call(e,t)},addMethod:function(e,t,r){var a=e[t];e[t]=function(){return r.length==arguments.length?r.apply(this,arguments):"function"==typeof a?a.apply(this,arguments):void 0}},callCallbacks:function(e,t){t&&t.options.onceOnly&&1==t.firedElems.length&&(e=[e[0]]);for(var r,a=0;r=e[a];a++)r&&r.callback&&r.callback.call(r.elem,r.elem);t&&t.options.onceOnly&&1==t.firedElems.length&&t.me.unbindEventWithSelectorAndCallback.call(t.target,t.selector,t.callback)},checkChildNodesRecursively:function(e,t,r,a){for(var i,n=0;i=e[n];n++)r(i,t,a)&&a.push({callback:t.callback,elem:i}),0<i.childNodes.length&&u.checkChildNodesRecursively(i.childNodes,t,r,a)},mergeArrays:function(e,t){var r,a={};for(r in e)e.hasOwnProperty(r)&&(a[r]=e[r]);for(r in t)t.hasOwnProperty(r)&&(a[r]=t[r]);return a},toElementsArray:function(e){return e=void 0!==e&&("number"!=typeof e.length||e===c)?[e]:e}}),e=(l.prototype.addEvent=function(e,t,r,a){a={target:e,selector:t,options:r,callback:a,firedElems:[]};return this._beforeAdding&&this._beforeAdding(a),this._eventsBucket.push(a),a},l.prototype.removeEvent=function(e){for(var t,r=this._eventsBucket.length-1;t=this._eventsBucket[r];r--)e(t)&&(this._beforeRemoving&&this._beforeRemoving(t),(t=this._eventsBucket.splice(r,1))&&t.length&&(t[0].callback=null))},l.prototype.beforeAdding=function(e){this._beforeAdding=e},l.prototype.beforeRemoving=function(e){this._beforeRemoving=e},l),t=function(i,n){var o=new e,l=this,s={fireOnAttributesModification:!1};return o.beforeAdding(function(t){var e=t.target;e!==c.document&&e!==c||(e=document.getElementsByTagName("html")[0]);var r=new MutationObserver(function(e){n.call(this,e,t)}),a=i(t.options);r.observe(e,a),t.observer=r,t.me=l}),o.beforeRemoving(function(e){e.observer.disconnect()}),this.bindEvent=function(e,t,r){t=u.mergeArrays(s,t);for(var a=u.toElementsArray(this),i=0;i<a.length;i++)o.addEvent(a[i],e,t,r)},this.unbindEvent=function(){var r=u.toElementsArray(this);o.removeEvent(function(e){for(var t=0;t<r.length;t++)if(this===w||e.target===r[t])return!0;return!1})},this.unbindEventWithSelectorOrCallback=function(r){var a=u.toElementsArray(this),i=r,e="function"==typeof r?function(e){for(var t=0;t<a.length;t++)if((this===w||e.target===a[t])&&e.callback===i)return!0;return!1}:function(e){for(var t=0;t<a.length;t++)if((this===w||e.target===a[t])&&e.selector===r)return!0;return!1};o.removeEvent(e)},this.unbindEventWithSelectorAndCallback=function(r,a){var i=u.toElementsArray(this);o.removeEvent(function(e){for(var t=0;t<i.length;t++)if((this===w||e.target===i[t])&&e.selector===r&&e.callback===a)return!0;return!1})},this},i=new function(){var s={fireOnAttributesModification:!1,onceOnly:!1,existing:!1};function n(e,t,r){return!(!u.matchesSelector(e,t.selector)||(e._id===w&&(e._id=a++),-1!=t.firedElems.indexOf(e._id)))&&(t.firedElems.push(e._id),!0)}var c=(i=new t(function(e){var t={attributes:!1,childList:!0,subtree:!0};return e.fireOnAttributesModification&&(t.attributes=!0),t},function(e,i){e.forEach(function(e){var t=e.addedNodes,r=e.target,a=[];null!==t&&0<t.length?u.checkChildNodesRecursively(t,i,n,a):"attributes"===e.type&&n(r,i)&&a.push({callback:i.callback,elem:r}),u.callCallbacks(a,i)})})).bindEvent;return i.bindEvent=function(e,t,r){t=void 0===r?(r=t,s):u.mergeArrays(s,t);var a=u.toElementsArray(this);if(t.existing){for(var i=[],n=0;n<a.length;n++)for(var o=a[n].querySelectorAll(e),l=0;l<o.length;l++)i.push({callback:r,elem:o[l]});if(t.onceOnly&&i.length)return r.call(i[0].elem,i[0].elem);setTimeout(u.callCallbacks,1,i)}c.call(this,e,t,r)},i},o=new function(){var a={};function i(e,t){return u.matchesSelector(e,t.selector)}var n=(o=new t(function(){return{childList:!0,subtree:!0}},function(e,r){e.forEach(function(e){var t=e.removedNodes,e=[];null!==t&&0<t.length&&u.checkChildNodesRecursively(t,r,i,e),u.callCallbacks(e,r)})})).bindEvent;return o.bindEvent=function(e,t,r){t=void 0===r?(r=t,a):u.mergeArrays(a,t),n.call(this,e,t,r)},o};d(HTMLElement.prototype),d(NodeList.prototype),d(HTMLCollection.prototype),d(HTMLDocument.prototype),d(Window.prototype);var n={};return s(i,n,"unbindAllArrive"),s(o,n,"unbindAllLeave"),n}function l(){this._eventsBucket=[],this._beforeAdding=null,this._beforeRemoving=null}function s(e,t,r){u.addMethod(t,r,e.unbindEvent),u.addMethod(t,r,e.unbindEventWithSelectorOrCallback),u.addMethod(t,r,e.unbindEventWithSelectorAndCallback)}function d(e){e.arrive=i.bindEvent,s(i,e,"unbindArrive"),e.leave=o.bindEvent,s(o,e,"unbindLeave")}}(window,void 0),ewww_webp_supported=!1;function check_webp_feature(e,t){var r;ewww_webp_supported?t(ewww_webp_supported):((r=new Image).onload=function(){ewww_webp_supported=0<r.width&&0<r.height,t(ewww_webp_supported)},r.onerror=function(){t(!1)},r.src="data:image/webp;base64,"+{alpha:"UklGRkoAAABXRUJQVlA4WAoAAAAQAAAAAAAAAAAAQUxQSAwAAAARBxAR/Q9ERP8DAABWUDggGAAAABQBAJ0BKgEAAQAAAP4AAA3AAP7mtQAAAA==",animation:"UklGRlIAAABXRUJQVlA4WAoAAAASAAAAAAAAAAAAQU5JTQYAAAD/////AABBTk1GJgAAAAAAAAAAAAAAAAAAAGQAAABWUDhMDQAAAC8AAAAQBxAREYiI/gcA"}[e])}function ewwwLoadImages(e){if(e){for(var t=document.querySelectorAll(".batch-image img, .image-wrapper a, .ngg-pro-masonry-item a, .ngg-galleria-offscreen-seo-wrapper a"),r=0,a=t.length;r<a;r++)ewwwAttr(t[r],"data-src",t[r].getAttribute("data-webp")),ewwwAttr(t[r],"data-thumbnail",t[r].getAttribute("data-webp-thumbnail"));for(var i=document.querySelectorAll("div.woocommerce-product-gallery__image"),r=0,a=i.length;r<a;r++)ewwwAttr(i[r],"data-thumb",i[r].getAttribute("data-webp-thumb"))}for(var n=document.querySelectorAll("video"),r=0,a=n.length;r<a;r++)ewwwAttr(n[r],"poster",e?n[r].getAttribute("data-poster-webp"):n[r].getAttribute("data-poster-image"));for(var o,l=document.querySelectorAll("img.ewww_webp_lazy_load"),r=0,a=l.length;r<a;r++)e&&(ewwwAttr(l[r],"data-lazy-srcset",l[r].getAttribute("data-lazy-srcset-webp")),ewwwAttr(l[r],"data-srcset",l[r].getAttribute("data-srcset-webp")),ewwwAttr(l[r],"data-lazy-src",l[r].getAttribute("data-lazy-src-webp")),ewwwAttr(l[r],"data-src",l[r].getAttribute("data-src-webp")),ewwwAttr(l[r],"data-orig-file",l[r].getAttribute("data-webp-orig-file")),ewwwAttr(l[r],"data-medium-file",l[r].getAttribute("data-webp-medium-file")),ewwwAttr(l[r],"data-large-file",l[r].getAttribute("data-webp-large-file")),null!=(o=l[r].getAttribute("srcset"))&&!1!==o&&o.includes("R0lGOD")&&ewwwAttr(l[r],"src",l[r].getAttribute("data-lazy-src-webp"))),l[r].className=l[r].className.replace(/\bewww_webp_lazy_load\b/,"");for(var s=document.querySelectorAll(".ewww_webp"),r=0,a=s.length;r<a;r++)e?(ewwwAttr(s[r],"srcset",s[r].getAttribute("data-srcset-webp")),ewwwAttr(s[r],"src",s[r].getAttribute("data-src-webp")),ewwwAttr(s[r],"data-orig-file",s[r].getAttribute("data-webp-orig-file")),ewwwAttr(s[r],"data-medium-file",s[r].getAttribute("data-webp-medium-file")),ewwwAttr(s[r],"data-large-file",s[r].getAttribute("data-webp-large-file")),ewwwAttr(s[r],"data-large_image",s[r].getAttribute("data-webp-large_image")),ewwwAttr(s[r],"data-src",s[r].getAttribute("data-webp-src"))):(ewwwAttr(s[r],"srcset",s[r].getAttribute("data-srcset-img")),ewwwAttr(s[r],"src",s[r].getAttribute("data-src-img"))),s[r].className=s[r].className.replace(/\bewww_webp\b/,"ewww_webp_loaded");window.jQuery&&jQuery.fn.isotope&&jQuery.fn.imagesLoaded&&(jQuery(".fusion-posts-container-infinite").imagesLoaded(function(){jQuery(".fusion-posts-container-infinite").hasClass("isotope")&&jQuery(".fusion-posts-container-infinite").isotope()}),jQuery(".fusion-portfolio:not(.fusion-recent-works) .fusion-portfolio-wrapper").imagesLoaded(function(){jQuery(".fusion-portfolio:not(.fusion-recent-works) .fusion-portfolio-wrapper").isotope()}))}function ewwwWebPInit(e){ewwwLoadImages(e),ewwwNggLoadGalleries(e),document.arrive(".ewww_webp",function(){ewwwLoadImages(e)}),document.arrive(".ewww_webp_lazy_load",function(){ewwwLoadImages(e)}),document.arrive("videos",function(){ewwwLoadImages(e)}),"loading"==document.readyState?document.addEventListener("DOMContentLoaded",ewwwJSONParserInit):("undefined"!=typeof galleries&&ewwwNggParseGalleries(e),ewwwWooParseVariations(e))}function ewwwAttr(e,t,r){null!=r&&!1!==r&&e.setAttribute(t,r)}function ewwwJSONParserInit(){"undefined"!=typeof galleries&&check_webp_feature("alpha",ewwwNggParseGalleries),check_webp_feature("alpha",ewwwWooParseVariations)}function ewwwWooParseVariations(e){if(e)for(var t=document.querySelectorAll("form.variations_form"),r=0,a=t.length;r<a;r++){var i=t[r].getAttribute("data-product_variations"),n=!1;try{for(var o in i=JSON.parse(i))void 0!==i[o]&&void 0!==i[o].image&&(void 0!==i[o].image.src_webp&&(i[o].image.src=i[o].image.src_webp,n=!0),void 0!==i[o].image.srcset_webp&&(i[o].image.srcset=i[o].image.srcset_webp,n=!0),void 0!==i[o].image.full_src_webp&&(i[o].image.full_src=i[o].image.full_src_webp,n=!0),void 0!==i[o].image.gallery_thumbnail_src_webp&&(i[o].image.gallery_thumbnail_src=i[o].image.gallery_thumbnail_src_webp,n=!0),void 0!==i[o].image.thumb_src_webp&&(i[o].image.thumb_src=i[o].image.thumb_src_webp,n=!0));n&&ewwwAttr(t[r],"data-product_variations",JSON.stringify(i))}catch(e){}}}function ewwwNggParseGalleries(e){if(e)for(var t in galleries){var r=galleries[t];galleries[t].images_list=ewwwNggParseImageList(r.images_list)}}function ewwwNggLoadGalleries(e){e&&document.addEventListener("ngg.galleria.themeadded",function(e,t){window.ngg_galleria._create_backup=window.ngg_galleria.create,window.ngg_galleria.create=function(e,t){var r=$(e).data("id");return galleries["gallery_"+r].images_list=ewwwNggParseImageList(galleries["gallery_"+r].images_list),window.ngg_galleria._create_backup(e,t)}})}function ewwwNggParseImageList(e){for(var t in e){var r=e[t];if(void 0!==r["image-webp"]&&(e[t].image=r["image-webp"],delete e[t]["image-webp"]),void 0!==r["thumb-webp"]&&(e[t].thumb=r["thumb-webp"],delete e[t]["thumb-webp"]),void 0!==r.full_image_webp&&(e[t].full_image=r.full_image_webp,delete e[t].full_image_webp),void 0!==r.srcsets)for(var a in r.srcsets)nggSrcset=r.srcsets[a],void 0!==r.srcsets[a+"-webp"]&&(e[t].srcsets[a]=r.srcsets[a+"-webp"],delete e[t].srcsets[a+"-webp"]);if(void 0!==r.full_srcsets)for(var i in r.full_srcsets)nggFSrcset=r.full_srcsets[i],void 0!==r.full_srcsets[i+"-webp"]&&(e[t].full_srcsets[i]=r.full_srcsets[i+"-webp"],delete e[t].full_srcsets[i+"-webp"])}return e}check_webp_feature("alpha",ewwwWebPInit);</script>
+<!-- Google Tag Manager for WordPress by gtm4wp.com -->
+<script data-cfasync="false" data-pagespeed-no-defer>
+	var gtm4wp_datalayer_name = "dataLayer";
+	var dataLayer = dataLayer || [];
+	const gtm4wp_use_sku_instead = 0;
+	const gtm4wp_currency = 'EUR';
+	const gtm4wp_product_per_impression = 0;
+	const gtm4wp_clear_ecommerce = false;
+	const gtm4wp_datalayer_max_timeout = 2000;
+</script>
+<!-- End Google Tag Manager for WordPress by gtm4wp.com -->
+<!-- Ottimizzazione per i motori di ricerca di Rank Math - https://rankmath.com/ -->
+<title>Vaschetta di panna - Gelateria Fassi | Dal 1880 la gelateria di Roma, Palazzo del Freddo</title>
+<meta name="description" content="La nostra famosa Panna artigianale"/>
+<meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"/>
+<link rel="canonical" href="https://www.gelateriafassi.com/prodotto/vaschetta-panna/" />
+<meta property="og:locale" content="it_IT" />
+<meta property="og:type" content="product" />
+<meta property="og:title" content="Vaschetta di panna - Gelateria Fassi | Dal 1880 la gelateria di Roma, Palazzo del Freddo" />
+<meta property="og:description" content="La nostra famosa Panna artigianale" />
+<meta property="og:url" content="https://www.gelateriafassi.com/prodotto/vaschetta-panna/" />
+<meta property="og:site_name" content="Gelateria Fassi | Dal 1880 la gelateria di Roma, Palazzo del Freddo" />
+<meta property="og:updated_time" content="2026-06-12T16:45:45+01:00" />
+<meta property="og:image" content="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg" />
+<meta property="og:image:secure_url" content="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg" />
+<meta property="og:image:width" content="1080" />
+<meta property="og:image:height" content="1080" />
+<meta property="og:image:alt" content="Vaschetta di panna" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="product:brand" content="Gelateria Fassi" />
+<meta property="product:availability" content="instock" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Vaschetta di panna - Gelateria Fassi | Dal 1880 la gelateria di Roma, Palazzo del Freddo" />
+<meta name="twitter:description" content="La nostra famosa Panna artigianale" />
+<meta name="twitter:image" content="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg" />
+<meta name="twitter:label1" content="Prezzo" />
+<meta name="twitter:data1" content="5,40&nbsp;&euro; - 18,00&nbsp;&euro;" />
+<meta name="twitter:label2" content="Disponibilità" />
+<meta name="twitter:data2" content="In stock" />
+<script type="application/ld+json" class="rank-math-schema-pro">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.gelateriafassi.com/#organization","name":"Gelateria Fassi","url":"https://www.gelateriafassi.com","logo":{"@type":"ImageObject","@id":"https://www.gelateriafassi.com/#logo","url":"https://www.gelateriafassi.com/wp-content/uploads/2021/11/gelateira-fassi-logo.svg","contentUrl":"https://www.gelateriafassi.com/wp-content/uploads/2021/11/gelateira-fassi-logo.svg","caption":"Gelateria Fassi | Dal 1880 la gelateria di Roma, Palazzo del Freddo","inLanguage":"it-IT"}},{"@type":"WebSite","@id":"https://www.gelateriafassi.com/#website","url":"https://www.gelateriafassi.com","name":"Gelateria Fassi | Dal 1880 la gelateria di Roma, Palazzo del Freddo","publisher":{"@id":"https://www.gelateriafassi.com/#organization"},"inLanguage":"it-IT"},{"@type":"ImageObject","@id":"https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg","url":"https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg","width":"1080","height":"1080","inLanguage":"it-IT"},{"@type":"BreadcrumbList","@id":"https://www.gelateriafassi.com/prodotto/vaschetta-panna/#breadcrumb","itemListElement":[{"@type":"ListItem","position":"1","item":{"@id":"https://www.gelateriafassi.com","name":"Home"}},{"@type":"ListItem","position":"2","item":{"@id":"https://www.gelateriafassi.com/categoria-prodotto/prodotti/","name":"Prodotti"}},{"@type":"ListItem","position":"3","item":{"@id":"https://www.gelateriafassi.com/prodotto/vaschetta-panna/","name":"Vaschetta di panna"}}]},{"@type":"WebPage","@id":"https://www.gelateriafassi.com/prodotto/vaschetta-panna/#webpage","url":"https://www.gelateriafassi.com/prodotto/vaschetta-panna/","name":"Vaschetta di panna - Gelateria Fassi | Dal 1880 la gelateria di Roma, Palazzo del Freddo","datePublished":"2022-05-06T14:41:45+01:00","dateModified":"2026-06-12T16:45:45+01:00","isPartOf":{"@id":"https://www.gelateriafassi.com/#website"},"primaryImageOfPage":{"@id":"https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg"},"inLanguage":"it-IT","breadcrumb":{"@id":"https://www.gelateriafassi.com/prodotto/vaschetta-panna/#breadcrumb"}},{"@type":"ProductGroup","brand":{"@type":"Brand","name":"Gelateria Fassi"},"name":"Vaschetta di panna - Gelateria Fassi | Dal 1880 la gelateria di Roma, Palazzo del Freddo","description":"La nostra famosa Panna artigianale","category":"Prodotti","mainEntityOfPage":{"@id":"https://www.gelateriafassi.com/prodotto/vaschetta-panna/#webpage"},"image":[{"@type":"ImageObject","url":"https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg","height":"1080","width":"1080"}],"url":"https://www.gelateriafassi.com/prodotto/vaschetta-panna/","productGroupID":"5786","hasVariant":[{"@type":"Product","name":"Vaschetta di panna - Vaschetta da 300gr, Palazzo del freddo (via Principe Eugenio, 65-67)","description":"La nostra famosa Panna artigianale","image":"https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-150x150.jpg","offers":{"@type":"Offer","description":"La nostra famosa Panna artigianale","price":"5.4","priceCurrency":"EUR","availability":"http://schema.org/InStock","itemCondition":"NewCondition","priceValidUntil":"2027-12-31","url":"https://www.gelateriafassi.com/prodotto/vaschetta-panna/?attribute_formato=Vaschetta+da+300gr&amp;attribute_pa_ritiro=via-principe"}},{"@type":"Product","name":"Vaschetta di panna - Vaschetta da 500gr, Palazzo del freddo (via Principe Eugenio, 65-67)","description":"La nostra famosa Panna artigianale","image":"https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-150x150.jpg","offers":{"@type":"Offer","description":"La nostra famosa Panna artigianale","price":"9","priceCurrency":"EUR","availability":"http://schema.org/InStock","itemCondition":"NewCondition","priceValidUntil":"2027-12-31","url":"https://www.gelateriafassi.com/prodotto/vaschetta-panna/?attribute_formato=Vaschetta+da+500gr&amp;attribute_pa_ritiro=via-principe"}},{"@type":"Product","name":"Vaschetta di panna - Vaschetta da 1kg, Palazzo del freddo (via Principe Eugenio, 65-67)","description":"La nostra famosa Panna artigianale","image":"https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-150x150.jpg","offers":{"@type":"Offer","description":"La nostra famosa Panna artigianale","price":"18","priceCurrency":"EUR","availability":"http://schema.org/InStock","itemCondition":"NewCondition","priceValidUntil":"2027-12-31","url":"https://www.gelateriafassi.com/prodotto/vaschetta-panna/?attribute_formato=Vaschetta+da+1kg&amp;attribute_pa_ritiro=via-principe"}},{"@type":"Product","name":"Vaschetta di panna - Vaschetta da 300gr, Seconda sede Fassi (via Piave, 63-65)","description":"La nostra famosa Panna artigianale","image":"https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-150x150.jpg","offers":{"@type":"Offer","description":"La nostra famosa Panna artigianale","price":"5.4","priceCurrency":"EUR","availability":"http://schema.org/InStock","itemCondition":"NewCondition","priceValidUntil":"2027-12-31","url":"https://www.gelateriafassi.com/prodotto/vaschetta-panna/?attribute_formato=Vaschetta+da+300gr&amp;attribute_pa_ritiro=via-piave"}}],"@id":"https://www.gelateriafassi.com/prodotto/vaschetta-panna/#richSnippet"}]}</script>
+<!-- /Rank Math WordPress SEO plugin -->
+
+<script type='application/javascript'  id='pys-version-script'>console.log('PixelYourSite Free version 11.4.4');</script>
+<script id="pys-pbid-prefetch">(function(){if(!window.fetch){return;}if(/(^|;\s*)pbid=/.test(document.cookie)){return;}try{window.pysPbidPrefetch=window.fetch("https:\/\/www.gelateriafassi.com\/wp-admin\/admin-ajax.php?action=pys_get_pbid",{credentials:"same-origin"}).then(function(r){return r.json();});}catch(e){}})();</script>
+<link rel='dns-prefetch' href='//cdn.iubenda.com' />
+<link rel='dns-prefetch' href='//fonts.googleapis.com' />
+<link rel="alternate" type="application/rss+xml" title="Gelateria Fassi | Dal 1880 la gelateria di Roma, Palazzo del Freddo &raquo; Feed" href="https://www.gelateriafassi.com/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://www.gelateriafassi.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.gelateriafassi.com%2Fprodotto%2Fvaschetta-panna%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://www.gelateriafassi.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.gelateriafassi.com%2Fprodotto%2Fvaschetta-panna%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+ 
+<link rel='stylesheet' id='wp-block-library-css' href='https://www.gelateriafassi.com/wp-includes/css/dist/block-library/style.min.css?ver=7.2' media='all' />
+<style id="rank-math-related-posts-style-inline-css">
+.wp-block-rank-math-related-posts{--rm-related-gap: 1rem;--rm-related-border-radius: 6px;--rm-related-card-padding: 16px;--rm-related-hover-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);--rm-related-transition: 0.2s ease}.wp-block-rank-math-related-posts.rank-math-related-posts{display:block}.wp-block-rank-math-related-posts.rank-math-related-posts .rank-math-related-wrap{display:grid;gap:var(--rm-related-gap)}.wp-block-rank-math-related-posts.rank-math-related-posts.is-style-grid-vertical .rank-math-related-wrap,.wp-block-rank-math-related-posts.rank-math-related-posts.rank-math-related-grid-vertical .rank-math-related-wrap{grid-template-columns:repeat(auto-fill, minmax(220px, 1fr))}.wp-block-rank-math-related-posts.rank-math-related-posts.is-style-grid-horizontal .rank-math-related-wrap,.wp-block-rank-math-related-posts.rank-math-related-posts.rank-math-related-grid-horizontal .rank-math-related-wrap{grid-template-columns:repeat(auto-fill, minmax(400px, 1fr))}.wp-block-rank-math-related-posts.rank-math-related-posts.is-style-grid-horizontal .rank-math-related-item,.wp-block-rank-math-related-posts.rank-math-related-posts.rank-math-related-grid-horizontal .rank-math-related-item{display:flex;gap:16px;align-items:flex-start}.wp-block-rank-math-related-posts.rank-math-related-posts.is-style-grid-horizontal .rank-math-related-thumb,.wp-block-rank-math-related-posts.rank-math-related-posts.rank-math-related-grid-horizontal .rank-math-related-thumb{flex:0 0 140px;overflow:hidden}.wp-block-rank-math-related-posts.rank-math-related-posts.is-style-grid-horizontal .rank-math-related-thumb img,.wp-block-rank-math-related-posts.rank-math-related-posts.rank-math-related-grid-horizontal .rank-math-related-thumb img{width:140px;height:140px;-o-object-fit:cover;object-fit:cover}.wp-block-rank-math-related-posts.rank-math-related-posts.is-style-grid-horizontal .rank-math-related-content,.wp-block-rank-math-related-posts.rank-math-related-posts.rank-math-related-grid-horizontal .rank-math-related-content{flex:1;min-width:0;display:flex;flex-direction:column}.wp-block-rank-math-related-posts.rank-math-related-posts.is-style-grid-horizontal .rank-math-related-title,.wp-block-rank-math-related-posts.rank-math-related-posts.rank-math-related-grid-horizontal .rank-math-related-title{margin-top:0}@media (max-width: 640px){.wp-block-rank-math-related-posts.rank-math-related-posts.is-style-grid-horizontal .rank-math-related-wrap,.wp-block-rank-math-related-posts.rank-math-related-posts.rank-math-related-grid-horizontal .rank-math-related-wrap{grid-template-columns:1fr}.wp-block-rank-math-related-posts.rank-math-related-posts.is-style-grid-horizontal .rank-math-related-thumb,.wp-block-rank-math-related-posts.rank-math-related-posts.rank-math-related-grid-horizontal .rank-math-related-thumb{flex:0 0 100px}.wp-block-rank-math-related-posts.rank-math-related-posts.is-style-grid-horizontal .rank-math-related-thumb img,.wp-block-rank-math-related-posts.rank-math-related-posts.rank-math-related-grid-horizontal .rank-math-related-thumb img{width:100px;height:100px}}.wp-block-rank-math-related-posts.rank-math-related-posts.is-style-list-vertical .rank-math-related-wrap,.wp-block-rank-math-related-posts.rank-math-related-posts.rank-math-related-list-vertical .rank-math-related-wrap{grid-template-columns:1fr}.wp-block-rank-math-related-posts.rank-math-related-posts.is-style-list-horizontal .rank-math-related-wrap,.wp-block-rank-math-related-posts.rank-math-related-posts.rank-math-related-list-horizontal .rank-math-related-wrap{grid-template-columns:1fr}.wp-block-rank-math-related-posts.rank-math-related-posts.is-style-list-horizontal .rank-math-related-item,.wp-block-rank-math-related-posts.rank-math-related-posts.rank-math-related-list-horizontal .rank-math-related-item{display:flex;gap:20px;align-items:flex-start}.wp-block-rank-math-related-posts.rank-math-related-posts.is-style-list-horizontal .rank-math-related-thumb,.wp-block-rank-math-related-posts.rank-math-related-posts.rank-math-related-list-horizontal .rank-math-related-thumb{flex:0 0 180px;overflow:hidden}.wp-block-rank-math-related-posts.rank-math-related-posts.is-style-list-horizontal .rank-math-related-thumb img,.wp-block-rank-math-related-posts.rank-math-related-posts.rank-math-related-list-horizontal .rank-math-related-thumb img{width:180px;height:180px;-o-object-fit:cover;object-fit:cover}.wp-block-rank-math-related-posts.rank-math-related-posts.is-style-list-horizontal .rank-math-related-content,.wp-block-rank-math-related-posts.rank-math-related-posts.rank-math-related-list-horizontal .rank-math-related-content{flex:1;min-width:0;display:flex;flex-direction:column}.wp-block-rank-math-related-posts.rank-math-related-posts.is-style-list-horizontal .rank-math-related-title,.wp-block-rank-math-related-posts.rank-math-related-posts.rank-math-related-list-horizontal .rank-math-related-title{margin-top:0}@media (max-width: 640px){.wp-block-rank-math-related-posts.rank-math-related-posts.is-style-list-horizontal .rank-math-related-item,.wp-block-rank-math-related-posts.rank-math-related-posts.rank-math-related-list-horizontal .rank-math-related-item{gap:16px}.wp-block-rank-math-related-posts.rank-math-related-posts.is-style-list-horizontal .rank-math-related-thumb,.wp-block-rank-math-related-posts.rank-math-related-posts.rank-math-related-list-horizontal .rank-math-related-thumb{flex:0 0 120px}.wp-block-rank-math-related-posts.rank-math-related-posts.is-style-list-horizontal .rank-math-related-thumb img,.wp-block-rank-math-related-posts.rank-math-related-posts.rank-math-related-list-horizontal .rank-math-related-thumb img{width:120px;height:120px}}@media (max-width: 480px){.wp-block-rank-math-related-posts.rank-math-related-posts.is-style-list-horizontal .rank-math-related-item,.wp-block-rank-math-related-posts.rank-math-related-posts.rank-math-related-list-horizontal .rank-math-related-item{flex-direction:column}.wp-block-rank-math-related-posts.rank-math-related-posts.is-style-list-horizontal .rank-math-related-thumb,.wp-block-rank-math-related-posts.rank-math-related-posts.rank-math-related-list-horizontal .rank-math-related-thumb{flex:0 0 auto;width:100%}.wp-block-rank-math-related-posts.rank-math-related-posts.is-style-list-horizontal .rank-math-related-thumb img,.wp-block-rank-math-related-posts.rank-math-related-posts.rank-math-related-list-horizontal .rank-math-related-thumb img{width:100%;height:auto;max-height:200px}}.wp-block-rank-math-related-posts.rank-math-related-posts .rank-math-related-item{border-radius:var(--rm-related-border-radius);padding:var(--rm-related-card-padding);background:inherit;transition:transform var(--rm-related-transition),box-shadow var(--rm-related-transition)}.wp-block-rank-math-related-posts.rank-math-related-posts .rank-math-related-item:hover{transform:translateY(-2px);box-shadow:var(--rm-related-hover-shadow)}.wp-block-rank-math-related-posts.rank-math-related-posts .rank-math-related-title{margin:0.5rem 0;font-size:inherit;line-height:inherit}.wp-block-rank-math-related-posts.rank-math-related-posts .rank-math-related-title a{color:inherit;text-decoration:none;transition:color 0.2s ease}.wp-block-rank-math-related-posts.rank-math-related-posts .rank-math-related-title a:hover{color:#2563eb;text-decoration:underline}.wp-block-rank-math-related-posts.rank-math-related-posts .rank-math-related-title:not(:has(a)){cursor:default}.wp-block-rank-math-related-posts.rank-math-related-posts .rank-math-related-thumb{position:relative;overflow:hidden;border-radius:4px;display:block}.wp-block-rank-math-related-posts.rank-math-related-posts .rank-math-related-thumb img{display:block;width:100%;height:auto;border-radius:4px;transition:transform 0.3s ease}.wp-block-rank-math-related-posts.rank-math-related-posts .rank-math-related-thumb:hover img{transform:scale(1.05)}.wp-block-rank-math-related-posts.rank-math-related-posts .rank-math-related-thumb:not(a){cursor:default}.wp-block-rank-math-related-posts.rank-math-related-posts .rank-math-related-thumb:not(a):hover img{transform:none}.wp-block-rank-math-related-posts.rank-math-related-posts .rank-math-related-date{margin-top:0.25rem;font-size:0.85em;opacity:0.7}.wp-block-rank-math-related-posts.rank-math-related-posts .rank-math-related-terms{margin-top:0.5rem}.wp-block-rank-math-related-posts.rank-math-related-posts .rank-math-related-chip{display:inline-block;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:999px;padding:0.15rem 0.5rem;margin-right:0.35rem;font-size:0.8em}.wp-block-rank-math-related-posts.rank-math-related-posts .rank-math-related-excerpt{margin-top:0.5rem;color:inherit;opacity:0.8;font-size:0.9em;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.wp-block-rank-math-related-posts.rank-math-related-posts .rank-math-related-more{margin-top:1rem}.wp-block-rank-math-related-posts.rank-math-related-posts .rank-math-related-button{display:inline-block;background:#111827;color:#fff;border-radius:6px;padding:0.625rem 1.25rem;text-decoration:none;font-weight:500;transition:background 0.2s ease, transform 0.2s ease}.wp-block-rank-math-related-posts.rank-math-related-posts .rank-math-related-button:hover{background:#1f2937;transform:translateY(-1px)}.wp-block-rank-math-related-posts.has-border-color .rank-math-related-item{border-color:inherit}.wp-block-rank-math-related-posts.has-border-width .rank-math-related-item{border-width:inherit}.wp-block-rank-math-related-posts.has-border-style .rank-math-related-item{border-style:inherit}.wp-block-rank-math-related-posts.has-border-radius .rank-math-related-item{border-radius:inherit}.wp-block-rank-math-related-posts:not(.has-border-color):not(.has-border-width):not(.has-border-style) .rank-math-related-item{border:1px solid #e5e7eb}
+
+/*# sourceURL=https://www.gelateriafassi.com/wp-content/plugins/seo-by-rank-math-pro/includes/modules/link-genius/blocks/related/assets/css/styles.css */
+</style>
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:root { --wp--style--global--content-size: 800px;--wp--style--global--wide-size: 1200px; }:where(body) { margin: 0; }.wp-site-blocks > .alignleft { float: left; margin-right: 2em; }.wp-site-blocks > .alignright { float: right; margin-left: 2em; }.wp-site-blocks > .aligncenter { justify-content: center; margin-left: auto; margin-right: auto; }:where(.wp-site-blocks) > * { margin-block-start: 24px; margin-block-end: 0; }:where(.wp-site-blocks) > :first-child { margin-block-start: 0; }:where(.wp-site-blocks) > :last-child { margin-block-end: 0; }:root { --wp--style--block-gap: 24px; }:root :where(.is-layout-flow) > :first-child{margin-block-start: 0;}:root :where(.is-layout-flow) > :last-child{margin-block-end: 0;}:root :where(.is-layout-flow) > *{margin-block-start: 24px;margin-block-end: 0;}:root :where(.is-layout-constrained) > :first-child{margin-block-start: 0;}:root :where(.is-layout-constrained) > :last-child{margin-block-end: 0;}:root :where(.is-layout-constrained) > *{margin-block-start: 24px;margin-block-end: 0;}:root :where(.is-layout-flex){gap: 24px;}:root :where(.is-layout-grid){gap: 24px;}.is-layout-flow > .alignleft{float: left;margin-left: 0;margin-right: 2em;}.is-layout-flow > .alignright{float: right;margin-left: 2em;margin-right: 0;}.is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignleft{float: left;margin-left: 0;margin-right: 2em;}.is-layout-constrained > .alignright{float: right;margin-left: 2em;margin-right: 0;}.is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width: var(--wp--style--global--content-size);margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignwide{max-width: var(--wp--style--global--wide-size);}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}
+:root :where(.wp-block-icon svg){width: 24px;}
+:root :where(.wp-block-pullquote){font-size: 1.5em;line-height: 1.6;}
+:root :where(.wp-block-woocommerce-product-filter-chips-is-layout-flow) > :first-child{margin-block-start: 0;}:root :where(.wp-block-woocommerce-product-filter-chips-is-layout-flow) > :last-child{margin-block-end: 0;}:root :where(.wp-block-woocommerce-product-filter-chips-is-layout-flow) > *{margin-block-start: 0.5em;margin-block-end: 0;}:root :where(.wp-block-woocommerce-product-filter-chips-is-layout-constrained) > :first-child{margin-block-start: 0;}:root :where(.wp-block-woocommerce-product-filter-chips-is-layout-constrained) > :last-child{margin-block-end: 0;}:root :where(.wp-block-woocommerce-product-filter-chips-is-layout-constrained) > *{margin-block-start: 0.5em;margin-block-end: 0;}:root :where(.wp-block-woocommerce-product-filter-chips-is-layout-flex){gap: 0.5em;}:root :where(.wp-block-woocommerce-product-filter-chips-is-layout-grid){gap: 0.5em;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+<link rel='stylesheet' id='photoswipe-css' href='https://www.gelateriafassi.com/wp-content/plugins/woocommerce/assets/css/photoswipe/photoswipe.min.css?ver=11.3.2' media='all' />
+<link rel='stylesheet' id='photoswipe-default-skin-css' href='https://www.gelateriafassi.com/wp-content/plugins/woocommerce/assets/css/photoswipe/default-skin/default-skin.min.css?ver=11.3.2' media='all' />
+<link rel='stylesheet' id='woocommerce-layout-css' href='https://www.gelateriafassi.com/wp-content/plugins/woocommerce/assets/css/woocommerce-layout.css?ver=11.3.2' media='all' />
+<link rel='stylesheet' id='woocommerce-smallscreen-css' href='https://www.gelateriafassi.com/wp-content/plugins/woocommerce/assets/css/woocommerce-smallscreen.css?ver=11.3.2' media='only screen and (max-width: 768px)' />
+<link rel='stylesheet' id='woocommerce-general-css' href='https://www.gelateriafassi.com/wp-content/plugins/woocommerce/assets/css/woocommerce.css?ver=11.3.2' media='all' />
+<style id="woocommerce-inline-inline-css">
+.woocommerce form .form-row .required { visibility: visible; }
+/*# sourceURL=woocommerce-inline-inline-css */
+</style>
+<link rel='stylesheet' id='wt-woocommerce-related-products-css' href='https://www.gelateriafassi.com/wp-content/plugins/wt-woocommerce-related-products/public/css/custom-related-products-public.css?ver=1.8.0' media='all' />
+<link rel='stylesheet' id='carousel-css-css' href='https://www.gelateriafassi.com/wp-content/plugins/wt-woocommerce-related-products/public/css/owl.carousel.min.css?ver=1.8.0' media='all' />
+<link rel='stylesheet' id='carousel-theme-css-css' href='https://www.gelateriafassi.com/wp-content/plugins/wt-woocommerce-related-products/public/css/owl.theme.default.min.css?ver=1.8.0' media='all' />
+<link rel='stylesheet' id='ct_style_bootstrap-css' href='https://www.gelateriafassi.com/wp-content/plugins/zverp-connector/css/bootstrap.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='ct_style_animate-css' href='https://www.gelateriafassi.com/wp-content/plugins/zverp-connector/css/animate.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='ct_style_magnific_popup-css' href='https://www.gelateriafassi.com/wp-content/plugins/zverp-connector/css/magnific-popup.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='ct_style_icon_set_1-css' href='https://www.gelateriafassi.com/wp-content/plugins/zverp-connector/css/fontello/css/icon_set_1.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='ct_style_icon_set_2-css' href='https://www.gelateriafassi.com/wp-content/plugins/zverp-connector/css/fontello/css/icon_set_2.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='ct_style_fontello-css' href='https://www.gelateriafassi.com/wp-content/plugins/zverp-connector/css/fontello/css/fontello.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='ct_style_fontawesome-css' href='https://www.gelateriafassi.com/wp-content/plugins/zverp-connector/css/font-awesome/css/font-awesome.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='ct_style_date_time_picker-css' href='https://www.gelateriafassi.com/wp-content/plugins/zverp-connector/css/date_time_picker.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='ct_style_timeline-css' href='https://www.gelateriafassi.com/wp-content/plugins/zverp-connector/css/timeline.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='ct_style_jquery_switch-css' href='https://www.gelateriafassi.com/wp-content/plugins/zverp-connector/css/jquery.switch.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='ct_style_shop-css' href='https://www.gelateriafassi.com/wp-content/plugins/zverp-connector/css/shop.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='ct_style_timedropper-css' href='https://www.gelateriafassi.com/wp-content/plugins/zverp-connector/css/timedropper.min.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='ct_style_responsive-css' href='https://www.gelateriafassi.com/wp-content/plugins/zverp-connector/css/responsive.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='ct_style_owl_carousel-css' href='https://www.gelateriafassi.com/wp-content/plugins/zverp-connector/css/owl.carousel.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='ct_style_owl_theme-css' href='https://www.gelateriafassi.com/wp-content/plugins/zverp-connector/css/owl.theme.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='ct_gootle_fonts-css' href='https://fonts.googleapis.com/css?family=Montserrat%3A400%2C700%7CGochi%2BHand%7CLato%3A300%2C400&#038;subset=latin%2Clatin-ext&#038;ver=7.2' media='all' />
+<link rel='stylesheet' id='google_web_fonts-css' href='https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&#038;ver=7.2' media='all' />
+<link rel='stylesheet' id='wpml-legacy-horizontal-list-0-css' href='https://www.gelateriafassi.com/wp-content/plugins/sitepress-multilingual-cms/templates/language-switchers/legacy-list-horizontal/style.min.css?ver=1' media='all' />
+<link rel='stylesheet' id='wpml-menu-item-0-css' href='https://www.gelateriafassi.com/wp-content/plugins/sitepress-multilingual-cms/templates/language-switchers/menu-item/style.min.css?ver=1' media='all' />
+<style id="wpml-menu-item-0-inline-css">
+.wpml-ls-slot-2, .wpml-ls-slot-2 a, .wpml-ls-slot-2 a:visited{color:#000000;}.wpml-ls-slot-2.wpml-ls-current-language, .wpml-ls-slot-2.wpml-ls-current-language a, .wpml-ls-slot-2.wpml-ls-current-language a:visited{color:#000000;}
+.wpml-ls-slot-17, .wpml-ls-slot-17 a, .wpml-ls-slot-17 a:visited{background-color:#ffffff;color:#212121;}.wpml-ls-slot-17:hover, .wpml-ls-slot-17:hover a, .wpml-ls-slot-17 a:hover{color:#212121;background-color:#ffffff;}.wpml-ls-slot-17.wpml-ls-current-language, .wpml-ls-slot-17.wpml-ls-current-language a, .wpml-ls-slot-17.wpml-ls-current-language a:visited{color:#212121;background-color:#ffffff;}.wpml-ls-slot-17.wpml-ls-current-language:hover, .wpml-ls-slot-17.wpml-ls-current-language:hover a, .wpml-ls-slot-17.wpml-ls-current-language a:hover{color:#212121;background-color:#ffffff;}
+/*# sourceURL=wpml-menu-item-0-inline-css */
+</style>
+<link rel='stylesheet' id='global-style-css' href='https://www.gelateriafassi.com/wp-content/themes/gelateriafassi/css/global.css?ver=6.8.06' media='all' />
+<link rel='stylesheet' id='owl-style-css' href='https://www.gelateriafassi.com/wp-content/themes/gelateriafassi/css/owl.carousel.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='single-news-style-css' href='https://www.gelateriafassi.com/wp-content/themes/gelateriafassi/css/single-news.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='product-style-css' href='https://www.gelateriafassi.com/wp-content/themes/gelateriafassi/css/product.css?ver=6.8.06' media='all' />
+<link rel='stylesheet' id='new-product-css' href='https://www.gelateriafassi.com/wp-content/themes/gelateriafassi/css/new-product.css?ver=6.8.06' media='all' />
+<link rel='stylesheet' id='hello-elementor-css' href='https://www.gelateriafassi.com/wp-content/themes/hello-elementor/assets/css/reset.css?ver=3.5.1' media='all' />
+<link rel='stylesheet' id='hello-elementor-theme-style-css' href='https://www.gelateriafassi.com/wp-content/themes/hello-elementor/assets/css/theme.css?ver=3.5.1' media='all' />
+<link rel='stylesheet' id='hello-elementor-header-footer-css' href='https://www.gelateriafassi.com/wp-content/themes/hello-elementor/assets/css/header-footer.css?ver=3.5.1' media='all' />
+<link rel='stylesheet' id='elementor-frontend-css' href='https://www.gelateriafassi.com/wp-content/plugins/elementor/assets/css/frontend.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='elementor-post-7-css' href='https://www.gelateriafassi.com/wp-content/uploads/elementor/css/post-7.css?ver=1796986962' media='all' />
+<link rel='stylesheet' id='widget-image-css' href='https://www.gelateriafassi.com/wp-content/plugins/elementor/assets/css/widget-image.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='widget-nav-menu-css' href='https://www.gelateriafassi.com/wp-content/plugins/elementor-pro/assets/css/widget-nav-menu.min.css?ver=4.3.3' media='all' />
+<link rel='stylesheet' id='widget-woocommerce-menu-cart-css' href='https://www.gelateriafassi.com/wp-content/plugins/elementor-pro/assets/css/widget-woocommerce-menu-cart.min.css?ver=4.3.3' media='all' />
+<link rel='stylesheet' id='elementor-icons-css' href='https://www.gelateriafassi.com/wp-content/plugins/elementor/assets/lib/eicons/css/elementor-icons.min.css?ver=5.57.0' media='all' />
+<link rel='stylesheet' id='font-awesome-5-all-css' href='https://www.gelateriafassi.com/wp-content/plugins/elementor/assets/lib/font-awesome/css/all.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='font-awesome-4-shim-css' href='https://www.gelateriafassi.com/wp-content/plugins/elementor/assets/lib/font-awesome/css/v4-shims.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='elementor-post-52-css' href='https://www.gelateriafassi.com/wp-content/uploads/elementor/css/post-52.css?ver=1796986962' media='all' />
+<link rel='stylesheet' id='elementor-post-55-css' href='https://www.gelateriafassi.com/wp-content/uploads/elementor/css/post-55.css?ver=1796986962' media='all' />
+<link rel='stylesheet' id='elementor-gf-bodonimoda-css' href='https://fonts.googleapis.com/css?family=Bodoni+Moda:100,100italic,200,200italic,300,300italic,400,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic&#038;display=auto' media='all' />
+<link rel='stylesheet' id='elementor-gf-jost-css' href='https://fonts.googleapis.com/css?family=Jost:100,100italic,200,200italic,300,300italic,400,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic&#038;display=auto' media='all' />
+<script id="jquery-core-js-extra">
+var pysFacebookRest = {"restApiUrl":"https://www.gelateriafassi.com/wp-json/pys-facebook/v1/event","debug":""};
+//# sourceURL=jquery-core-js-extra
+</script>
+<script id="jquery-core-js" src="https://www.gelateriafassi.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://www.gelateriafassi.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.6.0"></script>
+<script data-wp-strategy="defer" defer id="wc-jquery-blockui-js" src="https://www.gelateriafassi.com/wp-content/plugins/woocommerce/assets/js/jquery-blockui/jquery.blockUI.min.js?ver=2.7.0-wc.11.3.2"></script>
+<script id="wc-add-to-cart-js-extra">
+var wc_add_to_cart_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/?wc-ajax=%%endpoint%%","i18n_view_cart":"Visualizza carrello","cart_url":"https://www.gelateriafassi.com/carrello/","is_cart":"","cart_redirect_after_add":"no"};
+//# sourceURL=wc-add-to-cart-js-extra
+</script>
+<script data-wp-strategy="defer" defer id="wc-add-to-cart-js" src="https://www.gelateriafassi.com/wp-content/plugins/woocommerce/assets/js/frontend/add-to-cart.min.js?ver=11.3.2"></script>
+<script data-wp-strategy="defer" defer id="wc-zoom-js" src="https://www.gelateriafassi.com/wp-content/plugins/woocommerce/assets/js/zoom/jquery.zoom.min.js?ver=1.7.21-wc.11.3.2"></script>
+<script data-wp-strategy="defer" defer id="wc-flexslider-js" src="https://www.gelateriafassi.com/wp-content/plugins/woocommerce/assets/js/flexslider/jquery.flexslider.min.js?ver=2.7.2-wc.11.3.2"></script>
+<script data-wp-strategy="defer" defer id="wc-photoswipe-js" src="https://www.gelateriafassi.com/wp-content/plugins/woocommerce/assets/js/photoswipe/photoswipe.min.js?ver=4.1.1-wc.11.3.2"></script>
+<script data-wp-strategy="defer" defer id="wc-photoswipe-ui-default-js" src="https://www.gelateriafassi.com/wp-content/plugins/woocommerce/assets/js/photoswipe/photoswipe-ui-default.min.js?ver=4.1.1-wc.11.3.2"></script>
+<script id="wc-single-product-js-extra">
+var wc_single_product_params = {"i18n_required_rating_text":"Seleziona una valutazione","i18n_rating_options":["1 stella su 5","2 stelle su 5","3 stelle su 5","4 stelle su 5","5 stelle su 5"],"i18n_product_gallery_trigger_text":"Visualizza la galleria di immagini a schermo intero","review_rating_required":"yes","flexslider":{"rtl":false,"animation":"slide","smoothHeight":true,"directionNav":false,"controlNav":"thumbnails","slideshow":false,"animationSpeed":500,"animationLoop":false,"allowOneSlide":false},"zoom_enabled":"1","zoom_options":[],"photoswipe_enabled":"1","photoswipe_options":{"shareEl":false,"closeOnScroll":false,"history":false,"hideAnimationDuration":0,"showAnimationDuration":0},"flexslider_enabled":"1"};
+//# sourceURL=wc-single-product-js-extra
+</script>
+<script data-wp-strategy="defer" defer id="wc-single-product-js" src="https://www.gelateriafassi.com/wp-content/plugins/woocommerce/assets/js/frontend/single-product.min.js?ver=11.3.2"></script>
+<script data-wp-strategy="defer" defer id="wc-js-cookie-js" src="https://www.gelateriafassi.com/wp-content/plugins/woocommerce/assets/js/js-cookie/js.cookie.min.js?ver=2.1.4-wc.11.3.2"></script>
+<script id="woocommerce-js-extra">
+var woocommerce_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/?wc-ajax=%%endpoint%%","i18n_password_show":"Mostra password","i18n_password_hide":"Nascondi password"};
+//# sourceURL=woocommerce-js-extra
+</script>
+<script data-wp-strategy="defer" defer id="woocommerce-js" src="https://www.gelateriafassi.com/wp-content/plugins/woocommerce/assets/js/frontend/woocommerce.min.js?ver=11.3.2"></script>
+<script id="wt-woocommerce-related-products-js" src="https://www.gelateriafassi.com/wp-content/plugins/wt-woocommerce-related-products/public/js/custom-related-products-public.js?ver=1.8.0"></script>
+<script id="wt-owl-js-js" src="https://www.gelateriafassi.com/wp-content/plugins/wt-woocommerce-related-products/public/js/wt_owl_carousel.js?ver=1.8.0"></script>
+<script id="font-awesome-4-shim-js" src="https://www.gelateriafassi.com/wp-content/plugins/elementor/assets/lib/font-awesome/js/v4-shims.min.js?ver=4.4.2"></script>
+<link rel="https://api.w.org/" href="https://www.gelateriafassi.com/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://www.gelateriafassi.com/wp-json/wp/v2/product/5786" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.gelateriafassi.com/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.2" />
+<link rel='shortlink' href='https://www.gelateriafassi.com/?p=5786' />
+<meta name="generator" content="WPML ver:4.9.7 stt:1,27;" />
+
+<!-- Google Tag Manager for WordPress by gtm4wp.com -->
+<!-- GTM Container placement set to off -->
+<script data-cfasync="false" data-pagespeed-no-defer>
+	var dataLayer_content = {"pagePostType":"product","pagePostType2":"single-product","pagePostAuthor":"Gelateria Fassi","productRatingCounts":[],"productAverageRating":0,"productReviewCount":0,"productType":"variable","productIsVariable":1};
+	dataLayer.push( dataLayer_content );
+</script>
+<script data-cfasync="false" data-pagespeed-no-defer>
+	console.warn && console.warn("[GTM4WP] Google Tag Manager container code placement set to OFF !!!");
+	console.warn && console.warn("[GTM4WP] Data layer codes are active but GTM container must be loaded using custom coding !!!");
+</script>
+<!-- End Google Tag Manager for WordPress by gtm4wp.com --><meta name="description" content="La nostra famosa Panna artigianale">
+	<noscript><style>.woocommerce-product-gallery{ opacity: 1 !important; }</style></noscript>
+	<meta name="generator" content="Elementor 4.4.2; features: additional_custom_breakpoints; settings: css_print_method-external, google_font-enabled, font_display-auto">
+			<style>
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload),
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload) * {
+					background-image: none !important;
+				}
+				@media screen and (max-height: 1024px) {
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+				@media screen and (max-height: 640px) {
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+			</style>
+			<meta name="redi-version" content="1.3.0" /><link rel="icon" href="https://www.gelateriafassi.com/wp-content/uploads/2021/11/cropped-favicon-32x32.png" sizes="32x32" />
+<link rel="icon" href="https://www.gelateriafassi.com/wp-content/uploads/2021/11/cropped-favicon-192x192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://www.gelateriafassi.com/wp-content/uploads/2021/11/cropped-favicon-180x180.png" />
+<meta name="msapplication-TileImage" content="https://www.gelateriafassi.com/wp-content/uploads/2021/11/cropped-favicon-270x270.png" />
+<!-- Google Tag Manager -->
+<script>
+	// Initialize the data layer for Google Tag Manager (this should mandatorily be done before the Cookie Solution is loaded)
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+        dataLayer.push(arguments);
+    }
+    // Default consent mode is "denied" for both ads and analytics as well as the optional types, but delay for 2 seconds until the Cookie Solution is loaded
+    gtag("consent", "default", {
+        ad_storage: "denied",
+        analytics_storage: "denied",
+        personalization_storage: "denied", // optional
+        wait_for_update: 500 // milliseconds
+    });
+    // Improve ad click measurement quality (optional)
+    gtag('set', 'url_passthrough', true);
+    // Further redact your ads data (optional)
+    gtag("set", "ads_data_redaction", true);
+    
+    // Google Tag Manager
+	(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P7JHRXL');</script>
+<!-- End Google Tag Manager -->
+</head>
+<body class="wp-singular product-template-default single single-product postid-5786 wp-custom-logo wp-embed-responsive wp-theme-hello-elementor wp-child-theme-gelateriafassi theme-hello-elementor woocommerce woocommerce-page woocommerce-no-js hello-elementor-default elementor-default elementor-kit-7">
+
+<!-- Google Tag Manager (noscript) --><!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/gtm.js?id=GTM-P7JHRXL"
+height="30" width="30" class="displayGTM"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+<a class="skip-link screen-reader-text" href="#content">Vai al contenuto</a>
+
+		<header data-elementor-type="header" data-elementor-id="52" class="elementor elementor-52 elementor-location-header" data-elementor-post-type="elementor_library">
+					<section class="elementor-section elementor-top-section elementor-element elementor-element-ee4ffed elementor-section-content-top section-header shop-header elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="ee4ffed" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-b3dc8cb block-logo" data-id="b3dc8cb" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-72c8565 elementor-hidden-desktop elementor-widget-mobile__width-initial elementor-widget__width-initial elementor-widget elementor-widget-shortcode" data-id="72c8565" data-element_type="widget" data-e-type="widget" data-widget_type="shortcode.default">
+				<div class="elementor-widget-container">
+					
+	<div class="burger">
+		<span></span>
+		<span></span>
+		<span></span>
+	</div>
+	<div class="full-menu only-mobile">
+		<div class="menu-mob-container">
+			<div class="menu-main-menu-mobile-it-container"><ul id="menu-main-menu-mobile-it" class="menu"><li id="menu-item-5855" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5855"><a href="https://www.gelateriafassi.com/categoria-prodotto/prodotti/">Prodotti</a></li>
+<li id="menu-item-14278" class="menu-item menu-item-type-post_type menu-item-object-product menu-item-14278"><a href="https://www.gelateriafassi.com/prodotto/degustazione-fischietto/">12 dic &#8211; Degustazione Fischietto</a></li>
+<li id="menu-item-14317" class="menu-item menu-item-type-post_type menu-item-object-product menu-item-14317"><a href="https://www.gelateriafassi.com/prodotto/fassi-tour-degustazione/">13 dic &#8211; Fassi Tour</a></li>
+<li id="menu-item-14279" class="menu-item menu-item-type-post_type menu-item-object-product menu-item-14279"><a href="https://www.gelateriafassi.com/prodotto/festa-natale-2026/">20 dic &#8211; Festa di Natale</a></li>
+<li id="menu-item-13948" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-13948"><a href="https://www.gelateriafassi.com/categoria-prodotto/prodotti/promo/">PROMO</a></li>
+<li id="menu-item-13863" class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-13863"><a href="https://www.gelateriafassi.com/categoria-prodotto/gadget/">Gadget</a></li>
+<li id="menu-item-1149" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1149"><a href="https://www.gelateriafassi.com/storia/">La storia</a></li>
+<li id="menu-item-2697" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2697"><a href="https://www.gelateriafassi.com/palazzo-del-freddo/">Palazzo del Freddo</a></li>
+<li id="menu-item-12750" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12750"><a href="https://www.gelateriafassi.com/fassi-tour-palazzo-del-freddo/">Tour</a></li>
+<li id="menu-item-3968" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3968"><a href="https://www.gelateriafassi.com/franchising/">Franchising</a></li>
+<li id="menu-item-1152" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1152"><a href="https://www.gelateriafassi.com/contatti/">Contatti</a></li>
+</ul></div>		</div>
+		<div class="footer-menu-mob">
+			<div class="address-container">
+				<div class="mob-address"><img src="https://www.gelateriafassi.com/wp-content/themes/gelateriafassi/icons/header/pin.svg" alt="Pin map" /> Via Principe Eugenio 65/67, Roma</div>
+			</div>
+			<div class="menu-mob-social-container">
+				<div class="menu-menu-social-mobile-it-container"><ul id="menu-menu-social-mobile-it" class="menu"><li id="menu-item-1144" class="icon-ig menu-item menu-item-type-custom menu-item-object-custom menu-item-1144"><a target="_blank" href="https://www.instagram.com/fassi_1880/" title="Icon instagram">Ig</a></li>
+<li id="menu-item-1143" class="icon-fb menu-item menu-item-type-custom menu-item-object-custom menu-item-1143"><a target="_blank" href="https://www.facebook.com/GFassi1880/" title="Icon facebbok">Fb</a></li>
+<li id="menu-item-1145" class="icon-ta menu-item menu-item-type-custom menu-item-object-custom menu-item-1145"><a target="_blank" href="https://www.tripadvisor.it/Restaurant_Review-g187791-d1023845-Reviews-Palazzo_del_Freddo_Giovanni_Fassi-Rome_Lazio.html" title="Icon trip advisor">ta</a></li>
+</ul></div>			</div>
+		</div>
+	</div>
+
+		<div class="elementor-shortcode"></div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-5fce693 elementor-widget-mobile__width-initial elementor-widget-tablet__width-initial elementor-widget elementor-widget-theme-site-logo elementor-widget-image" data-id="5fce693" data-element_type="widget" data-e-type="widget" data-widget_type="theme-site-logo.default">
+				<div class="elementor-widget-container">
+											<a href="https://www.gelateriafassi.com">
+			<img alt="Logo Gelateria Fassi" class="attachment-full size-full wp-image-58" height="160" src="https://www.gelateriafassi.com/wp-content/uploads/2021/11/gelateira-fassi-logo.svg" width="127">				</a>
+											</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-72be40b block-menu" data-id="72be40b" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-7b6784a elementor-hidden-mobile elementor-widget elementor-widget-html" data-id="7b6784a" data-element_type="widget" data-e-type="widget" data-widget_type="html.default">
+				<div class="elementor-widget-container">
+					<div class="info-header-container">
+    
+<div class="info-header-wrap info-address">
+    <img src="https://www.gelateriafassi.com/wp-content/themes/gelateriafassi/icons/header/pin.svg" alt="Pin map" />
+    <p class="info-header-par">Via Principe Eugenio 65/67, Roma</p>
+</div>
+
+<div class="info-header-wrap info-social">
+    <a class="ig-icon" href="https://www.instagram.com/fassi_1880/" target="_blank"><img class="mar-icon" src="https://www.gelateriafassi.com/wp-content/themes/gelateriafassi/icons/social/instagram.svg" alt="icon instagram" /></a>
+    <a class="fb-icon" href="https://www.facebook.com/GFassi1880/" target="_blank"><img class="mar-icon" src="https://www.gelateriafassi.com/wp-content/themes/gelateriafassi/icons/social/facebook.svg" alt="icon facebook" /></a>
+    <a class="ta-icon" href="https://www.tripadvisor.it/Restaurant_Review-g187791-d1023845-Reviews-Palazzo_del_Freddo_Giovanni_Fassi-Rome_Lazio.html" target="_blank"><img src="https://www.gelateriafassi.com/wp-content/themes/gelateriafassi/icons/social/tripadvisor.svg" alt="icon trip advisor" /></a>
+</div>
+</div>				</div>
+				</div>
+				<div class="elementor-element elementor-element-7e099ae elementor-nav-menu__align-end elementor-nav-menu--dropdown-none elementor-widget__width-initial elementor-widget elementor-widget-nav-menu" data-id="7e099ae" data-element_type="widget" data-e-type="widget" data-settings="{&quot;submenu_icon&quot;:{&quot;value&quot;:&quot;&quot;,&quot;library&quot;:&quot;&quot;},&quot;layout&quot;:&quot;horizontal&quot;}" data-widget_type="nav-menu.default">
+				<div class="elementor-widget-container">
+								<nav aria-label="Menu" class="elementor-nav-menu--main elementor-nav-menu__container elementor-nav-menu--layout-horizontal e--pointer-none">
+				<ul id="menu-1-7e099ae" class="elementor-nav-menu"><li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5852"><a href="https://www.gelateriafassi.com/categoria-prodotto/prodotti/" class="elementor-item">Prodotti</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-14274"><a href="#" class="elementor-item elementor-item-anchor">Eventi</a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-product menu-item-14275"><a href="https://www.gelateriafassi.com/prodotto/degustazione-fischietto/" class="elementor-sub-item">12 dic &#8211; Degustazione Fischietto</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-product menu-item-14316"><a href="https://www.gelateriafassi.com/prodotto/fassi-tour-degustazione/" class="elementor-sub-item">13 dic &#8211; Fassi Tour</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-product menu-item-14276"><a href="https://www.gelateriafassi.com/prodotto/festa-natale-2026/" class="elementor-sub-item">20 dic &#8211; Festa di Natale</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-13947"><a href="https://www.gelateriafassi.com/categoria-prodotto/prodotti/promo/" class="elementor-item">PROMO</a></li>
+<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-13862"><a href="https://www.gelateriafassi.com/categoria-prodotto/gadget/" class="elementor-item">Gadget</a></li>
+<li class="menu-corsi menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-2698"><a href="https://www.gelateriafassi.com/palazzo-del-freddo/" class="elementor-item">Palazzo del Freddo</a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-storia menu-item menu-item-type-post_type menu-item-object-page menu-item-33"><a href="https://www.gelateriafassi.com/storia/" class="elementor-sub-item">La storia</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3526"><a href="https://www.gelateriafassi.com/franchising/" class="elementor-sub-item">Franchising</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12749"><a href="https://www.gelateriafassi.com/fassi-tour-palazzo-del-freddo/" class="elementor-item">Tour</a></li>
+<li class="menu-contact menu-item menu-item-type-post_type menu-item-object-page menu-item-30"><a href="https://www.gelateriafassi.com/contatti/" class="elementor-item">Contatti</a></li>
+</ul>			</nav>
+						<nav class="elementor-nav-menu--dropdown elementor-nav-menu__container" aria-hidden="true">
+				<ul id="menu-2-7e099ae" class="elementor-nav-menu"><li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5852"><a href="https://www.gelateriafassi.com/categoria-prodotto/prodotti/" class="elementor-item" tabindex="-1">Prodotti</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-14274"><a href="#" class="elementor-item elementor-item-anchor" tabindex="-1">Eventi</a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-product menu-item-14275"><a href="https://www.gelateriafassi.com/prodotto/degustazione-fischietto/" class="elementor-sub-item" tabindex="-1">12 dic &#8211; Degustazione Fischietto</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-product menu-item-14316"><a href="https://www.gelateriafassi.com/prodotto/fassi-tour-degustazione/" class="elementor-sub-item" tabindex="-1">13 dic &#8211; Fassi Tour</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-product menu-item-14276"><a href="https://www.gelateriafassi.com/prodotto/festa-natale-2026/" class="elementor-sub-item" tabindex="-1">20 dic &#8211; Festa di Natale</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-13947"><a href="https://www.gelateriafassi.com/categoria-prodotto/prodotti/promo/" class="elementor-item" tabindex="-1">PROMO</a></li>
+<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-13862"><a href="https://www.gelateriafassi.com/categoria-prodotto/gadget/" class="elementor-item" tabindex="-1">Gadget</a></li>
+<li class="menu-corsi menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-2698"><a href="https://www.gelateriafassi.com/palazzo-del-freddo/" class="elementor-item" tabindex="-1">Palazzo del Freddo</a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-storia menu-item menu-item-type-post_type menu-item-object-page menu-item-33"><a href="https://www.gelateriafassi.com/storia/" class="elementor-sub-item" tabindex="-1">La storia</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3526"><a href="https://www.gelateriafassi.com/franchising/" class="elementor-sub-item" tabindex="-1">Franchising</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12749"><a href="https://www.gelateriafassi.com/fassi-tour-palazzo-del-freddo/" class="elementor-item" tabindex="-1">Tour</a></li>
+<li class="menu-contact menu-item menu-item-type-post_type menu-item-object-page menu-item-30"><a href="https://www.gelateriafassi.com/contatti/" class="elementor-item" tabindex="-1">Contatti</a></li>
+</ul>			</nav>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-7c21b4f account-shop elementor-widget__width-auto elementor-view-default elementor-widget elementor-widget-icon" data-id="7c21b4f" data-element_type="widget" data-e-type="widget" data-widget_type="icon.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-icon-wrapper">
+			<a class="elementor-icon" href="https://www.gelateriafassi.com/mio-account">
+			<svg xmlns="http://www.w3.org/2000/svg" class="ionicon" viewBox="0 0 512 512"><title>Person</title><path d="M344 144c-3.92 52.87-44 96-88 96s-84.15-43.12-88-96c-4-55 35-96 88-96s92 42 88 96z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="32"></path><path d="M256 304c-87 0-175.3 48-191.64 138.6C62.39 453.52 68.57 464 80 464h352c11.44 0 17.62-10.48 15.65-21.4C431.3 352 343 304 256 304z" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="32"></path></svg>			</a>
+		</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-09bcae1 minicart-shop elementor-widget__width-auto toggle-icon--cart-medium elementor-menu-cart--items-indicator-bubble elementor-menu-cart--cart-type-side-cart elementor-menu-cart--show-remove-button-yes elementor-widget elementor-widget-woocommerce-menu-cart" data-id="09bcae1" data-element_type="widget" data-e-type="widget" data-settings="{&quot;automatically_open_cart&quot;:&quot;yes&quot;,&quot;cart_type&quot;:&quot;side-cart&quot;,&quot;open_cart&quot;:&quot;click&quot;}" data-widget_type="woocommerce-menu-cart.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-menu-cart__wrapper">
+							<div class="elementor-menu-cart__toggle_wrapper">
+					<div class="elementor-menu-cart__container elementor-lightbox" aria-hidden="true">
+						<div class="elementor-menu-cart__main" aria-hidden="true">
+									<div class="elementor-menu-cart__close-button">
+					</div>
+									<div class="widget_shopping_cart_content">
+															</div>
+						</div>
+					</div>
+							<div class="elementor-menu-cart__toggle elementor-button-wrapper">
+			<a id="elementor-menu-cart__toggle_button" href="#" class="elementor-menu-cart__toggle_button elementor-button elementor-size-sm" aria-expanded="false">
+				<span class="elementor-button-text"><span class="woocommerce-Price-amount amount"><bdi>0,00&nbsp;<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&euro;</span></bdi></span></span>
+				<span class="elementor-button-icon">
+					<span class="elementor-button-icon-qty" data-counter="0">0</span>
+					<i class="eicon-cart-medium"></i>					<span class="elementor-screen-only">Carrello</span>
+				</span>
+			</a>
+		</div>
+						</div>
+					</div> <!-- close elementor-menu-cart__wrapper -->
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				</header>
+		
+	<div id="primary" class="content-area"><main id="main" class="site-main" role="main">
+					
+			<nav aria-label="breadcrumbs" class="rank-math-breadcrumb"><p><a href="https://www.gelateriafassi.com">Home</a><span class="separator"> - </span><a href="https://www.gelateriafassi.com/categoria-prodotto/prodotti/">Prodotti</a><span class="separator"> - </span><span class="last">Vaschetta di panna</span></p></nav><div class="woocommerce-notices-wrapper"></div><div id="product-5786" class="product type-product post-5786 status-publish first instock product_cat-prodotti product_cat-gelateria has-post-thumbnail taxable shipping-taxable purchasable product-type-variable">
+	<div class="product-image only-desk">
+		<div class="woocommerce-product-gallery woocommerce-product-gallery--with-images woocommerce-product-gallery--columns-4 images" data-columns="4" style="opacity: 0; transition: opacity .25s ease-in-out;">
+	<div class="woocommerce-product-gallery__wrapper">
+		<div data-thumb="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-100x100.jpg" data-thumb-alt="Vaschetta di panna" data-thumb-srcset="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-100x100.jpg 100w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-300x300.jpg 300w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-1024x1024.jpg 1024w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-150x150.jpg 150w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-768x768.jpg 768w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-600x600.jpg 600w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg 1080w"  data-thumb-sizes="(max-width: 100px) 100vw, 100px" class="woocommerce-product-gallery__image" data-webp-thumb="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-100x100.jpg.webp"><a href="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg"><img fetchpriority="high" width="600" height="600" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" class="wp-post-image ewww_webp" alt="Vaschetta di panna" data-caption="" data-src="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg" data-large_image="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg" data-large_image_width="1080" data-large_image_height="1080" decoding="async" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw== 1w" sizes="(max-width: 600px) 100vw, 600px" data-src-img="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-600x600.jpg" data-src-webp="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-600x600.jpg.webp" data-srcset-webp="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-600x600.jpg.webp 600w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-300x300.jpg.webp 300w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-1024x1024.jpg.webp 1024w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-150x150.jpg.webp 150w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-768x768.jpg.webp 768w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-100x100.jpg.webp 100w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg.webp 1080w" data-srcset-img="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-600x600.jpg 600w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-300x300.jpg 300w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-1024x1024.jpg 1024w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-150x150.jpg 150w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-768x768.jpg 768w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-100x100.jpg 100w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg 1080w" data-webp-large_image="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg.webp" data-webp-src="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg.webp" data-eio="j" /><noscript><img fetchpriority="high" width="600" height="600" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" class="wp-post-image ewww_webp" alt="Vaschetta di panna" data-caption="" data-src="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg" data-large_image="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg" data-large_image_width="1080" data-large_image_height="1080" decoding="async" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw== 1w" sizes="(max-width: 600px) 100vw, 600px" data-src-img="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-600x600.jpg" data-src-webp="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-600x600.jpg.webp" data-srcset-webp="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-600x600.jpg.webp 600w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-300x300.jpg.webp 300w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-1024x1024.jpg.webp 1024w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-150x150.jpg.webp 150w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-768x768.jpg.webp 768w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-100x100.jpg.webp 100w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg.webp 1080w" data-srcset-img="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-600x600.jpg 600w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-300x300.jpg 300w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-1024x1024.jpg 1024w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-150x150.jpg 150w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-768x768.jpg 768w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-100x100.jpg 100w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg 1080w" data-webp-large_image="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg.webp" data-webp-src="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg.webp" data-eio="j" /><noscript><img fetchpriority="high" width="600" height="600" src="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-600x600.jpg" class="wp-post-image" alt="Vaschetta di panna" data-caption="" data-src="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg" data-large_image="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg" data-large_image_width="1080" data-large_image_height="1080" decoding="async" srcset="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-600x600.jpg 600w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-300x300.jpg 300w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-1024x1024.jpg 1024w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-150x150.jpg 150w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-768x768.jpg 768w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-100x100.jpg 100w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg 1080w" sizes="(max-width: 600px) 100vw, 600px" /></noscript></noscript></a></div>	</div>
+</div>
+	</div>
+	<div class="summary entry-summary">
+		<h1 class="product_title entry-title">Vaschetta di panna</h1>		
+		<div class="product-image only-mob">
+			<div class="woocommerce-product-gallery woocommerce-product-gallery--with-images woocommerce-product-gallery--columns-4 images" data-columns="4" style="opacity: 0; transition: opacity .25s ease-in-out;">
+	<div class="woocommerce-product-gallery__wrapper">
+		<div data-thumb="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-100x100.jpg" data-thumb-alt="Vaschetta di panna" data-thumb-srcset="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-100x100.jpg 100w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-300x300.jpg 300w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-1024x1024.jpg 1024w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-150x150.jpg 150w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-768x768.jpg 768w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-600x600.jpg 600w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg 1080w"  data-thumb-sizes="(max-width: 100px) 100vw, 100px" class="woocommerce-product-gallery__image" data-webp-thumb="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-100x100.jpg.webp"><a href="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg"><img fetchpriority="high" width="600" height="600" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" class="wp-post-image ewww_webp" alt="Vaschetta di panna" data-caption="" data-src="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg" data-large_image="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg" data-large_image_width="1080" data-large_image_height="1080" decoding="async" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw== 1w" sizes="(max-width: 600px) 100vw, 600px" data-src-img="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-600x600.jpg" data-src-webp="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-600x600.jpg.webp" data-srcset-webp="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-600x600.jpg.webp 600w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-300x300.jpg.webp 300w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-1024x1024.jpg.webp 1024w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-150x150.jpg.webp 150w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-768x768.jpg.webp 768w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-100x100.jpg.webp 100w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg.webp 1080w" data-srcset-img="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-600x600.jpg 600w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-300x300.jpg 300w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-1024x1024.jpg 1024w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-150x150.jpg 150w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-768x768.jpg 768w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-100x100.jpg 100w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg 1080w" data-webp-large_image="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg.webp" data-webp-src="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg.webp" data-eio="j" /><noscript><img fetchpriority="high" width="600" height="600" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" class="wp-post-image ewww_webp" alt="Vaschetta di panna" data-caption="" data-src="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg" data-large_image="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg" data-large_image_width="1080" data-large_image_height="1080" decoding="async" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw== 1w" sizes="(max-width: 600px) 100vw, 600px" data-src-img="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-600x600.jpg" data-src-webp="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-600x600.jpg.webp" data-srcset-webp="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-600x600.jpg.webp 600w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-300x300.jpg.webp 300w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-1024x1024.jpg.webp 1024w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-150x150.jpg.webp 150w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-768x768.jpg.webp 768w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-100x100.jpg.webp 100w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg.webp 1080w" data-srcset-img="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-600x600.jpg 600w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-300x300.jpg 300w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-1024x1024.jpg 1024w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-150x150.jpg 150w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-768x768.jpg 768w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-100x100.jpg 100w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg 1080w" data-webp-large_image="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg.webp" data-webp-src="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg.webp" data-eio="j" /><noscript><img fetchpriority="high" width="600" height="600" src="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-600x600.jpg" class="wp-post-image" alt="Vaschetta di panna" data-caption="" data-src="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg" data-large_image="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg" data-large_image_width="1080" data-large_image_height="1080" decoding="async" srcset="https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-600x600.jpg 600w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-300x300.jpg 300w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-1024x1024.jpg 1024w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-150x150.jpg 150w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-768x768.jpg 768w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50-100x100.jpg 100w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg 1080w" sizes="(max-width: 600px) 100vw, 600px" /></noscript></noscript></a></div>	</div>
+</div>
+		</div>
+		
+		<div class="woocommerce-product-details__short-description">
+	<p>La nostra famosa Panna artigianale</p>
+</div>
+			<div class="disponibilita-text">Disponibile in tutte le sedi. In via Piave solo la vaschetta da 300g</div>
+				<p class="price"></p>
+
+<span class="subprice">Prezzo al kg <b>18 €</b></span>
+<form class="variations_form cart" action="https://www.gelateriafassi.com/prodotto/vaschetta-panna/" method="post" enctype='multipart/form-data' data-product_id="5786" data-product_variations="[{&quot;attributes&quot;:{&quot;attribute_formato&quot;:&quot;Vaschetta da 300gr&quot;,&quot;attribute_pa_ritiro&quot;:&quot;via-principe&quot;},&quot;availability_html&quot;:&quot;&quot;,&quot;backorders_allowed&quot;:false,&quot;dimensions&quot;:{&quot;length&quot;:&quot;&quot;,&quot;width&quot;:&quot;&quot;,&quot;height&quot;:&quot;&quot;},&quot;dimensions_html&quot;:&quot;N\/A&quot;,&quot;display_price&quot;:5.4,&quot;display_regular_price&quot;:5.4,&quot;gallery_image_ids&quot;:[],&quot;gallery_images_html&quot;:&quot;&quot;,&quot;image&quot;:{&quot;title&quot;:&quot;ProdottiFassi-50&quot;,&quot;caption&quot;:&quot;&quot;,&quot;url&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50.jpg&quot;,&quot;alt&quot;:&quot;ProdottiFassi-50&quot;,&quot;src&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-600x600.jpg&quot;,&quot;srcset&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-600x600.jpg 600w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-300x300.jpg 300w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-1024x1024.jpg 1024w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-150x150.jpg 150w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-768x768.jpg 768w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-100x100.jpg 100w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50.jpg 1080w&quot;,&quot;sizes&quot;:&quot;(max-width: 600px) 100vw, 600px&quot;,&quot;full_src&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50.jpg&quot;,&quot;full_src_w&quot;:1080,&quot;full_src_h&quot;:1080,&quot;gallery_thumbnail_src&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-100x100.jpg&quot;,&quot;gallery_thumbnail_src_w&quot;:100,&quot;gallery_thumbnail_src_h&quot;:100,&quot;thumb_src&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-300x300.jpg&quot;,&quot;thumb_src_w&quot;:300,&quot;thumb_src_h&quot;:300,&quot;src_w&quot;:600,&quot;src_h&quot;:600,&quot;src_webp&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-600x600.jpg.webp&quot;,&quot;full_src_webp&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50.jpg.webp&quot;,&quot;gallery_thumbnail_src_webp&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-100x100.jpg.webp&quot;,&quot;thumb_src_webp&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-300x300.jpg.webp&quot;,&quot;srcset_webp&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-600x600.jpg.webp 600w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-300x300.jpg.webp 300w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-1024x1024.jpg.webp 1024w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-150x150.jpg.webp 150w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-768x768.jpg.webp 768w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-100x100.jpg.webp 100w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50.jpg.webp 1080w&quot;},&quot;image_id&quot;:10155,&quot;is_downloadable&quot;:false,&quot;is_in_stock&quot;:true,&quot;is_purchasable&quot;:true,&quot;is_sold_individually&quot;:&quot;no&quot;,&quot;is_virtual&quot;:false,&quot;max_qty&quot;:&quot;&quot;,&quot;min_qty&quot;:1,&quot;price_html&quot;:&quot;&lt;span class=\&quot;price\&quot;&gt;&lt;span class=\&quot;woocommerce-Price-amount amount\&quot;&gt;&lt;bdi&gt;5,40&amp;nbsp;&lt;span class=\&quot;woocommerce-Price-currencySymbol\&quot; translate=\&quot;no\&quot; dir=\&quot;auto\&quot;&gt;&amp;euro;&lt;\/span&gt;&lt;\/bdi&gt;&lt;\/span&gt;&lt;\/span&gt;&quot;,&quot;sku&quot;:&quot;&quot;,&quot;variation_description&quot;:&quot;&quot;,&quot;variation_id&quot;:5889,&quot;variation_is_active&quot;:true,&quot;variation_is_visible&quot;:true,&quot;weight&quot;:&quot;&quot;,&quot;weight_html&quot;:&quot;N\/A&quot;,&quot;id_oracolo_variation&quot;:&quot;&lt;div class=\&quot;woocommerce_id_oracolo_variation\&quot;&gt;ID Oracolo: &lt;span&gt;1292348&lt;\/span&gt;&lt;\/div&gt;&quot;},{&quot;attributes&quot;:{&quot;attribute_formato&quot;:&quot;Vaschetta da 500gr&quot;,&quot;attribute_pa_ritiro&quot;:&quot;via-principe&quot;},&quot;availability_html&quot;:&quot;&quot;,&quot;backorders_allowed&quot;:false,&quot;dimensions&quot;:{&quot;length&quot;:&quot;&quot;,&quot;width&quot;:&quot;&quot;,&quot;height&quot;:&quot;&quot;},&quot;dimensions_html&quot;:&quot;N\/A&quot;,&quot;display_price&quot;:9,&quot;display_regular_price&quot;:9,&quot;gallery_image_ids&quot;:[],&quot;gallery_images_html&quot;:&quot;&quot;,&quot;image&quot;:{&quot;title&quot;:&quot;ProdottiFassi-50&quot;,&quot;caption&quot;:&quot;&quot;,&quot;url&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50.jpg&quot;,&quot;alt&quot;:&quot;ProdottiFassi-50&quot;,&quot;src&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-600x600.jpg&quot;,&quot;srcset&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-600x600.jpg 600w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-300x300.jpg 300w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-1024x1024.jpg 1024w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-150x150.jpg 150w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-768x768.jpg 768w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-100x100.jpg 100w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50.jpg 1080w&quot;,&quot;sizes&quot;:&quot;(max-width: 600px) 100vw, 600px&quot;,&quot;full_src&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50.jpg&quot;,&quot;full_src_w&quot;:1080,&quot;full_src_h&quot;:1080,&quot;gallery_thumbnail_src&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-100x100.jpg&quot;,&quot;gallery_thumbnail_src_w&quot;:100,&quot;gallery_thumbnail_src_h&quot;:100,&quot;thumb_src&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-300x300.jpg&quot;,&quot;thumb_src_w&quot;:300,&quot;thumb_src_h&quot;:300,&quot;src_w&quot;:600,&quot;src_h&quot;:600,&quot;src_webp&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-600x600.jpg.webp&quot;,&quot;full_src_webp&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50.jpg.webp&quot;,&quot;gallery_thumbnail_src_webp&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-100x100.jpg.webp&quot;,&quot;thumb_src_webp&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-300x300.jpg.webp&quot;,&quot;srcset_webp&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-600x600.jpg.webp 600w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-300x300.jpg.webp 300w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-1024x1024.jpg.webp 1024w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-150x150.jpg.webp 150w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-768x768.jpg.webp 768w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-100x100.jpg.webp 100w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50.jpg.webp 1080w&quot;},&quot;image_id&quot;:10155,&quot;is_downloadable&quot;:false,&quot;is_in_stock&quot;:true,&quot;is_purchasable&quot;:true,&quot;is_sold_individually&quot;:&quot;no&quot;,&quot;is_virtual&quot;:false,&quot;max_qty&quot;:&quot;&quot;,&quot;min_qty&quot;:1,&quot;price_html&quot;:&quot;&lt;span class=\&quot;price\&quot;&gt;&lt;span class=\&quot;woocommerce-Price-amount amount\&quot;&gt;&lt;bdi&gt;9,00&amp;nbsp;&lt;span class=\&quot;woocommerce-Price-currencySymbol\&quot; translate=\&quot;no\&quot; dir=\&quot;auto\&quot;&gt;&amp;euro;&lt;\/span&gt;&lt;\/bdi&gt;&lt;\/span&gt;&lt;\/span&gt;&quot;,&quot;sku&quot;:&quot;&quot;,&quot;variation_description&quot;:&quot;&quot;,&quot;variation_id&quot;:5890,&quot;variation_is_active&quot;:true,&quot;variation_is_visible&quot;:true,&quot;weight&quot;:&quot;&quot;,&quot;weight_html&quot;:&quot;N\/A&quot;,&quot;id_oracolo_variation&quot;:&quot;&lt;div class=\&quot;woocommerce_id_oracolo_variation\&quot;&gt;ID Oracolo: &lt;span&gt;628813&lt;\/span&gt;&lt;\/div&gt;&quot;},{&quot;attributes&quot;:{&quot;attribute_formato&quot;:&quot;Vaschetta da 1kg&quot;,&quot;attribute_pa_ritiro&quot;:&quot;via-principe&quot;},&quot;availability_html&quot;:&quot;&quot;,&quot;backorders_allowed&quot;:false,&quot;dimensions&quot;:{&quot;length&quot;:&quot;&quot;,&quot;width&quot;:&quot;&quot;,&quot;height&quot;:&quot;&quot;},&quot;dimensions_html&quot;:&quot;N\/A&quot;,&quot;display_price&quot;:18,&quot;display_regular_price&quot;:18,&quot;gallery_image_ids&quot;:[],&quot;gallery_images_html&quot;:&quot;&quot;,&quot;image&quot;:{&quot;title&quot;:&quot;ProdottiFassi-50&quot;,&quot;caption&quot;:&quot;&quot;,&quot;url&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50.jpg&quot;,&quot;alt&quot;:&quot;ProdottiFassi-50&quot;,&quot;src&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-600x600.jpg&quot;,&quot;srcset&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-600x600.jpg 600w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-300x300.jpg 300w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-1024x1024.jpg 1024w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-150x150.jpg 150w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-768x768.jpg 768w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-100x100.jpg 100w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50.jpg 1080w&quot;,&quot;sizes&quot;:&quot;(max-width: 600px) 100vw, 600px&quot;,&quot;full_src&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50.jpg&quot;,&quot;full_src_w&quot;:1080,&quot;full_src_h&quot;:1080,&quot;gallery_thumbnail_src&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-100x100.jpg&quot;,&quot;gallery_thumbnail_src_w&quot;:100,&quot;gallery_thumbnail_src_h&quot;:100,&quot;thumb_src&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-300x300.jpg&quot;,&quot;thumb_src_w&quot;:300,&quot;thumb_src_h&quot;:300,&quot;src_w&quot;:600,&quot;src_h&quot;:600,&quot;src_webp&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-600x600.jpg.webp&quot;,&quot;full_src_webp&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50.jpg.webp&quot;,&quot;gallery_thumbnail_src_webp&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-100x100.jpg.webp&quot;,&quot;thumb_src_webp&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-300x300.jpg.webp&quot;,&quot;srcset_webp&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-600x600.jpg.webp 600w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-300x300.jpg.webp 300w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-1024x1024.jpg.webp 1024w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-150x150.jpg.webp 150w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-768x768.jpg.webp 768w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-100x100.jpg.webp 100w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50.jpg.webp 1080w&quot;},&quot;image_id&quot;:10155,&quot;is_downloadable&quot;:false,&quot;is_in_stock&quot;:true,&quot;is_purchasable&quot;:true,&quot;is_sold_individually&quot;:&quot;no&quot;,&quot;is_virtual&quot;:false,&quot;max_qty&quot;:&quot;&quot;,&quot;min_qty&quot;:1,&quot;price_html&quot;:&quot;&lt;span class=\&quot;price\&quot;&gt;&lt;span class=\&quot;woocommerce-Price-amount amount\&quot;&gt;&lt;bdi&gt;18,00&amp;nbsp;&lt;span class=\&quot;woocommerce-Price-currencySymbol\&quot; translate=\&quot;no\&quot; dir=\&quot;auto\&quot;&gt;&amp;euro;&lt;\/span&gt;&lt;\/bdi&gt;&lt;\/span&gt;&lt;\/span&gt;&quot;,&quot;sku&quot;:&quot;&quot;,&quot;variation_description&quot;:&quot;&quot;,&quot;variation_id&quot;:5891,&quot;variation_is_active&quot;:true,&quot;variation_is_visible&quot;:true,&quot;weight&quot;:&quot;&quot;,&quot;weight_html&quot;:&quot;N\/A&quot;,&quot;id_oracolo_variation&quot;:&quot;&lt;div class=\&quot;woocommerce_id_oracolo_variation\&quot;&gt;ID Oracolo: &lt;span&gt;628813&lt;\/span&gt;&lt;\/div&gt;&quot;},{&quot;attributes&quot;:{&quot;attribute_formato&quot;:&quot;Vaschetta da 300gr&quot;,&quot;attribute_pa_ritiro&quot;:&quot;via-piave&quot;},&quot;availability_html&quot;:&quot;&quot;,&quot;backorders_allowed&quot;:false,&quot;dimensions&quot;:{&quot;length&quot;:&quot;&quot;,&quot;width&quot;:&quot;&quot;,&quot;height&quot;:&quot;&quot;},&quot;dimensions_html&quot;:&quot;N\/A&quot;,&quot;display_price&quot;:5.4,&quot;display_regular_price&quot;:5.4,&quot;gallery_image_ids&quot;:[],&quot;gallery_images_html&quot;:&quot;&quot;,&quot;image&quot;:{&quot;title&quot;:&quot;ProdottiFassi-50&quot;,&quot;caption&quot;:&quot;&quot;,&quot;url&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50.jpg&quot;,&quot;alt&quot;:&quot;ProdottiFassi-50&quot;,&quot;src&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-600x600.jpg&quot;,&quot;srcset&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-600x600.jpg 600w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-300x300.jpg 300w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-1024x1024.jpg 1024w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-150x150.jpg 150w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-768x768.jpg 768w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-100x100.jpg 100w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50.jpg 1080w&quot;,&quot;sizes&quot;:&quot;(max-width: 600px) 100vw, 600px&quot;,&quot;full_src&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50.jpg&quot;,&quot;full_src_w&quot;:1080,&quot;full_src_h&quot;:1080,&quot;gallery_thumbnail_src&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-100x100.jpg&quot;,&quot;gallery_thumbnail_src_w&quot;:100,&quot;gallery_thumbnail_src_h&quot;:100,&quot;thumb_src&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-300x300.jpg&quot;,&quot;thumb_src_w&quot;:300,&quot;thumb_src_h&quot;:300,&quot;src_w&quot;:600,&quot;src_h&quot;:600,&quot;src_webp&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-600x600.jpg.webp&quot;,&quot;full_src_webp&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50.jpg.webp&quot;,&quot;gallery_thumbnail_src_webp&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-100x100.jpg.webp&quot;,&quot;thumb_src_webp&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-300x300.jpg.webp&quot;,&quot;srcset_webp&quot;:&quot;https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-600x600.jpg.webp 600w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-300x300.jpg.webp 300w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-1024x1024.jpg.webp 1024w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-150x150.jpg.webp 150w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-768x768.jpg.webp 768w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-100x100.jpg.webp 100w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50.jpg.webp 1080w&quot;},&quot;image_id&quot;:10155,&quot;is_downloadable&quot;:false,&quot;is_in_stock&quot;:true,&quot;is_purchasable&quot;:true,&quot;is_sold_individually&quot;:&quot;no&quot;,&quot;is_virtual&quot;:false,&quot;max_qty&quot;:&quot;&quot;,&quot;min_qty&quot;:1,&quot;price_html&quot;:&quot;&lt;span class=\&quot;price\&quot;&gt;&lt;span class=\&quot;woocommerce-Price-amount amount\&quot;&gt;&lt;bdi&gt;5,40&amp;nbsp;&lt;span class=\&quot;woocommerce-Price-currencySymbol\&quot; translate=\&quot;no\&quot; dir=\&quot;auto\&quot;&gt;&amp;euro;&lt;\/span&gt;&lt;\/bdi&gt;&lt;\/span&gt;&lt;\/span&gt;&quot;,&quot;sku&quot;:&quot;&quot;,&quot;variation_description&quot;:&quot;&quot;,&quot;variation_id&quot;:13291,&quot;variation_is_active&quot;:true,&quot;variation_is_visible&quot;:true,&quot;weight&quot;:&quot;&quot;,&quot;weight_html&quot;:&quot;N\/A&quot;,&quot;id_oracolo_variation&quot;:&quot;&lt;div class=\&quot;woocommerce_id_oracolo_variation\&quot;&gt;ID Oracolo: &lt;span&gt;&lt;\/span&gt;&lt;\/div&gt;&quot;}]">
+	
+			<table class="variations" cellspacing="0">
+			<tbody>
+									<tr>
+						<th class="label"><label for="formato">Formato</label></th>
+						<td class="value">
+							<select id="formato" class="" name="attribute_formato" data-attribute_name="attribute_formato" data-show_option_none="yes"><option value="">Scegli un&#039;opzione</option><option value="Vaschetta da 300gr" >Vaschetta da 300gr</option><option value="Vaschetta da 500gr" >Vaschetta da 500gr</option><option value="Vaschetta da 1kg" >Vaschetta da 1kg</option></select>						</td>
+					</tr>
+									<tr>
+						<th class="label"><label for="pa_ritiro">Dove effettui il ritiro?</label></th>
+						<td class="value">
+							<select id="pa_ritiro" class="" name="attribute_pa_ritiro" data-attribute_name="attribute_pa_ritiro" data-show_option_none="yes"><option value="">Scegli un&#039;opzione</option><option value="via-principe" >Palazzo del freddo (via Principe Eugenio, 65-67)</option><option value="via-piave" >Seconda sede Fassi (via Piave, 63-65)</option></select><a class="reset_variations" href="#">Svuota</a>						</td>
+					</tr>
+							</tbody>
+		</table>
+		
+		<div class="single_variation_wrap">
+			<div class="woocommerce-variation single_variation" role="alert" aria-relevant="additions"></div><div class="woocommerce-variation-add-to-cart variations_button">
+	
+	<div class="quantity">
+	<button type="button" class="minus" ><img src="https://www.gelateriafassi.com/wp-content/uploads/2026/01/minus-sign.svg" /></button>	<label class="screen-reader-text" for="quantity_6b2011921ac03">Vaschetta di panna quantità</label>
+	<input
+		type="number"
+				id="quantity_6b2011921ac03"
+		class="input-text qty text"
+		name="quantity"
+		value="1"
+		aria-label="Quantità prodotto"
+				min="1"
+							step="1"
+			placeholder=""
+			inputmode="numeric"
+			autocomplete="off"
+			/>
+	<button type="button" class="plus" ><img src="https://www.gelateriafassi.com/wp-content/uploads/2026/01/plus.svg" /></button></div>
+
+	<button type="submit" class="single_add_to_cart_button button alt">Aggiungi al carrello</button>
+
+	<input type="hidden" name="gtm4wp_product_data" value="{&quot;internal_id&quot;:5786,&quot;item_id&quot;:5786,&quot;item_name&quot;:&quot;Vaschetta di panna&quot;,&quot;sku&quot;:5786,&quot;price&quot;:5.4,&quot;stocklevel&quot;:null,&quot;stockstatus&quot;:&quot;instock&quot;,&quot;google_business_vertical&quot;:&quot;retail&quot;,&quot;item_category&quot;:&quot;Prodotti&quot;,&quot;id&quot;:5786}" />
+
+	<input type="hidden" name="add-to-cart" value="5786" />
+	<input type="hidden" name="product_id" value="5786" />
+	<input type="hidden" name="variation_id" class="variation_id" value="0" />
+</div>
+						<span class="price-value"><span>Da</span> 5,40 €</span>
+					<span class="subprice">Prezzo al kg <b>18 €</b></span>		</div>
+		</form>
+
+		
+						<div class="skip-queue">
+					<div class="wrap">
+						<!-- <img src="https://www.gelateriafassi.com/wp-content/themes/gelateriafassi/icons/gen/queue.svg" alt="Salta la fila" /> -->
+						<div class="text">
+							<span class="title">Acquista e ritira in negozio</span>
+							<span class="desc">Completando l'acquisto su questo sito, potrai risparmiare tempo <b>saltando la fila</b> alla cassa e ritirare i prodotti direttamente al bancone mostrando la conferma d'ordine sullo smartphone.</span>
+						</div>
+					</div>
+				</div>
+									
+	</div>
+	<div class="product-accordion">
+						<div class="accordion">
+					<div class="title">
+						<h3>Valori nutrizionali</h3>
+					</div>
+					<div class="content-accordion">
+						<table>
+							<thead>
+								<tr>
+									<td>
+										Dichiarazione nutrizionale									</td>
+									<td>
+										per 100g									</td>
+									<td>
+										per porzione 50g.									</td>
+									<td>
+										% Assunzioni di riferimento per porzione									</td>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>
+										Energia<br>
+										<small>Energia kcal</small>
+									</td>
+									<td>
+																			</td>
+									<td>
+																			</td>
+									<td>
+																			</td>
+								</tr>
+								<tr>
+									<td>
+										Grassi<br>
+										<small>di cui acidi grassi saturi</small>
+									</td>
+									<td>
+																			</td>
+									<td>
+																			</td>
+									<td>
+																			</td>
+								</tr>
+								<tr>
+									<td>
+										Carboidrati<br>
+										<small>di cui zuccheri</small>
+									</td>
+									<td>
+																			</td>
+									<td>
+																			</td>
+									<td>
+																			</td>
+								</tr>
+								<tr>
+									<td>
+										Fibre									</td>
+									<td>
+																			</td>
+									<td>
+																			</td>
+									<td>
+																			</td>
+								</tr>
+								<tr>
+									<td>
+										Proteine									</td>
+									<td>
+																			</td>
+									<td>
+																			</td>
+									<td>
+																			</td>
+								</tr>
+								<tr>
+									<td>
+										Sale									</td>
+									<td>
+																			</td>
+									<td>
+																			</td>
+									<td>
+																			</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+				</div>
+	
+	
+	<section class="related products wt-related-products" style="opacity: 0; transition: opacity 0.2s ease;">
+
+        			<h2 class="wt-crp-heading">Prodotti Correlati </h2>						<ul class="products columns-4">
+			<li class="product type-product post-13326 status-publish first instock product_cat-prodotti product_cat-gelateria has-post-thumbnail taxable shipping-taxable product-type-simple">
+	<a href="https://www.gelateriafassi.com/prodotto/micione/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link"><img width="300" height="300" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail ewww_webp" alt="Micione" decoding="async" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw== 1w" sizes="(max-width: 300px) 100vw, 300px" data-src-img="https://www.gelateriafassi.com/wp-content/uploads/2026/06/micione-sfondo-bianco-300x300.jpg" data-src-webp="https://www.gelateriafassi.com/wp-content/uploads/2026/06/micione-sfondo-bianco-300x300.jpg.webp" data-srcset-webp="https://www.gelateriafassi.com/wp-content/uploads/2026/06/micione-sfondo-bianco-300x300.jpg.webp 300w, https://www.gelateriafassi.com/wp-content/uploads/2026/06/micione-sfondo-bianco-1024x1024.jpg.webp 1024w, https://www.gelateriafassi.com/wp-content/uploads/2026/06/micione-sfondo-bianco-150x150.jpg.webp 150w, https://www.gelateriafassi.com/wp-content/uploads/2026/06/micione-sfondo-bianco-768x768.jpg.webp 768w, https://www.gelateriafassi.com/wp-content/uploads/2026/06/micione-sfondo-bianco-600x600.jpg.webp 600w, https://www.gelateriafassi.com/wp-content/uploads/2026/06/micione-sfondo-bianco-100x100.jpg.webp 100w, https://www.gelateriafassi.com/wp-content/uploads/2026/06/micione-sfondo-bianco.jpg.webp 1254w" data-srcset-img="https://www.gelateriafassi.com/wp-content/uploads/2026/06/micione-sfondo-bianco-300x300.jpg 300w, https://www.gelateriafassi.com/wp-content/uploads/2026/06/micione-sfondo-bianco-1024x1024.jpg 1024w, https://www.gelateriafassi.com/wp-content/uploads/2026/06/micione-sfondo-bianco-150x150.jpg 150w, https://www.gelateriafassi.com/wp-content/uploads/2026/06/micione-sfondo-bianco-768x768.jpg 768w, https://www.gelateriafassi.com/wp-content/uploads/2026/06/micione-sfondo-bianco-600x600.jpg 600w, https://www.gelateriafassi.com/wp-content/uploads/2026/06/micione-sfondo-bianco-100x100.jpg 100w, https://www.gelateriafassi.com/wp-content/uploads/2026/06/micione-sfondo-bianco.jpg 1254w" data-eio="j" /><noscript><img width="300" height="300" src="https://www.gelateriafassi.com/wp-content/uploads/2026/06/micione-sfondo-bianco-300x300.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Micione" decoding="async" srcset="https://www.gelateriafassi.com/wp-content/uploads/2026/06/micione-sfondo-bianco-300x300.jpg 300w, https://www.gelateriafassi.com/wp-content/uploads/2026/06/micione-sfondo-bianco-1024x1024.jpg 1024w, https://www.gelateriafassi.com/wp-content/uploads/2026/06/micione-sfondo-bianco-150x150.jpg 150w, https://www.gelateriafassi.com/wp-content/uploads/2026/06/micione-sfondo-bianco-768x768.jpg 768w, https://www.gelateriafassi.com/wp-content/uploads/2026/06/micione-sfondo-bianco-600x600.jpg 600w, https://www.gelateriafassi.com/wp-content/uploads/2026/06/micione-sfondo-bianco-100x100.jpg 100w, https://www.gelateriafassi.com/wp-content/uploads/2026/06/micione-sfondo-bianco.jpg 1254w" sizes="(max-width: 300px) 100vw, 300px" /></noscript><h2 class="woocommerce-loop-product__title">Micione</h2>
+	<span class="price"><span class="woocommerce-Price-amount amount"><bdi>3,00&nbsp;<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&euro;</span></bdi></span></span>
+</a><a href="https://www.gelateriafassi.com/prodotto/micione/" aria-describedby="woocommerce_loop_add_to_cart_link_describedby_13326" data-quantity="1" class="button product_type_simple" data-product_id="13326" data-product_sku="" aria-label="Leggi di più su &quot;Micione&quot;" rel="" data-success_message="">Acquista</a>	<span id="woocommerce_loop_add_to_cart_link_describedby_13326" class="screen-reader-text">
+			</span>
+<span class="gtm4wp_productdata" style="display:none; visibility:hidden;" data-gtm4wp_product_data="{&quot;internal_id&quot;:13326,&quot;item_id&quot;:13326,&quot;item_name&quot;:&quot;Micione&quot;,&quot;sku&quot;:13326,&quot;price&quot;:3,&quot;stocklevel&quot;:null,&quot;stockstatus&quot;:&quot;instock&quot;,&quot;google_business_vertical&quot;:&quot;retail&quot;,&quot;item_category&quot;:&quot;Prodotti&quot;,&quot;id&quot;:13326,&quot;productlink&quot;:&quot;https:\/\/www.gelateriafassi.com\/prodotto\/micione\/&quot;,&quot;item_list_name&quot;:&quot;Related Products&quot;,&quot;index&quot;:1,&quot;product_type&quot;:&quot;simple&quot;,&quot;item_brand&quot;:&quot;&quot;}"></span></li>
+			<li class="product type-product post-5748 status-publish instock product_cat-prodotti has-post-thumbnail taxable shipping-taxable purchasable product-type-variable">
+	<a href="https://www.gelateriafassi.com/prodotto/gianduiotto/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link"><img loading="lazy" width="300" height="300" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail ewww_webp" alt="Gianduiotto" decoding="async" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw== 1w" sizes="(max-width: 300px) 100vw, 300px" data-src-img="https://www.gelateriafassi.com/wp-content/uploads/2023/10/ProdottiFassi-20-300x300.jpg" data-src-webp="https://www.gelateriafassi.com/wp-content/uploads/2023/10/ProdottiFassi-20-300x300.jpg.webp" data-srcset-webp="https://www.gelateriafassi.com/wp-content/uploads/2023/10/ProdottiFassi-20-300x300.jpg.webp 300w, https://www.gelateriafassi.com/wp-content/uploads/2023/10/ProdottiFassi-20-1024x1024.jpg.webp 1024w, https://www.gelateriafassi.com/wp-content/uploads/2023/10/ProdottiFassi-20-150x150.jpg.webp 150w, https://www.gelateriafassi.com/wp-content/uploads/2023/10/ProdottiFassi-20-768x768.jpg.webp 768w, https://www.gelateriafassi.com/wp-content/uploads/2023/10/ProdottiFassi-20-600x600.jpg.webp 600w, https://www.gelateriafassi.com/wp-content/uploads/2023/10/ProdottiFassi-20-100x100.jpg.webp 100w, https://www.gelateriafassi.com/wp-content/uploads/2023/10/ProdottiFassi-20.jpg.webp 1080w" data-srcset-img="https://www.gelateriafassi.com/wp-content/uploads/2023/10/ProdottiFassi-20-300x300.jpg 300w, https://www.gelateriafassi.com/wp-content/uploads/2023/10/ProdottiFassi-20-1024x1024.jpg 1024w, https://www.gelateriafassi.com/wp-content/uploads/2023/10/ProdottiFassi-20-150x150.jpg 150w, https://www.gelateriafassi.com/wp-content/uploads/2023/10/ProdottiFassi-20-768x768.jpg 768w, https://www.gelateriafassi.com/wp-content/uploads/2023/10/ProdottiFassi-20-600x600.jpg 600w, https://www.gelateriafassi.com/wp-content/uploads/2023/10/ProdottiFassi-20-100x100.jpg 100w, https://www.gelateriafassi.com/wp-content/uploads/2023/10/ProdottiFassi-20.jpg 1080w" data-eio="j" /><noscript><img loading="lazy" width="300" height="300" src="https://www.gelateriafassi.com/wp-content/uploads/2023/10/ProdottiFassi-20-300x300.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Gianduiotto" decoding="async" srcset="https://www.gelateriafassi.com/wp-content/uploads/2023/10/ProdottiFassi-20-300x300.jpg 300w, https://www.gelateriafassi.com/wp-content/uploads/2023/10/ProdottiFassi-20-1024x1024.jpg 1024w, https://www.gelateriafassi.com/wp-content/uploads/2023/10/ProdottiFassi-20-150x150.jpg 150w, https://www.gelateriafassi.com/wp-content/uploads/2023/10/ProdottiFassi-20-768x768.jpg 768w, https://www.gelateriafassi.com/wp-content/uploads/2023/10/ProdottiFassi-20-600x600.jpg 600w, https://www.gelateriafassi.com/wp-content/uploads/2023/10/ProdottiFassi-20-100x100.jpg 100w, https://www.gelateriafassi.com/wp-content/uploads/2023/10/ProdottiFassi-20.jpg 1080w" sizes="(max-width: 300px) 100vw, 300px" /></noscript><h2 class="woocommerce-loop-product__title">Gianduiotto</h2>
+	<span class="price"><span class="woocommerce-Price-amount amount"><bdi>16,00&nbsp;<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&euro;</span></bdi></span></span>
+</a><a href="https://www.gelateriafassi.com/prodotto/gianduiotto/" aria-describedby="woocommerce_loop_add_to_cart_link_describedby_5748" data-quantity="1" class="button product_type_variable add_to_cart_button" data-product_id="5748" data-product_sku="" aria-label="Seleziona le opzioni per &ldquo;Gianduiotto&rdquo;" rel="">Acquista</a>	<span id="woocommerce_loop_add_to_cart_link_describedby_5748" class="screen-reader-text">
+		Questo prodotto ha più varianti. Le opzioni possono essere scelte nella pagina del prodotto	</span>
+<span class="gtm4wp_productdata" style="display:none; visibility:hidden;" data-gtm4wp_product_data="{&quot;internal_id&quot;:5748,&quot;item_id&quot;:5748,&quot;item_name&quot;:&quot;Gianduiotto&quot;,&quot;sku&quot;:5748,&quot;price&quot;:16,&quot;stocklevel&quot;:null,&quot;stockstatus&quot;:&quot;instock&quot;,&quot;google_business_vertical&quot;:&quot;retail&quot;,&quot;item_category&quot;:&quot;Prodotti&quot;,&quot;id&quot;:5748,&quot;productlink&quot;:&quot;https:\/\/www.gelateriafassi.com\/prodotto\/gianduiotto\/&quot;,&quot;item_list_name&quot;:&quot;Related Products&quot;,&quot;index&quot;:2,&quot;product_type&quot;:&quot;variable&quot;,&quot;item_brand&quot;:&quot;&quot;}"></span></li>
+			<li class="product type-product post-5800 status-publish instock product_cat-prodotti product_cat-gelateria product_cat-promo has-post-thumbnail sale taxable shipping-taxable purchasable product-type-variable">
+	<a href="https://www.gelateriafassi.com/prodotto/vaschetta-gelato/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">
+	<span class="onsale">- 33%</span>
+	<img loading="lazy" width="300" height="300" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail ewww_webp" alt="Vaschetta di gelato d&#039;asporto - ritiro via Principe Eugenio 65" decoding="async" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw== 1w" sizes="(max-width: 300px) 100vw, 300px" data-src-img="https://www.gelateriafassi.com/wp-content/uploads/2022/05/Vaschetta-gelato1-300x300.jpg" data-src-webp="https://www.gelateriafassi.com/wp-content/uploads/2022/05/Vaschetta-gelato1-300x300.jpg.webp" data-srcset-webp="https://www.gelateriafassi.com/wp-content/uploads/2022/05/Vaschetta-gelato1-300x300.jpg.webp 300w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/Vaschetta-gelato1-1024x1024.jpg.webp 1024w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/Vaschetta-gelato1-150x150.jpg.webp 150w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/Vaschetta-gelato1-768x768.jpg.webp 768w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/Vaschetta-gelato1-600x600.jpg.webp 600w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/Vaschetta-gelato1-100x100.jpg.webp 100w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/Vaschetta-gelato1.jpg.webp 1080w" data-srcset-img="https://www.gelateriafassi.com/wp-content/uploads/2022/05/Vaschetta-gelato1-300x300.jpg 300w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/Vaschetta-gelato1-1024x1024.jpg 1024w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/Vaschetta-gelato1-150x150.jpg 150w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/Vaschetta-gelato1-768x768.jpg 768w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/Vaschetta-gelato1-600x600.jpg 600w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/Vaschetta-gelato1-100x100.jpg 100w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/Vaschetta-gelato1.jpg 1080w" data-eio="j" /><noscript><img loading="lazy" width="300" height="300" src="https://www.gelateriafassi.com/wp-content/uploads/2022/05/Vaschetta-gelato1-300x300.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Vaschetta di gelato d&#039;asporto - ritiro via Principe Eugenio 65" decoding="async" srcset="https://www.gelateriafassi.com/wp-content/uploads/2022/05/Vaschetta-gelato1-300x300.jpg 300w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/Vaschetta-gelato1-1024x1024.jpg 1024w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/Vaschetta-gelato1-150x150.jpg 150w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/Vaschetta-gelato1-768x768.jpg 768w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/Vaschetta-gelato1-600x600.jpg 600w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/Vaschetta-gelato1-100x100.jpg 100w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/Vaschetta-gelato1.jpg 1080w" sizes="(max-width: 300px) 100vw, 300px" /></noscript><h2 class="woocommerce-loop-product__title">Vaschetta di gelato d&#8217;asporto &#8211; ritiro via Principe Eugenio 65</h2>			<span class="price">
+				<span class="woocommerce-Price-amount amount">
+											<bdi>da 10,00 <span class="woocommerce-Price-currencySymbol">€</span></bdi>
+									</span>
+			</span>
+			
+		<span class="subprice">20 € / kg</span></a><a href="https://www.gelateriafassi.com/prodotto/vaschetta-gelato/" aria-describedby="woocommerce_loop_add_to_cart_link_describedby_5800" data-quantity="1" class="button product_type_variable add_to_cart_button" data-product_id="5800" data-product_sku="" aria-label="Seleziona le opzioni per &ldquo;Vaschetta di gelato d&#039;asporto - ritiro via Principe Eugenio 65&rdquo;" rel="">Acquista</a>	<span id="woocommerce_loop_add_to_cart_link_describedby_5800" class="screen-reader-text">
+		Questo prodotto ha più varianti. Le opzioni possono essere scelte nella pagina del prodotto	</span>
+<span class="gtm4wp_productdata" style="display:none; visibility:hidden;" data-gtm4wp_product_data="{&quot;internal_id&quot;:5800,&quot;item_id&quot;:5800,&quot;item_name&quot;:&quot;Vaschetta di gelato d&#039;asporto - ritiro via Principe Eugenio 65&quot;,&quot;sku&quot;:5800,&quot;price&quot;:10,&quot;stocklevel&quot;:null,&quot;stockstatus&quot;:&quot;instock&quot;,&quot;google_business_vertical&quot;:&quot;retail&quot;,&quot;item_category&quot;:&quot;Prodotti&quot;,&quot;id&quot;:5800,&quot;productlink&quot;:&quot;https:\/\/www.gelateriafassi.com\/prodotto\/vaschetta-gelato\/&quot;,&quot;item_list_name&quot;:&quot;Related Products&quot;,&quot;index&quot;:3,&quot;product_type&quot;:&quot;variable&quot;,&quot;item_brand&quot;:&quot;&quot;}"></span></li>
+			<li class="product type-product post-5789 status-publish last instock product_cat-prodotti product_cat-gelateria has-post-thumbnail taxable shipping-taxable product-type-simple">
+	<a href="https://www.gelateriafassi.com/prodotto/frulletto/" class="woocommerce-LoopProduct-link woocommerce-loop-product__link"><img loading="lazy" width="300" height="300" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail ewww_webp" alt="Frulletto - Gelato da bere (con panna)" decoding="async" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw== 1w" sizes="(max-width: 300px) 100vw, 300px" data-src-img="https://www.gelateriafassi.com/wp-content/uploads/2022/05/frulletto-sfondo-bianco-SB-300x300.jpg" data-src-webp="https://www.gelateriafassi.com/wp-content/uploads/2022/05/frulletto-sfondo-bianco-SB-300x300.jpg.webp" data-srcset-webp="https://www.gelateriafassi.com/wp-content/uploads/2022/05/frulletto-sfondo-bianco-SB-300x300.jpg.webp 300w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/frulletto-sfondo-bianco-SB-1024x1024.jpg.webp 1024w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/frulletto-sfondo-bianco-SB-150x150.jpg.webp 150w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/frulletto-sfondo-bianco-SB-768x768.jpg.webp 768w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/frulletto-sfondo-bianco-SB-600x600.jpg.webp 600w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/frulletto-sfondo-bianco-SB-100x100.jpg.webp 100w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/frulletto-sfondo-bianco-SB.jpg.webp 1254w" data-srcset-img="https://www.gelateriafassi.com/wp-content/uploads/2022/05/frulletto-sfondo-bianco-SB-300x300.jpg 300w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/frulletto-sfondo-bianco-SB-1024x1024.jpg 1024w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/frulletto-sfondo-bianco-SB-150x150.jpg 150w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/frulletto-sfondo-bianco-SB-768x768.jpg 768w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/frulletto-sfondo-bianco-SB-600x600.jpg 600w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/frulletto-sfondo-bianco-SB-100x100.jpg 100w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/frulletto-sfondo-bianco-SB.jpg 1254w" data-eio="j" /><noscript><img loading="lazy" width="300" height="300" src="https://www.gelateriafassi.com/wp-content/uploads/2022/05/frulletto-sfondo-bianco-SB-300x300.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Frulletto - Gelato da bere (con panna)" decoding="async" srcset="https://www.gelateriafassi.com/wp-content/uploads/2022/05/frulletto-sfondo-bianco-SB-300x300.jpg 300w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/frulletto-sfondo-bianco-SB-1024x1024.jpg 1024w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/frulletto-sfondo-bianco-SB-150x150.jpg 150w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/frulletto-sfondo-bianco-SB-768x768.jpg 768w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/frulletto-sfondo-bianco-SB-600x600.jpg 600w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/frulletto-sfondo-bianco-SB-100x100.jpg 100w, https://www.gelateriafassi.com/wp-content/uploads/2022/05/frulletto-sfondo-bianco-SB.jpg 1254w" sizes="(max-width: 300px) 100vw, 300px" /></noscript><h2 class="woocommerce-loop-product__title">Frulletto &#8211; Gelato da bere (con panna)</h2>
+	<span class="price"><span class="woocommerce-Price-amount amount"><bdi>3,50&nbsp;<span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">&euro;</span></bdi></span></span>
+</a><a href="https://www.gelateriafassi.com/prodotto/frulletto/" aria-describedby="woocommerce_loop_add_to_cart_link_describedby_5789" data-quantity="1" class="button product_type_simple" data-product_id="5789" data-product_sku="" aria-label="Leggi di più su &quot;Frulletto - Gelato da bere (con panna)&quot;" rel="" data-success_message="">Acquista</a>	<span id="woocommerce_loop_add_to_cart_link_describedby_5789" class="screen-reader-text">
+			</span>
+<span class="gtm4wp_productdata" style="display:none; visibility:hidden;" data-gtm4wp_product_data="{&quot;internal_id&quot;:5789,&quot;item_id&quot;:5789,&quot;item_name&quot;:&quot;Frulletto - Gelato da bere (con panna)&quot;,&quot;sku&quot;:5789,&quot;price&quot;:3.5,&quot;stocklevel&quot;:null,&quot;stockstatus&quot;:&quot;instock&quot;,&quot;google_business_vertical&quot;:&quot;retail&quot;,&quot;item_category&quot;:&quot;Prodotti&quot;,&quot;id&quot;:5789,&quot;productlink&quot;:&quot;https:\/\/www.gelateriafassi.com\/prodotto\/frulletto\/&quot;,&quot;item_list_name&quot;:&quot;Related Products&quot;,&quot;index&quot;:4,&quot;product_type&quot;:&quot;simple&quot;,&quot;item_brand&quot;:&quot;&quot;}"></span></li>
+			</ul>
+
+	</section>
+
+</div>
+
+
+
+		
+	</main></div>
+	
+		<footer data-elementor-type="footer" data-elementor-id="55" class="elementor elementor-55 elementor-location-footer" data-elementor-post-type="elementor_library">
+					<section class="elementor-section elementor-top-section elementor-element elementor-element-3afd90f elementor-section-content-middle section-pre-footer elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="3afd90f" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-25 elementor-top-column elementor-element elementor-element-2675754 block-par" data-id="2675754" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-c094338 elementor-widget elementor-widget-text-editor" data-id="c094338" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p>Dal 1880 il gelato di Roma</p>								</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-25 elementor-top-column elementor-element elementor-element-911ad4d block-ig" data-id="911ad4d" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-832fdf0 elementor-widget elementor-widget-html" data-id="832fdf0" data-element_type="widget" data-e-type="widget" data-widget_type="html.default">
+				<div class="elementor-widget-container">
+					<div class="social-footer">
+    <a href="https://www.instagram.com/fassi_1880/" target="_blank">
+        <img src="https://www.gelateriafassi.com/wp-content/themes/gelateriafassi/icons/social/instagram.svg" alt="icon instagram" />
+        <p>@fassi_1880</p>
+    </a>
+</div>				</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-25 elementor-top-column elementor-element elementor-element-2c34133 block-fb" data-id="2c34133" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-5e192e6 elementor-widget elementor-widget-html" data-id="5e192e6" data-element_type="widget" data-e-type="widget" data-widget_type="html.default">
+				<div class="elementor-widget-container">
+					<div class="social-footer">
+    <a href="https://www.facebook.com/GFassi1880/" target="_blank">
+        <img src="https://www.gelateriafassi.com/wp-content/themes/gelateriafassi/icons/social/facebook.svg" alt="icon facebook" />
+        <p>@GFassi1880</p>
+    </a>
+</div>				</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-25 elementor-top-column elementor-element elementor-element-c2098e1 block-ta" data-id="c2098e1" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-4f337c6 elementor-widget elementor-widget-html" data-id="4f337c6" data-element_type="widget" data-e-type="widget" data-widget_type="html.default">
+				<div class="elementor-widget-container">
+					<div class="social-footer-ta">
+    <a href="https://www.tiktok.com/@gelateria_fassi?_t=8lDeEjCNmtd&_r=1" target="_blank">
+        <img src="https://www.gelateriafassi.com/wp-content/themes/gelateriafassi/icons/social/tiktok.svg" alt="icon trip advisor" />
+    </a>
+</div>				</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-80740ea section-footer elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="80740ea" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-25 elementor-top-column elementor-element elementor-element-dbfe2ed block-logo" data-id="dbfe2ed" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-c365fb1 elementor-widget elementor-widget-theme-site-logo elementor-widget-image" data-id="c365fb1" data-element_type="widget" data-e-type="widget" data-widget_type="theme-site-logo.default">
+				<div class="elementor-widget-container">
+											<a href="https://www.gelateriafassi.com">
+			<img alt="Logo Gelateria Fassi" class="attachment-full size-full wp-image-58" height="160" src="https://www.gelateriafassi.com/wp-content/uploads/2021/11/gelateira-fassi-logo.svg" width="127">				</a>
+											</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-25 elementor-top-column elementor-element elementor-element-08bc2c7 block-menu" data-id="08bc2c7" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-bf91e97 elementor-nav-menu--dropdown-none elementor-widget elementor-widget-nav-menu" data-id="bf91e97" data-element_type="widget" data-e-type="widget" data-settings="{&quot;layout&quot;:&quot;vertical&quot;,&quot;submenu_icon&quot;:{&quot;value&quot;:&quot;&quot;,&quot;library&quot;:&quot;&quot;}}" data-widget_type="nav-menu.default">
+				<div class="elementor-widget-container">
+								<nav aria-label="Menu" class="elementor-nav-menu--main elementor-nav-menu__container elementor-nav-menu--layout-vertical e--pointer-none">
+				<ul id="menu-1-bf91e97" class="elementor-nav-menu sm-vertical"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-36"><a href="https://www.gelateriafassi.com/" class="elementor-item">Home</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-11007"><a href="https://www.gelateriafassi.com/categoria-prodotto/prodotti/" class="elementor-item">I Prodotti</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-41"><a href="https://www.gelateriafassi.com/storia/" class="elementor-item">La Storia</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2888"><a href="https://www.gelateriafassi.com/palazzo-del-freddo/" class="elementor-item">Palazzo del Freddo</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4089"><a href="https://www.gelateriafassi.com/franchising/" class="elementor-item">Franchising</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-42"><a href="https://www.gelateriafassi.com/tour-e-didattica/" class="elementor-item">Tour e didattica</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-2891"><a target="_blank" href="https://storygenius.it/" class="elementor-item">Scuola di scrittura</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-38"><a href="https://www.gelateriafassi.com/contatti/" class="elementor-item">Contatti</a></li>
+</ul>			</nav>
+						<nav class="elementor-nav-menu--dropdown elementor-nav-menu__container" aria-hidden="true">
+				<ul id="menu-2-bf91e97" class="elementor-nav-menu sm-vertical"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-36"><a href="https://www.gelateriafassi.com/" class="elementor-item" tabindex="-1">Home</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-11007"><a href="https://www.gelateriafassi.com/categoria-prodotto/prodotti/" class="elementor-item" tabindex="-1">I Prodotti</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-41"><a href="https://www.gelateriafassi.com/storia/" class="elementor-item" tabindex="-1">La Storia</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2888"><a href="https://www.gelateriafassi.com/palazzo-del-freddo/" class="elementor-item" tabindex="-1">Palazzo del Freddo</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-4089"><a href="https://www.gelateriafassi.com/franchising/" class="elementor-item" tabindex="-1">Franchising</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-42"><a href="https://www.gelateriafassi.com/tour-e-didattica/" class="elementor-item" tabindex="-1">Tour e didattica</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-2891"><a target="_blank" href="https://storygenius.it/" class="elementor-item" tabindex="-1">Scuola di scrittura</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-38"><a href="https://www.gelateriafassi.com/contatti/" class="elementor-item" tabindex="-1">Contatti</a></li>
+</ul>			</nav>
+						</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-25 elementor-top-column elementor-element elementor-element-4100c36 only-desktop" data-id="4100c36" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap">
+							</div>
+		</div>
+				<div class="elementor-column elementor-col-25 elementor-top-column elementor-element elementor-element-729de47 block-info" data-id="729de47" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-d646c67 elementor-widget elementor-widget-html" data-id="d646c67" data-element_type="widget" data-e-type="widget" data-widget_type="html.default">
+				<div class="elementor-widget-container">
+					<div class="first-info-city">
+    <span style="font-weight:500;" class="city-name">ROMA</span>
+<p class="rome-address">Via Principe Eugenio 65/67, 00185 Roma</p><a class="first-tel" href="tel:+39064464740">Tel +39 06 4464740</a> / <a class="sec-tel" href="tel:+390649383354">Fax +39 06 49383354</a>
+</div>
+
+<div class="info-email">
+    <a href="/cdn-cgi/l/email-protection#42242331312b212d2f372c2b2123382b2d2c270232232e2338382d26272e24302726262d6c2b36">
+        <img src="/wp-content/themes/gelateriafassi/icons/footer/email.svg" />
+        <p class="email-address"><span class="__cf_email__" data-cfemail="c0a6a1b3b3a9a3afadb5aea9a3a1baa9afaea580b0a1aca1babaafa4a5aca6b2a5a4a4afeea9b4">[email&#160;protected]</span></p>
+    </a>
+</div>
+
+<div class="info-city">
+    <span style="font-weight:500;">SEOUL</span> - Palazzo del Freddo Corea 2f, 131-1<br>
+Namyoung-Doung, Yongsan-Gu, Seoul 140-780, Korea.</div>				</div>
+				</div>
+				<div class="elementor-element elementor-element-5e88c93 elementor-nav-menu__align-start elementor-nav-menu--dropdown-none legacy-menu elementor-widget elementor-widget-nav-menu" data-id="5e88c93" data-element_type="widget" data-e-type="widget" data-settings="{&quot;submenu_icon&quot;:{&quot;value&quot;:&quot;&quot;,&quot;library&quot;:&quot;&quot;},&quot;layout&quot;:&quot;horizontal&quot;}" data-widget_type="nav-menu.default">
+				<div class="elementor-widget-container">
+								<nav aria-label="Menu" class="elementor-nav-menu--main elementor-nav-menu__container elementor-nav-menu--layout-horizontal e--pointer-none">
+				<ul id="menu-1-5e88c93" class="elementor-nav-menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-privacy-policy menu-item-50"><a target="_blank" rel="privacy-policy" href="https://www.gelateriafassi.com/privacy-policy/" class="elementor-item">Privacy Policy</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-51"><a target="_blank" href="https://www.gelateriafassi.com/cookie-policy/" class="elementor-item">Cookie policy</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5699"><a href="https://www.gelateriafassi.com/termini-e-condizioni/" class="elementor-item">Termini e condizioni</a></li>
+</ul>			</nav>
+						<nav class="elementor-nav-menu--dropdown elementor-nav-menu__container" aria-hidden="true">
+				<ul id="menu-2-5e88c93" class="elementor-nav-menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-privacy-policy menu-item-50"><a target="_blank" rel="privacy-policy" href="https://www.gelateriafassi.com/privacy-policy/" class="elementor-item" tabindex="-1">Privacy Policy</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-51"><a target="_blank" href="https://www.gelateriafassi.com/cookie-policy/" class="elementor-item" tabindex="-1">Cookie policy</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5699"><a href="https://www.gelateriafassi.com/termini-e-condizioni/" class="elementor-item" tabindex="-1">Termini e condizioni</a></li>
+</ul>			</nav>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-f359d7a elementor-section-full_width elementor-section-content-middle section-sub-footer elementor-section-height-default elementor-section-height-default" data-id="f359d7a" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-55a2be6" data-id="55a2be6" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-1f2ddf1 elementor-widget elementor-widget-text-editor" data-id="1f2ddf1" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									© 2026 Palazzo del Freddo G. Fassi S.r.l. | Via Principe Eugenio 65/67, Roma | REA RM598313 Cap.Soc. 293.734,00 C.F. e n° iscrizione Reg. imp. 07158090584 P.IVA 01704331006 | Tutti i diritti riservati.								</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				</footer>
+		
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/gelateriafassi/*","/wp-content/themes/hello-elementor/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script id="mcjs">!function(c,h,i,m,p){m=c.createElement(h),p=c.getElementsByTagName(h)[0],m.async=1,m.src=i,p.parentNode.insertBefore(m,p)}(document,"script","https://chimpstatic.com/mcjs-connected/js/users/1f8456b6489b9119f6de30e30/bb3aac1d806d3e58e686e0c35.js");</script>        <script type="text/javascript">
+        window.mcPixel = window.mcPixel || {};
+        window.mcPixel._handled = {};
+        window.mcPixel.cartId = 't_e040cb7c4065f479739807a060e7f3';
+        window.mcPixel.parentMap = {};
+                window.mcPixel.data = {"products":[{"id":"13326","productId":"13326","title":"Micione","price":3,"currency":"EUR","sku":"","imageUrl":"https://www.gelateriafassi.com/wp-content/uploads/2026/06/micione-sfondo-bianco.jpg","productUrl":"https://www.gelateriafassi.com/prodotto/micione/","vendor":"","categories":["Prodotti","Gelateria"]},{"id":"5748","productId":"5748","title":"Gianduiotto","price":16,"currency":"EUR","sku":"","imageUrl":"https://www.gelateriafassi.com/wp-content/uploads/2023/10/ProdottiFassi-20.jpg","productUrl":"https://www.gelateriafassi.com/prodotto/gianduiotto/","vendor":"","categories":["Prodotti"]},{"id":"5800","productId":"5800","title":"Vaschetta di gelato d'asporto - ritiro via Principe Eugenio 65","price":10,"currency":"EUR","sku":"","imageUrl":"https://www.gelateriafassi.com/wp-content/uploads/2022/05/Vaschetta-gelato1.jpg","productUrl":"https://www.gelateriafassi.com/prodotto/vaschetta-gelato/","vendor":"","categories":["Prodotti","Gelateria","Promo valide fino al 20 dicembre"]},{"id":"5789","productId":"5789","title":"Frulletto - Gelato da bere (con panna)","price":3.5,"currency":"EUR","sku":"","imageUrl":"https://www.gelateriafassi.com/wp-content/uploads/2022/05/frulletto-sfondo-bianco-SB.jpg","productUrl":"https://www.gelateriafassi.com/prodotto/frulletto/","vendor":"","categories":["Prodotti","Gelateria"]}],"product":{"id":"5786","productId":"5786","title":"Vaschetta di panna","price":5.4,"currency":"EUR","sku":"","imageUrl":"https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg","productUrl":"https://www.gelateriafassi.com/prodotto/vaschetta-panna/","vendor":"","categories":["Prodotti","Gelateria"]},"events":["PRODUCT_VIEWED"],"product_variations":{"5889":{"id":"5889","productId":"5786","title":"Vaschetta di panna - Vaschetta da 300gr, Palazzo del freddo (via Principe Eugenio, 65-67)","price":5.4,"currency":"EUR","sku":"","imageUrl":"https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg","productUrl":"https://www.gelateriafassi.com/prodotto/vaschetta-panna/?attribute_formato=Vaschetta+da+300gr&attribute_pa_ritiro=via-principe","vendor":"","categories":["Prodotti","Gelateria"]},"5890":{"id":"5890","productId":"5786","title":"Vaschetta di panna - Vaschetta da 500gr, Palazzo del freddo (via Principe Eugenio, 65-67)","price":9,"currency":"EUR","sku":"","imageUrl":"https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg","productUrl":"https://www.gelateriafassi.com/prodotto/vaschetta-panna/?attribute_formato=Vaschetta+da+500gr&attribute_pa_ritiro=via-principe","vendor":"","categories":["Prodotti","Gelateria"]},"5891":{"id":"5891","productId":"5786","title":"Vaschetta di panna - Vaschetta da 1kg, Palazzo del freddo (via Principe Eugenio, 65-67)","price":18,"currency":"EUR","sku":"","imageUrl":"https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg","productUrl":"https://www.gelateriafassi.com/prodotto/vaschetta-panna/?attribute_formato=Vaschetta+da+1kg&attribute_pa_ritiro=via-principe","vendor":"","categories":["Prodotti","Gelateria"]},"13291":{"id":"13291","productId":"5786","title":"Vaschetta di panna - Vaschetta da 300gr, Seconda sede Fassi (via Piave, 63-65)","price":5.4,"currency":"EUR","sku":"","imageUrl":"https://www.gelateriafassi.com/wp-content/uploads/2022/05/ProdottiFassi-50.jpg","productUrl":"https://www.gelateriafassi.com/prodotto/vaschetta-panna/?attribute_formato=Vaschetta+da+300gr&attribute_pa_ritiro=via-piave","vendor":"","categories":["Prodotti","Gelateria"]}}};
+                </script>
+        <div id='pys_ajax_events'></div>        <script>
+            var node = document.getElementsByClassName('woocommerce-message')[0];
+            if(node && document.getElementById('pys_late_event')) {
+                var messageText = node.textContent.trim();
+                if(!messageText) {
+                    node.style.display = 'none';
+                }
+            }
+        </script>
+        			<script>
+				( () => {
+					const lazyloadRunObserver = () => {
+						const lazyloadBackgrounds = document.querySelectorAll( `.e-con.e-parent:not(.e-lazyloaded)` );
+						const lazyloadBackgroundObserver = new IntersectionObserver( ( entries ) => {
+							entries.forEach( ( entry ) => {
+								if ( entry.isIntersecting ) {
+									let lazyloadBackground = entry.target;
+									if( lazyloadBackground ) {
+										lazyloadBackground.classList.add( 'e-lazyloaded' );
+									}
+									lazyloadBackgroundObserver.unobserve( entry.target );
+								}
+							});
+						}, { rootMargin: '200px 0px 200px 0px' } );
+						lazyloadBackgrounds.forEach( ( lazyloadBackground ) => {
+							lazyloadBackgroundObserver.observe( lazyloadBackground );
+						} );
+					};
+					const events = [
+						'DOMContentLoaded',
+						'elementor/lazyload/observe',
+					];
+					events.forEach( ( event ) => {
+						document.addEventListener( event, lazyloadRunObserver );
+					} );
+				} )();
+			</script>
+			<noscript><img loading="lazy" height="1" width="1" style="display: none;" src="https://www.facebook.com/tr?id=1369051736844381&#038;ev=ViewContent&#038;noscript=1&#038;cd%5Bcontent_ids%5D=%5B%225786%22%5D&#038;cd%5Bcontent_type%5D=product_group&#038;cd%5Bcontent_name%5D=Vaschetta+di+panna&#038;cd%5Bcategory_name%5D=Prodotti%2C+Gelateria&#038;cd%5Bvalue%5D=5.4&#038;cd%5Bcurrency%5D=EUR&#038;cd%5Bcontents%5D=%5B%7B%22id%22%3A%225786%22%2C%22quantity%22%3A1%7D%5D&#038;cd%5Bproduct_price%5D=5.4&#038;cd%5Bpage_title%5D=Vaschetta+di+panna&#038;cd%5Bpost_type%5D=product&#038;cd%5Bpost_id%5D=5786&#038;cd%5Bplugin%5D=PixelYourSite&#038;cd%5Buser_role%5D=guest&#038;cd%5Bevent_url%5D=www.gelateriafassi.com%2Fprodotto%2Fvaschetta-panna%2F" alt=""></noscript>
+<noscript><img loading="lazy" height="1" width="1" style="display: none;" src="https://www.facebook.com/tr?id=1369051736844381&#038;ev=PageView&#038;noscript=1&#038;cd%5Bpage_title%5D=Vaschetta+di+panna&#038;cd%5Bpost_type%5D=product&#038;cd%5Bpost_id%5D=5786&#038;cd%5Bplugin%5D=PixelYourSite&#038;cd%5Buser_role%5D=guest&#038;cd%5Bevent_url%5D=www.gelateriafassi.com%2Fprodotto%2Fvaschetta-panna%2F" alt=""></noscript>
+
+<div id="photoswipe-fullscreen-dialog" class="pswp" tabindex="-1" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Immagine a schermo intero">
+	<div class="pswp__bg"></div>
+	<div class="pswp__scroll-wrap">
+		<div class="pswp__container">
+			<div class="pswp__item"></div>
+			<div class="pswp__item"></div>
+			<div class="pswp__item"></div>
+		</div>
+		<div class="pswp__ui pswp__ui--hidden">
+			<div class="pswp__top-bar">
+				<div class="pswp__counter"></div>
+				<button class="pswp__button pswp__button--zoom" aria-label="Zoom avanti/indietro"></button>
+				<button class="pswp__button pswp__button--fs" aria-label="Attivare o disattivare schermo intero"></button>
+				<button class="pswp__button pswp__button--share" aria-label="Condividi"></button>
+				<button class="pswp__button pswp__button--close" aria-label="Chiudi (Esc)"></button>
+				<div class="pswp__preloader">
+					<div class="pswp__preloader__icn">
+						<div class="pswp__preloader__cut">
+							<div class="pswp__preloader__donut"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+				<div class="pswp__share-tooltip"></div>
+			</div>
+			<button class="pswp__button pswp__button--arrow--left" aria-label="Precedente (freccia a sinistra)"></button>
+			<button class="pswp__button pswp__button--arrow--right" aria-label="Successivo (freccia destra)"></button>
+			<div class="pswp__caption">
+				<div class="pswp__caption__center"></div>
+			</div>
+		</div>
+	</div>
+</div>
+<script id="wc-no-js">
+		(function () {
+			var c = document.body.className;
+			c = c.replace(/woocommerce-no-js/, 'woocommerce-js');
+			document.body.className = c;
+		})();
+		
+</script>
+<script type="text/template" id="tmpl-variation-template">
+	<div class="woocommerce-variation-description">{{{ data.variation.variation_description }}}</div>
+	<div class="woocommerce-variation-price">{{{ data.variation.price_html }}}</div>
+	<div class="woocommerce-variation-availability">{{{ data.variation.availability_html }}}</div>
+</script>
+<script type="text/template" id="tmpl-unavailable-variation-template">
+	<p role="alert">Questo prodotto non è disponibile. Scegli un&#039;altra combinazione.</p>
+</script>
+<script id="iubenda-forms-js-extra">
+var iubFormParams = {"wpforms":{"3864":{"form":{"map":{"subject":{"email":"wpforms[fields][2]"}}},"consent":{"legal_notices":[{"identifier":"privacy_policy"}]}},"3519":{"form":{"map":{"subject":{"email":"wpforms[fields][2]","first_name":"wpforms[fields][1][first]","last_name":"wpforms[fields][1][last]"},"preferences":{"privacy_policy":"wpforms[fields][13][]"}}},"consent":{"legal_notices":[{"identifier":"privacy_policy"},{"identifier":"cookie_policy"}]}},"3144":{"form":{"map":{"subject":{"email":"wpforms[fields][2]","first_name":"wpforms[fields][1][last]","last_name":"wpforms[fields][1][first]"}}},"consent":{"legal_notices":[{"identifier":"privacy_policy"}]}},"1023":{"form":{"map":{"subject":{"email":"wpforms[fields][2]","first_name":"wpforms[fields][1][first]","last_name":"wpforms[fields][1][last]"},"preferences":{"privacy_policy":"wpforms[fields][6][]"}}},"consent":{"legal_notices":[{"identifier":"privacy_policy"},{"identifier":"cookie_policy"}]}},"4361":{"form":{"map":{"subject":{"email":"wpforms[fields][1]"},"preferences":{"privacy_policy":"wpforms[fields][2]"}}},"consent":{"legal_notices":[{"identifier":"privacy_policy"},{"identifier":"cookie_policy"}]}},"4092":{"form":{"map":{"subject":{"email":"wpforms[fields][1]","first_name":"wpforms[fields][0][first]","last_name":"wpforms[fields][0][last]"}}},"consent":{"legal_notices":[{"identifier":"privacy_policy"},{"identifier":"cookie_policy"}]}},"7826":{"form":{"map":{"subject":{"email":"wpforms[fields][3]","first_name":"wpforms[fields][1][first]","last_name":"wpforms[fields][1][last]"},"preferences":{"privacy_policy":"wpforms[fields][5][]"}}},"consent":{"legal_notices":[{"identifier":"privacy_policy"},{"identifier":"cookie_policy"}]}},"11162":{"form":{"map":{"subject":{"email":"wpforms[fields][3]","first_name":"wpforms[fields][6]","last_name":"wpforms[fields][8]"},"preferences":{"privacy_policy":"wpforms[fields][5][]"}}},"consent":{"legal_notices":[{"identifier":"privacy_policy"},{"identifier":"cookie_policy"}]}},"10217":{"form":{"map":{"subject":{"email":"wpforms[fields][3]","first_name":"wpforms[fields][6]","last_name":"wpforms[fields][8]"},"preferences":{"privacy_policy":"wpforms[fields][5][]"}}},"consent":{"legal_notices":[{"identifier":"privacy_policy"},{"identifier":"cookie_policy"}]}},"9328":{"form":{"map":{"subject":{"email":"wpforms[fields][3]","first_name":"wpforms[fields][6]","last_name":"wpforms[fields][7]"},"preferences":{"privacy_policy":"wpforms[fields][5][]"}}},"consent":{"legal_notices":[{"identifier":"privacy_policy"},{"identifier":"cookie_policy"}]}},"9242":{"form":{"map":{"subject":{"email":"wpforms[fields][3]","first_name":"wpforms[fields][6]","last_name":"wpforms[fields][8]"},"preferences":{"privacy_policy":"wpforms[fields][5][]"}}},"consent":{"legal_notices":[{"identifier":"privacy_policy"},{"identifier":"cookie_policy"}]}},"11764":{"form":{"map":{"subject":{"email":"wpforms[fields][3]","first_name":"wpforms[fields][1][first]","last_name":"wpforms[fields][1][last]"},"preferences":{"privacy_policy":"wpforms[fields][5][]"}}},"consent":{"legal_notices":[{"identifier":"privacy_policy"},{"identifier":"cookie_policy"}]}}},"woocommerce":{"":{"form":{"map":{"subject":{"email":"billing_email","first_name":"billing_first_name","last_name":"billing_last_name"},"preferences":{"privacy_policy_terms":"terms"}}},"consent":{"legal_notices":[{"identifier":"privacy_policy"},{"identifier":"cookie_policy"},{"identifier":"term"}]}}},"elementor_forms":{"4372-f8e2730":{"form":{"map":{"subject":{"email":"form_fields[email]","full_name":"form_fields[name]"},"preferences":{"privacy_policy":"form_fields[field_5634c7f]"}}},"consent":{"legal_notices":[{"identifier":"privacy_policy"},{"identifier":"cookie_policy"}]}}}};
+//# sourceURL=iubenda-forms-js-extra
+</script>
+<script id="iubenda-forms-js" src="https://www.gelateriafassi.com/wp-content/plugins/iubenda-cookie-law-solution/assets/js/frontend.js?ver=3.13.8"></script>
+<script id="custom_scripts-js" src="https://www.gelateriafassi.com/wp-content/plugins/zverp-connector/frontend/js/custom.js?ver=1.1"></script>
+<script id="ct_script_owl-js" src="https://www.gelateriafassi.com/wp-content/plugins/zverp-connector/js/owl.carousel.min.js?ver=7.2"></script>
+<script id="bootstrap-js" src="https://www.gelateriafassi.com/wp-content/plugins/zverp-connector/js/bootstrap.js?ver=7.2"></script>
+<script id="ct_script_datepicker-js-extra">
+var is_rtl = ["false"];
+//# sourceURL=ct_script_datepicker-js-extra
+</script>
+<script id="ct_script_datepicker-js" src="https://www.gelateriafassi.com/wp-content/plugins/zverp-connector/js/bootstrap-datepicker.js?ver=7.2"></script>
+<script id="ct_script_jquery_validate-js" src="https://www.gelateriafassi.com/wp-content/plugins/zverp-connector/js/jquery.validate.min.js?ver=7.2"></script>
+<script id="ct_script_icheck-js" src="https://www.gelateriafassi.com/wp-content/plugins/zverp-connector/js/icheck.js?ver=7.2"></script>
+<script id="ct_theme_scritp-js" src="https://www.gelateriafassi.com/wp-content/plugins/zverp-connector/js/functions.js?ver=7.2"></script>
+<script id="ct_script_localization-js" src="https://www.gelateriafassi.com/wp-content/plugins/zverp-connector/js/locales/bootstrap-datepicker.it.min.js?ver=7.2"></script>
+<script id="awdr-main-js-extra">
+var awdr_params = {"ajaxurl":"https://www.gelateriafassi.com/wp-admin/admin-ajax.php","nonce":"0e051ebaef","enable_update_price_with_qty":"show_when_matched","refresh_order_review":"0","custom_target_simple_product":"","custom_target_variable_product":"","js_init_trigger":"","awdr_opacity_to_bulk_table":"","awdr_dynamic_bulk_table_status":"0","awdr_dynamic_bulk_table_off":"on","custom_simple_product_id_selector":"","custom_variable_product_id_selector":""};
+//# sourceURL=awdr-main-js-extra
+</script>
+<script id="awdr-main-js" src="https://www.gelateriafassi.com/wp-content/plugins/woo-discount-rules/v2/Assets/Js/site_main.js?ver=2.6.17"></script>
+<script id="awdr-dynamic-price-js" src="https://www.gelateriafassi.com/wp-content/plugins/woo-discount-rules/v2/Assets/Js/awdr-dynamic-price.js?ver=2.6.17"></script>
+<script id="gtm4wp-ecommerce-generic-js" src="https://www.gelateriafassi.com/wp-content/plugins/duracelltomi-google-tag-manager/dist/js/gtm4wp-ecommerce-generic.js?ver=1.22.4"></script>
+<script id="gtm4wp-woocommerce-js" src="https://www.gelateriafassi.com/wp-content/plugins/duracelltomi-google-tag-manager/dist/js/gtm4wp-woocommerce.js?ver=1.22.4"></script>
+<script id="mailchimp-woocommerce-js-extra">
+var mailchimp_public_data = {"site_url":"https://www.gelateriafassi.com","ajax_url":"https://www.gelateriafassi.com/wp-admin/admin-ajax.php","disable_carts":"","subscribers_only":"","language":"it","allowed_to_set_cookies":"1","sms_allowed_countries":["AU","AT","CA","FR","DE","IE","IT","ES","CH","NL","US","GB","AL","BE","HR","DK","EE","FO","FI","GI","GR","GG","IS","IM","JE","LV","LT","LU","MT","MD","NO","PL","PT","SM","SK","SI","SE"]};
+//# sourceURL=mailchimp-woocommerce-js-extra
+</script>
+<script id="mailchimp-woocommerce-js" src="https://www.gelateriafassi.com/wp-content/plugins/mailchimp-for-woocommerce/public/js/mailchimp-woocommerce-public.min.js?ver=6.3"></script>
+<script id="mailchimp-woocommerce-pixel-tracking-js-extra">
+var mcPixelConfig = {"restBase":"https://www.gelateriafassi.com/wp-json/mailchimp-for-woocommerce/v1/"};
+//# sourceURL=mailchimp-woocommerce-pixel-tracking-js-extra
+</script>
+<script id="mailchimp-woocommerce-pixel-tracking-js" src="https://www.gelateriafassi.com/wp-content/plugins/mailchimp-for-woocommerce/public/js/mailchimp-woocommerce-pixel-tracking.js?ver=6.3"></script>
+<script id="wp-hooks-js" src="https://www.gelateriafassi.com/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255"></script>
+<script id="wp-polyfill-js" src="https://www.gelateriafassi.com/wp-includes/js/dist/vendor/wp-polyfill.min.js?ver=3.15.0"></script>
+<script id="mailchimp-woocommerce-pixel-tracking-blocks-js" src="https://www.gelateriafassi.com/wp-content/plugins/mailchimp-for-woocommerce/blocks/build/pixel-tracking.js?ver=ab97fb72a1cb3221f208"></script>
+<script id="product-js-js" src="https://www.gelateriafassi.com/wp-content/themes/gelateriafassi/js/product.js?ver=1.0.2"></script>
+<script id="customjs-js" src="https://www.gelateriafassi.com/wp-content/themes/gelateriafassi/js/custom.js?ver=1.0.10"></script>
+<script id="owl-carousel-js" src="https://www.gelateriafassi.com/wp-content/themes/gelateriafassi/js/owl.carousel.js?ver=2.3.4"></script>
+<script id="hello-theme-frontend-js" src="https://www.gelateriafassi.com/wp-content/themes/hello-elementor/assets/js/hello-frontend.js?ver=3.5.1"></script>
+<script id="elementor-webpack-runtime-js" src="https://www.gelateriafassi.com/wp-content/plugins/elementor/assets/js/webpack.runtime.min.js?ver=4.4.2"></script>
+<script id="elementor-frontend-modules-js" src="https://www.gelateriafassi.com/wp-content/plugins/elementor/assets/js/frontend-modules.min.js?ver=4.4.2"></script>
+<script id="jquery-ui-core-js-before">
+jQuery.uiBackCompat = true;
+//# sourceURL=jquery-ui-core-js-before
+</script>
+<script id="jquery-ui-core-js" src="https://www.gelateriafassi.com/wp-includes/js/jquery/ui/core.min.js?ver=1.14.2"></script>
+<script id="elementor-frontend-js-before">
+var elementorFrontendConfig = {"environmentMode":{"edit":false,"wpPreview":false,"isScriptDebug":false},"i18n":{"shareOnFacebook":"Condividi su Facebook","shareOnX":"Condividi su X","pinIt":"Pinterest","download":"Download","downloadImage":"Scarica immagine","fullscreen":"Schermo intero","zoom":"Zoom","share":"Condividi","playVideo":"Riproduci video","previous":"Precedente","next":"Successivo","close":"Chiudi","a11yCarouselPrevSlideMessage":"Diapositiva precedente","a11yCarouselNextSlideMessage":"Prossima diapositiva","a11yCarouselFirstSlideMessage":"Questa \u00e9 la prima diapositiva","a11yCarouselLastSlideMessage":"Questa \u00e8 l'ultima diapositiva","a11yCarouselPaginationBulletMessage":"Vai alla diapositiva"},"is_rtl":false,"breakpoints":{"xs":0,"sm":480,"md":768,"lg":1025,"xl":1440,"xxl":1600},"responsive":{"breakpoints":{"mobile":{"label":"Mobile Portrait","value":767,"default_value":767,"direction":"max","is_enabled":true},"mobile_extra":{"label":"Mobile Landscape","value":880,"default_value":880,"direction":"max","is_enabled":false},"tablet":{"label":"Tablet verticale","value":1024,"default_value":1024,"direction":"max","is_enabled":true},"tablet_extra":{"label":"Tablet orizzontale","value":1200,"default_value":1200,"direction":"max","is_enabled":false},"laptop":{"label":"Laptop","value":1366,"default_value":1366,"direction":"max","is_enabled":false},"widescreen":{"label":"Widescreen","value":2400,"default_value":2400,"direction":"min","is_enabled":false}},"hasCustomBreakpoints":false},"version":"4.4.2","is_static":false,"experimentalFeatures":{"additional_custom_breakpoints":true,"theme_builder_v2":true,"hello-theme-header-footer":true,"e_mcp_revision_snapshots":true,"import-export-customization":true,"e_pro_atomic_form":true,"e_pro_collection_loop":true},"urls":{"assets":"https:\/\/www.gelateriafassi.com\/wp-content\/plugins\/elementor\/assets\/","ajaxurl":"https:\/\/www.gelateriafassi.com\/wp-admin\/admin-ajax.php","uploadUrl":"https:\/\/www.gelateriafassi.com\/wp-content\/uploads"},"nonces":{"floatingButtonsClickTracking":"080b428a30","atomicFormsSendForm":"e745feb7ed"},"swiperClass":"swiper","settings":{"page":[],"editorPreferences":[]},"kit":{"body_background_background":"classic","active_breakpoints":["viewport_mobile","viewport_tablet"],"global_image_lightbox":"yes","lightbox_enable_counter":"yes","lightbox_enable_fullscreen":"yes","lightbox_enable_zoom":"yes","lightbox_enable_share":"yes","lightbox_title_src":"title","lightbox_description_src":"description","woocommerce_notices_elements":[],"hello_header_logo_type":"logo","hello_header_menu_layout":"horizontal","hello_footer_logo_type":"logo"},"post":{"id":5786,"title":"Vaschetta%20di%20panna%20-%20Gelateria%20Fassi%20%7C%20Dal%201880%20la%20gelateria%20di%20Roma%2C%20Palazzo%20del%20Freddo","excerpt":"La nostra famosa Panna artigianale","featuredImage":"https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-1024x1024.jpg"}};
+//# sourceURL=elementor-frontend-js-before
+</script>
+<script id="elementor-frontend-js" src="https://www.gelateriafassi.com/wp-content/plugins/elementor/assets/js/frontend.min.js?ver=4.4.2"></script>
+<script id="smartmenus-js" src="https://www.gelateriafassi.com/wp-content/plugins/elementor-pro/assets/lib/smartmenus/jquery.smartmenus.min.js?ver=1.2.1"></script>
+<script id="sourcebuster-js-js" src="https://www.gelateriafassi.com/wp-content/plugins/woocommerce/assets/js/sourcebuster/sourcebuster.min.js?ver=11.3.2"></script>
+<script id="wc-order-attribution-js-extra">
+var wc_order_attribution = {"params":{"lifetime":1.0e-5,"session":30,"base64":false,"ajaxurl":"https://www.gelateriafassi.com/wp-admin/admin-ajax.php","prefix":"wc_order_attribution_","allowTracking":true},"fields":{"source_type":"current.typ","referrer":"current_add.rf","utm_campaign":"current.cmp","utm_source":"current.src","utm_medium":"current.mdm","utm_content":"current.cnt","utm_id":"current.id","utm_term":"current.trm","utm_source_platform":"current.plt","utm_creative_format":"current.fmt","utm_marketing_tactic":"current.tct","session_entry":"current_add.ep","session_start_time":"current_add.fd","session_pages":"session.pgs","session_count":"udata.vst","user_agent":"udata.uag"}};
+//# sourceURL=wc-order-attribution-js-extra
+</script>
+<script id="wc-order-attribution-js" src="https://www.gelateriafassi.com/wp-content/plugins/woocommerce/assets/js/frontend/order-attribution.min.js?ver=11.3.2"></script>
+<script id="jquery-bind-first-js" defer src="https://www.gelateriafassi.com/wp-content/plugins/pixelyoursite/dist/scripts/jquery.bind-first-0.2.3.min.js?ver=0.2.3"></script>
+<script id="js-cookie-pys-js" defer data-cookieconsent="ignore" src="https://www.gelateriafassi.com/wp-content/plugins/pixelyoursite/dist/scripts/js.cookie-2.1.3.min.js?ver=2.1.3"></script>
+<script id="js-sha256-js" defer src="https://www.gelateriafassi.com/wp-content/plugins/pixelyoursite/dist/scripts/sha256.js?ver=0.11.0"></script>
+<script id="pys-js-extra">
+var pysOptions = {"staticEvents":{"facebook":{"woo_view_content":[{"delay":0,"type":"static","name":"ViewContent","pixelIds":["1369051736844381"],"eventID":"8643ecf1-26e4-4e2a-864d-d3157b314f0c","params":{"content_ids":["5786"],"content_type":"product_group","content_name":"Vaschetta di panna","category_name":"Prodotti, Gelateria","value":"5.4","currency":"EUR","contents":[{"id":"5786","quantity":1}],"product_price":"5.4","page_title":"Vaschetta di panna","post_type":"product","post_id":5786,"plugin":"PixelYourSite","user_role":"guest","event_url":"www.gelateriafassi.com/prodotto/vaschetta-panna/"},"e_id":"woo_view_content","ids":[],"hasTimeWindow":false,"timeWindow":0,"woo_order":"","edd_order":"","order_key":""}],"init_event":[{"delay":0,"type":"static","ajaxFire":false,"name":"PageView","pixelIds":["1369051736844381"],"eventID":"066907c5-5eff-4581-b6ee-f951aa8f8f4d","params":{"page_title":"Vaschetta di panna","post_type":"product","post_id":5786,"plugin":"PixelYourSite","user_role":"guest","event_url":"www.gelateriafassi.com/prodotto/vaschetta-panna/"},"e_id":"init_event","ids":[],"hasTimeWindow":false,"timeWindow":0,"woo_order":"","edd_order":"","order_key":""}]}},"dynamicEvents":[],"triggerEvents":[],"triggerEventTypes":[],"facebook":{"pixelIds":["1369051736844381"],"advancedMatching":{"external_id":"3b346c7e144de31e49b39c6c615eb25ec6734c5bf346fa9ed70e2f206034409a"},"advancedMatchingEnabled":true,"removeMetadata":true,"wooVariableAsSimple":false,"serverApiEnabled":true,"metaEnabledCapiPixels":["1369051736844381"],"sendEventId":true,"send_external_id":null,"enabled_medical":false,"do_not_track_medical_param":["event_url","post_title","page_title","landing_page","content_name","categories","category_name","tags"],"meta_ldu":false},"debug":"","siteUrl":"https://www.gelateriafassi.com","ajaxUrl":"https://www.gelateriafassi.com/wp-admin/admin-ajax.php","ajax_event":"60a55998f7","enable_remove_download_url_param":"1","cookie_duration":"7","fb_cookie_duration":"90","last_visit_duration":"60","enable_success_send_form":"","ajaxForServerEvent":"1","ajaxForServerStaticEvent":"1","useSendBeacon":"1","send_external_id":"1","external_id_expire":"180","track_cookie_for_subdomains":"1","google_consent_mode":"1","consent_mode_cmp_active":"","data_persistency":"keep_data","gdpr":{"ajax_enabled":false,"all_disabled_by_api":false,"facebook_disabled_by_api":false,"analytics_disabled_by_api":false,"google_ads_disabled_by_api":false,"pinterest_disabled_by_api":false,"bing_disabled_by_api":false,"reddit_disabled_by_api":false,"openai_disabled_by_api":false,"externalID_disabled_by_api":false,"facebook_prior_consent_enabled":true,"analytics_prior_consent_enabled":true,"google_ads_prior_consent_enabled":null,"pinterest_prior_consent_enabled":true,"bing_prior_consent_enabled":true,"openai_prior_consent_enabled":true,"cookiebot_integration_enabled":false,"cookiebot_facebook_consent_category":"marketing","cookiebot_analytics_consent_category":"statistics","cookiebot_tiktok_consent_category":"marketing","cookiebot_google_ads_consent_category":"marketing","cookiebot_pinterest_consent_category":"marketing","cookiebot_bing_consent_category":"marketing","cookiebot_openai_consent_category":"marketing","consent_magic_integration_enabled":false,"real_cookie_banner_integration_enabled":false,"cookie_notice_integration_enabled":false,"cookie_law_info_integration_enabled":false,"analytics_storage":{"enabled":true,"value":"granted","filter":false},"ad_storage":{"enabled":true,"value":"granted","filter":false},"ad_user_data":{"enabled":true,"value":"granted","filter":false},"ad_personalization":{"enabled":true,"value":"granted","filter":false}},"cookie":{"disabled_all_cookie":false,"disabled_start_session_cookie":false,"disabled_advanced_form_data_cookie":false,"disabled_landing_page_cookie":false,"disabled_first_visit_cookie":false,"disabled_trafficsource_cookie":false,"disabled_utmTerms_cookie":false,"disabled_utmId_cookie":false},"tracking_analytics":{"TrafficLanding":"","TrafficUtms":[],"TrafficUtmsId":[]},"GATags":{"ga_datalayer_type":"default","ga_datalayer_name":"dataLayerPYS"},"woo":{"enabled":true,"enabled_save_data_to_orders":true,"addToCartOnButtonEnabled":true,"addToCartOnButtonValueEnabled":true,"addToCartOnButtonValueOption":"price","singleProductId":5786,"removeFromCartSelector":"form.woocommerce-cart-form .remove","addToCartCatchMethod":"add_cart_hook","is_order_received_page":false,"containOrderId":false},"edd":{"enabled":false},"cache_bypass":"1797263761"};
+//# sourceURL=pys-js-extra
+</script>
+<script id="pys-js" defer src="https://www.gelateriafassi.com/wp-content/plugins/pixelyoursite/dist/scripts/public.js?ver=11.4.4"></script>
+<script id="iubenda-cons-cdn-js" src="//cdn.iubenda.com/cons/iubenda_cons.js?ver=3.13.8"></script>
+<script id="iubenda-cons-js-extra">
+var iubConsParams = {"api_key":"G5UL9wBR5j8mealxWkXd1rWYbkGtyHwt","log_level":"error","logger":"console","send_from_local_storage_at_load":"true"};
+//# sourceURL=iubenda-cons-js-extra
+</script>
+<script id="iubenda-cons-js" src="https://www.gelateriafassi.com/wp-content/plugins/iubenda-cookie-law-solution/assets/js/cons.js?ver=3.13.8"></script>
+<script id="wc-cart-fragments-js-extra">
+var wc_cart_fragments_params = {"ajax_url":"/wp-admin/admin-ajax.php","wc_ajax_url":"/?wc-ajax=%%endpoint%%","cart_hash_key":"wc_cart_hash_ec6cdb9da3cdb96072b92ca2877edcac","fragment_name":"wc_fragments_ec6cdb9da3cdb96072b92ca2877edcac","request_timeout":"5000"};
+//# sourceURL=wc-cart-fragments-js-extra
+</script>
+<script data-wp-strategy="defer" defer id="wc-cart-fragments-js" src="https://www.gelateriafassi.com/wp-content/plugins/woocommerce/assets/js/frontend/cart-fragments.min.js?ver=11.3.2"></script>
+<script id="underscore-js" src="https://www.gelateriafassi.com/wp-includes/js/underscore.min.js?ver=1.13.8"></script>
+<script id="wp-util-js-extra">
+var _wpUtilSettings = {"ajax":{"url":"/wp-admin/admin-ajax.php"}};
+//# sourceURL=wp-util-js-extra
+</script>
+<script id="wp-util-js" src="https://www.gelateriafassi.com/wp-includes/js/wp-util.min.js?ver=7.2"></script>
+<script id="wc-add-to-cart-variation-js-extra">
+var wc_add_to_cart_variation_params = {"wc_ajax_url":"/?wc-ajax=%%endpoint%%","i18n_no_matching_variations_text":"Nessun prodotto corrisponde alla tua scelta. Prova con un'altra combinazione.","i18n_make_a_selection_text":"Seleziona le opzioni del prodotto prima di aggiungerlo al carrello.","i18n_unavailable_text":"Questo prodotto non \u00e8 disponibile. Scegli un'altra combinazione.","i18n_reset_alert_text":"La tua selezione \u00e8 stata azzerata. Seleziona le opzioni del prodotto prima di aggiungerlo al carrello."};
+//# sourceURL=wc-add-to-cart-variation-js-extra
+</script>
+<script id="wc-add-to-cart-variation-js-before">
+(window.wc_variation_gallery_defaults = window.wc_variation_gallery_defaults || {})[5786] = "<div class=\"woocommerce-product-gallery woocommerce-product-gallery--with-images woocommerce-product-gallery--columns-4 images\" data-columns=\"4\" style=\"opacity: 0; transition: opacity .25s ease-in-out;\">\n\t<div class=\"woocommerce-product-gallery__wrapper\">\n\t\t<div data-thumb=\"https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-100x100.jpg\" data-thumb-alt=\"Vaschetta di panna\" data-thumb-srcset=\"https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-100x100.jpg 100w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-300x300.jpg 300w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-1024x1024.jpg 1024w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-150x150.jpg 150w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-768x768.jpg 768w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-600x600.jpg 600w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50.jpg 1080w\"  data-thumb-sizes=\"(max-width: 100px) 100vw, 100px\" class=\"woocommerce-product-gallery__image\"><a href=\"https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50.jpg\"><img width=\"600\" height=\"600\" src=\"https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-600x600.jpg\" class=\"wp-post-image\" alt=\"Vaschetta di panna\" data-caption=\"\" data-src=\"https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50.jpg\" data-large_image=\"https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50.jpg\" data-large_image_width=\"1080\" data-large_image_height=\"1080\" decoding=\"async\" srcset=\"https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-600x600.jpg 600w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-300x300.jpg 300w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-1024x1024.jpg 1024w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-150x150.jpg 150w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-768x768.jpg 768w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50-100x100.jpg 100w, https:\/\/www.gelateriafassi.com\/wp-content\/uploads\/2022\/05\/ProdottiFassi-50.jpg 1080w\" sizes=\"(max-width: 600px) 100vw, 600px\" \/><\/a><\/div>\t<\/div>\n<\/div>";
+//# sourceURL=wc-add-to-cart-variation-js-before
+</script>
+<script data-wp-strategy="defer" defer id="wc-add-to-cart-variation-js" src="https://www.gelateriafassi.com/wp-content/plugins/woocommerce/assets/js/frontend/add-to-cart-variation.min.js?ver=11.3.2"></script>
+<script id="stripe-js" src="https://js.stripe.com/dahlia/stripe.js"></script>
+<script id="wp-i18n-js" src="https://www.gelateriafassi.com/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script id="elementor-pro-frontend-js-before">
+var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/www.gelateriafassi.com\/wp-admin\/admin-ajax.php","nonce":"f94fdaac77","urls":{"assets":"https:\/\/www.gelateriafassi.com\/wp-content\/plugins\/elementor-pro\/assets\/","rest":"https:\/\/www.gelateriafassi.com\/wp-json\/"},"settings":{"lazy_load_background_images":true},"popup":{"hasPopUps":false},"shareButtonsNetworks":{"facebook":{"title":"Facebook","has_counter":true},"twitter":{"title":"Twitter"},"linkedin":{"title":"LinkedIn","has_counter":true},"pinterest":{"title":"Pinterest","has_counter":true},"reddit":{"title":"Reddit","has_counter":true},"vk":{"title":"VK","has_counter":true},"odnoklassniki":{"title":"OK","has_counter":true},"tumblr":{"title":"Tumblr"},"digg":{"title":"Digg"},"skype":{"title":"Skype"},"stumbleupon":{"title":"StumbleUpon","has_counter":true},"mix":{"title":"Mix"},"telegram":{"title":"Telegram"},"pocket":{"title":"Pocket","has_counter":true},"xing":{"title":"XING","has_counter":true},"whatsapp":{"title":"WhatsApp"},"email":{"title":"Email"},"print":{"title":"Print"},"x-twitter":{"title":"X"},"threads":{"title":"Threads"}},"woocommerce":{"menu_cart":{"cart_page_url":"https:\/\/www.gelateriafassi.com\/carrello\/","checkout_page_url":"https:\/\/www.gelateriafassi.com\/pagamento\/","fragments_nonce":"51b119ae20"}},"facebook_sdk":{"lang":"it_IT","app_id":""},"lottie":{"defaultAnimationUrl":"https:\/\/www.gelateriafassi.com\/wp-content\/plugins\/elementor-pro\/modules\/lottie\/assets\/animations\/default.json"}};
+//# sourceURL=elementor-pro-frontend-js-before
+</script>
+<script id="elementor-pro-frontend-js" src="https://www.gelateriafassi.com/wp-content/plugins/elementor-pro/assets/js/frontend.min.js?ver=4.3.3"></script>
+<script id="pro-elements-handlers-js" src="https://www.gelateriafassi.com/wp-content/plugins/elementor-pro/assets/js/elements-handlers.min.js?ver=4.3.3"></script>
+                <script>
+                    jQuery(document).ready(function($) {
+                        var wt_related_products = jQuery('.wt-related-products .owl-carousel');
+
+                                                    if ("function" === typeof wt_related_products.owlCarousel) {
+                                wt_related_products.owlCarousel({
+                                    loop: false,
+                                    margin: 10,
+                                    nav: true,
+                                    navText: [
+                                        "<i class='dashicons dashicons-arrow-left-alt2 wt-left'></i>",
+                                        "<i class='dashicons dashicons-arrow-right-alt2 wt-right'></i>"
+                                    ],
+                                    //autoplay: true,
+                                    autoplayHoverPause: true,
+                                    responsive: {
+                                        0: {
+                                            items: 1                                        },
+                                        600: {
+                                            items: 2                                        },
+                                        1000: {
+                                            items: 4                                        }
+                                    }
+                                });
+                            }
+                        
+                        jQuery(".wt-related-products>.carousel-wrap>.owl-carousel>.owl-stage-outer>.owl-stage>.owl-item>div[class*='col-']").removeClass (function (index, css) {
+                            return (css.match (/(^|\s)col-\S+/g) || []).join(' ');
+                        });
+                     
+                                                /* Theme compatability for hover effect*/
+                                                                    });
+                                                                                       
+                </script>
+                <style>
+                    .wt-related-products{
+                        max-width: 100% !important;
+                    }
+                    .wt-related-products .owl-carousel .owl-nav .owl-next:before ,.wt-related-products .owl-carousel .owl-nav .owl-prev:before {
+                        content: unset;
+                    }
+                                                                
+                </style>
+            
+</body>
+</html>
+
+
+<!-- Page uncached by LiteSpeed Cache 7.9.4 on 2026-12-14 16:56:02 -->

@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gelateria Fassi proposta di strategia</title>
+<meta name="claude:search" content="Proposta di strategia di comunicazione per la Gelateria Fassi di Roma, scritta da fuori su fonti pubbliche. Contiene i fatti di partenza, la causa del marchio, la frase «Il solito, dal 1880.» con due alternative, la campagna della domenica, lo storyboard di un reel verticale in sei scene e i testi per canale. Si legge dall'alto in basso; fondo color ghiaccio, blu notte e titoli in Bodoni, con gli schizzi dei fotogrammi su carta color crema.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500;1,6..96,700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Impianto: una colonna di lettura su fondo ghiaccio. La frase in Bodoni corsivo è l'unico gesto forte; tutto il resto resta quieto. */
+  --ghiaccio:#F0F4F5;
+  --carta:#FFFFFF;
+  --notte:#13233B;
+  --tenue:#51607A;
+  --linea:#D2DBE1;
+  --amarena:#9C1F36;
+  --crema:#F6E2A0;
+  --crema-tenue:#FBF3D6;
+  /* I fotogrammi sono schizzi su carta crema: restano chiari in tutti e due i temi. */
+  --quadro:#FBF0CC;
+  --quadro-inchiostro:#13233B;
+  --titoli:"Bodoni Moda","Bodoni MT",Didot,"Times New Roman",serif;
+  --corpo:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ghiaccio:#0D1624;
+    --carta:#152134;
+    --notte:#EDF2F5;
+    --tenue:#9DAEC4;
+    --linea:#28374E;
+    --amarena:#F2909F;
+    --crema:#5A4E1F;
+    --crema-tenue:#252A21;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ghiaccio:#0D1624;
+  --carta:#152134;
+  --notte:#EDF2F5;
+  --tenue:#9DAEC4;
+  --linea:#28374E;
+  --amarena:#F2909F;
+  --crema:#5A4E1F;
+  --crema-tenue:#252A21;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--ghiaccio);
+  color:var(--notte);
+  font-family:var(--corpo);
+  font-size:1rem;
+  line-height:1.6;
+}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--amarena);outline-offset:3px;border-radius:4px}
+h1,h2,h3,p,dl,dd,ol,ul,figure,blockquote{margin:0}
+ol,ul{padding:0;list-style:none}
+h1,h2,h3{text-wrap:balance}
+sup{font-size:.68em;line-height:0;font-weight:600;color:var(--tenue);margin-left:1px;font-variant-numeric:tabular-nums}
+sup a{text-decoration:none}
+sup a:hover{text-decoration:underline}
+
+.pagina{
+  max-width:880px;
+  margin:0 auto;
+  padding:24px 20px 72px;
+  display:flex;
+  flex-direction:column;
+  gap:88px;
+}
+
+/* Testata */
+.cima{display:flex;flex-direction:column;gap:14px}
+.testata{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:10px 24px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--linea);
+}
+.insegna{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.testata nav{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.86rem;font-weight:500}
+.testata nav a{text-decoration:none;color:var(--tenue)}
+.testata nav a:hover{color:var(--notte);text-decoration:underline}
+.avviso{
+  font-size:.86rem;
+  color:var(--tenue);
+  border-left:3px solid var(--amarena);
+  padding-left:12px;
+  max-width:74ch;
+}
+.avviso b{color:var(--notte);font-weight:600}
+
+.occhiello{
+  font-size:.72rem;
+  font-weight:600;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:var(--amarena);
+}
+
+/* Apertura */
+.apertura{display:flex;flex-direction:column;gap:22px;margin-top:-36px}
+.frase-grande{
+  font-family:var(--titoli);
+  font-weight:500;
+  font-size:clamp(3rem,11.5vw,6.6rem);
+  line-height:.95;
+  letter-spacing:-.02em;
+}
+.frase-grande em{font-style:italic;font-weight:500}
+.frase-grande span{display:block;font-variant-numeric:lining-nums}
+.attacco{font-size:1.15rem;line-height:1.55;max-width:62ch}
+.riassunto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:6px}
+.riassunto li{
+  background:var(--carta);
+  border:1px solid var(--linea);
+  border-radius:10px;
+  padding:14px 16px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.riassunto strong{font-weight:600;line-height:1.3}
+
+/* Sezioni */
+.sezione{display:flex;flex-direction:column;gap:24px}
+.capo{display:flex;flex-direction:column;gap:10px}
+.capo h2{
+  font-family:var(--titoli);
+  font-weight:500;
+  font-size:clamp(1.9rem,5vw,2.9rem);
+  line-height:1.06;
+  letter-spacing:-.015em;
+}
+.capo .sotto{color:var(--tenue);max-width:66ch}
+.sezione h3{font-size:1.15rem;font-weight:700;letter-spacing:-.005em;line-height:1.25}
+.testo-corrente{max-width:66ch}
+.piccolo{font-size:.86rem;color:var(--tenue);max-width:70ch}
+
+/* Fatti */
+.tappe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+.tappe li{padding:16px 0 18px;border-top:1px solid var(--linea);display:flex;flex-direction:column;gap:4px}
+.tappe .anno{font-family:var(--titoli);font-size:1.9rem;font-weight:500;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.tappe p{font-size:.92rem}
+.due{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.blocco{display:flex;flex-direction:column;gap:10px;min-width:0}
+.elenco{display:flex;flex-direction:column;gap:8px}
+.elenco li{position:relative;padding-left:16px;font-size:.95rem}
+.elenco li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--amarena)}
+.lettura{
+  background:var(--crema-tenue);
+  border-radius:14px;
+  padding:22px 24px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.lettura p:last-child{font-size:1.12rem;font-weight:500;line-height:1.45;max-width:60ch}
+
+/* Causa */
+.citazione{
+  background:#13233B;
+  color:#FFFFFF;
+  border-radius:14px;
+  padding:28px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.citazione .occhiello{color:#F6E2A0}
+.citazione p:last-child{font-family:var(--titoli);font-style:italic;font-weight:500;font-size:clamp(1.5rem,4.4vw,2.2rem);line-height:1.18}
+.punti{display:flex;flex-direction:column}
+.punto{
+  display:grid;
+  grid-template-columns:150px minmax(0,1fr);
+  gap:8px 24px;
+  padding:24px 0;
+  border-top:1px solid var(--linea);
+}
+.punto:last-child{border-bottom:1px solid var(--linea)}
+.punto .etichetta{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--amarena);padding-top:.5em}
+.punto .corpo{display:flex;flex-direction:column;gap:8px}
+.punto .corpo p{max-width:62ch}
+.origine{font-size:.9rem;color:var(--tenue)}
+.origine b{
+  display:inline-block;
+  margin-right:8px;
+  padding:1px 9px;
+  border-radius:999px;
+  background:var(--crema);
+  color:var(--notte);
+  font-size:.72rem;
+  font-weight:600;
+  letter-spacing:.04em;
+}
+
+/* Frase */
+.riquadro{
+  background:var(--carta);
+  border:1px solid var(--linea);
+  border-radius:14px;
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.riquadro.crema{background:var(--crema-tenue);border-color:transparent}
+.lancio .riga{font-size:1.2rem}
+.lancio .riga b{font-weight:700}
+.lancio .riga i{font-family:var(--titoli);font-size:1.3rem}
+.confronto{display:flex;flex-direction:column}
+.confronto li{
+  display:grid;
+  grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+  gap:8px 28px;
+  padding:22px 0;
+  border-top:1px solid var(--linea);
+}
+.confronto li:last-child{border-bottom:1px solid var(--linea)}
+.confronto .nome{display:flex;flex-direction:column;gap:8px}
+.confronto strong{font-family:var(--titoli);font-style:italic;font-weight:500;font-size:1.5rem;line-height:1.15}
+.confronto .ruolo{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--amarena)}
+
+/* Cartoncino */
+.cartoncino{
+  background:#FFFDF6;
+  color:#13233B;
+  border-radius:6px;
+  padding:22px 26px 26px;
+  max-width:520px;
+  box-shadow:0 1px 0 rgba(19,35,59,.08),0 10px 28px rgba(19,35,59,.12);
+  transform:rotate(-1deg);
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.cartoncino .testa{font-size:.7rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:#51607A;padding-bottom:8px}
+.cartoncino dl{display:flex;flex-direction:column}
+.cartoncino dl div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 14px;align-items:baseline;padding:9px 0;border-bottom:1.5px dotted rgba(19,35,59,.35)}
+.cartoncino dt{font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#51607A}
+.cartoncino dd{font-family:var(--titoli);font-style:italic;font-weight:500;font-size:1.3rem;line-height:1.2}
+.passi-campagna{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.passi-campagna li{display:flex;flex-direction:column;gap:6px}
+.passi-campagna strong{font-weight:700;line-height:1.3}
+.passi-campagna span{font-size:.92rem;color:var(--tenue)}
+.numero{font-size:.72rem;font-weight:600;letter-spacing:.1em;color:var(--amarena);font-variant-numeric:tabular-nums}
+
+/* Reel */
+.tempi{display:flex;gap:4px}
+.tempi li{
+  flex:var(--d) 1 0;
+  min-width:0;
+  padding:10px 10px 12px;
+  background:var(--carta);
+  border:1px solid var(--linea);
+  border-radius:8px;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.tempi .sec{font-size:.72rem;font-weight:600;color:var(--tenue);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tempi .nome{font-size:.86rem;font-weight:700;line-height:1.2}
+.scene{display:flex;flex-direction:column}
+.scena{
+  display:grid;
+  grid-template-columns:168px minmax(0,1fr);
+  gap:28px;
+  padding:28px 0;
+  border-top:1px solid var(--linea);
+}
+.scena:last-child{border-bottom:1px solid var(--linea)}
+.quadro{
+  position:relative;
+  container-type:inline-size;
+  aspect-ratio:9/16;
+  width:100%;
+  border-radius:12px;
+  overflow:hidden;
+  background:var(--quadro);
+  color:var(--quadro-inchiostro);
+}
+.quadro svg{display:block;width:100%;height:100%}
+.banco{fill:rgba(19,35,59,.09)}
+.filo{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.bianco{fill:#FFFFFF;stroke:currentColor;stroke-width:2.6;stroke-linejoin:round}
+.g-crema{fill:#F6DE94;stroke:currentColor;stroke-width:2.4}
+.g-ciocco{fill:#6A4533;stroke:currentColor;stroke-width:2.4}
+.g-latte{fill:#FFFFFF;stroke:currentColor;stroke-width:2.4}
+.g-frutta{fill:#E9A9AE;stroke:currentColor;stroke-width:2.4}
+.scritta{
+  position:absolute;
+  left:7%;
+  right:7%;
+  bottom:6%;
+  padding:.35em .5em;
+  background:#13233B;
+  color:#FFFFFF;
+  font-size:11px;
+  font-size:6.4cqw;
+  font-weight:700;
+  line-height:1.25;
+  text-align:center;
+  border-radius:.4em;
+  text-wrap:balance;
+}
+.scritta.alta{top:5%;bottom:auto}
+.quadro.notte{background:#13233B;color:#FBF0CC}
+.firma{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3%;
+  padding:8%;
+  text-align:center;
+}
+.firma .f1{font-family:var(--titoli);font-style:italic;font-weight:500;font-size:26px;font-size:17cqw;line-height:1}
+.firma .f2{font-family:var(--titoli);font-weight:500;font-size:20px;font-size:13cqw;line-height:1;font-variant-numeric:lining-nums}
+.firma .f3{margin-top:8%;font-size:8px;font-size:4.6cqw;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+
+.battute-scena{display:flex;flex-direction:column;gap:14px;min-width:0}
+.tempo{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  font-size:.78rem;
+  font-weight:600;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  font-variant-numeric:tabular-nums;
+}
+.tempo .quando{color:var(--amarena)}
+.tempo .quale{color:var(--tenue)}
+.battute{display:flex;flex-direction:column;gap:10px}
+.battute div{display:grid;grid-template-columns:108px minmax(0,1fr);gap:4px 16px}
+.battute dt{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue);padding-top:.32em}
+.battute dd{max-width:58ch}
+.battute .voce{font-weight:700;font-size:1.05rem;line-height:1.45}
+.nota{
+  border-left:3px solid var(--crema);
+  padding-left:14px;
+  font-size:.9rem;
+  color:var(--tenue);
+  max-width:62ch;
+}
+.nota b{color:var(--notte);font-weight:600}
+.controlli{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.controlli li{display:flex;flex-direction:column;gap:6px}
+.controlli strong{font-weight:700;line-height:1.3}
+.controlli span{font-size:.92rem;color:var(--tenue)}
+.didascalia q{quotes:none;font-family:var(--titoli);font-style:italic;font-weight:500;font-size:1.5rem;line-height:1.2}
+.invito{color:var(--amarena);font-weight:600;font-size:.92rem}
+
+/* Tabella */
+.scorri{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th{
+  text-align:left;
+  font-size:.72rem;
+  font-weight:600;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--amarena);
+  padding:10px 16px 10px 0;
+  border-bottom:1px solid var(--linea);
+  vertical-align:bottom;
+}
+td{padding:18px 16px 18px 0;border-bottom:1px solid var(--linea);vertical-align:top}
+td:last-child,th:last-child{padding-right:0}
+td.chiave{font-weight:700;white-space:nowrap;font-size:.9rem}
+td.oggi{color:var(--tenue);font-size:.9rem;width:34%}
+td.forte{font-weight:600}
+td.forte .invito{display:block;margin-top:6px;font-weight:500}
+
+/* Da verificare */
+.verifiche{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.verifiche li{padding:16px 0;border-top:1px solid var(--linea);display:flex;flex-direction:column;gap:4px}
+.verifiche strong{font-weight:700}
+.verifiche span{font-size:.92rem;color:var(--tenue)}
+
+/* Fonti */
+.fonti{display:flex;flex-direction:column;gap:8px;counter-reset:fonte}
+.fonti li{counter-increment:fonte;position:relative;padding-left:30px;font-size:.9rem;overflow-wrap:anywhere}
+.fonti li::before{content:counter(fonte);position:absolute;left:0;top:0;font-weight:700;color:var(--amarena);font-variant-numeric:tabular-nums}
+.fonti a{color:var(--tenue)}
+
+.piede{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:8px 24px;
+  padding-top:16px;
+  border-top:1px solid var(--linea);
+  font-size:.8rem;
+  color:var(--tenue);
+}
+
+@media (max-width:760px){
+  .pagina{gap:64px}
+  .riassunto,.passi-campagna,.controlli{grid-template-columns:1fr}
+  .tappe{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .due,.verifiche{grid-template-columns:1fr}
+  .confronto li{grid-template-columns:1fr}
+  .punto{grid-template-columns:1fr}
+  .punto .etichetta{padding-top:0}
+  .tempi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .scena{grid-template-columns:1fr;gap:18px}
+  .quadro{width:168px}
+  .battute div{grid-template-columns:1fr}
+  .battute dt{padding-top:0}
+  .cartoncino dl div{grid-template-columns:1fr}
+  .tappe{grid-template-columns:1fr}
+  .tempi{grid-template-columns:repeat(2,minmax(0,1fr))}
+  table,thead,tbody,tr,td{display:block}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tr{padding:16px 0;border-bottom:1px solid var(--linea)}
+  td{padding:0 0 8px;border-bottom:0}
+  td.oggi{width:auto}
+  td:last-child{padding-bottom:0}
+  td::before{
+    content:attr(data-voce);
+    display:block;
+    font-size:.68rem;
+    font-weight:600;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--amarena);
+  }
+  td.chiave::before{content:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="cono" viewBox="0 0 60 112">
+      <g stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="21" cy="26" r="16" fill="#F6DE94"/>
+        <circle cx="39" cy="24" r="16" fill="#6A4533"/>
+        <path d="M9 40H51L30 108Z" fill="#E2B36E"/>
+        <path d="M17 52L35 90M43 52L25 90M24 42L41 72M36 42L19 72" fill="none" opacity=".4"/>
+      </g>
+    </symbol>
+    <symbol id="coppetta" viewBox="0 0 64 64">
+      <g stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M48 4L42 22" fill="none"/>
+        <circle cx="23" cy="22" r="14" fill="#F6DE94"/>
+        <circle cx="41" cy="22" r="14" fill="#6A4533"/>
+        <path d="M8 30H56L50 58Q49 61 46 61H18Q15 61 14 58Z" fill="#FFFFFF"/>
+      </g>
+    </symbol>
+    <symbol id="persona" viewBox="0 0 100 120">
+      <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#FFFFFF">
+        <path d="M6 120Q6 80 50 80Q94 80 94 120Z"/>
+        <circle cx="50" cy="44" r="28"/>
+      </g>
+    </symbol>
+    <symbol id="tavolino" viewBox="0 0 70 60">
+      <g stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <ellipse cx="35" cy="12" rx="32" ry="8" fill="#FFFFFF"/>
+        <path d="M35 20V52M20 56H50"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="pagina">
+
+  <div class="cima">
+    <header class="testata">
+      <span class="insegna">Proposta di strategia · Gelateria Fassi</span>
+      <nav aria-label="Sezioni della pagina">
+        <a href="#fatti">Fatti</a>
+        <a href="#causa">Causa</a>
+        <a href="#frase">Frase</a>
+        <a href="#campagna">Campagna</a>
+        <a href="#reel">Reel</a>
+        <a href="#messaggi">Messaggi</a>
+        <a href="#da-verificare">Da verificare</a>
+      </nav>
+    </header>
+    <p class="avviso"><b>Proposta di strategia.</b> Documento di lavoro del 15 dicembre 2026, scritto da fuori su fonti pubbliche. Non è un materiale della gelateria e niente di quello che segue è stato concordato con loro.</p>
+  </div>
+
+  <section class="apertura">
+    <p class="occhiello">Causa, frase, campagna e primo reel</p>
+    <h1 class="frase-grande"><em>Il solito,</em><span>dal 1880.</span></h1>
+    <p class="attacco">La proposta in una riga: da Fassi un gusto si passa da una persona all'altra, e la comunicazione parte da lì. Sotto trovi i fatti da cui parto, la causa, la frase da provare, la campagna della domenica, il primo reel scena per scena e i testi per canale.</p>
+    <ul class="riassunto">
+      <li><span class="occhiello">Contro</span><strong>L'idea che un gelato valga solo finché è una novità.</strong></li>
+      <li><span class="occhiello">Per</span><strong>Un gusto diventa tuo quando qualcuno te lo fa assaggiare.</strong></li>
+      <li><span class="occhiello">Il gesto</span><strong>Porta qualcuno alla sua prima volta e passagli il tuo solito.</strong></li>
+    </ul>
+  </section>
+
+  <section class="sezione" id="fatti">
+    <div class="capo">
+      <p class="occhiello">Il punto di partenza</p>
+      <h2>I fatti da cui parto</h2>
+      <p class="sotto">Tutto viene da fonti pubbliche, numerate in fondo. Dove le fonti non bastano o non concordano, lo scrivo nella sezione delle verifiche.</p>
+    </div>
+    <ol class="tappe">
+      <li><span class="anno">1880</span><p>Giacomo Fassi, torinese, apre a Roma con la moglie Giuseppina una bottega di ghiaccio e birra.<sup><a href="#fonti">1</a></sup></p></li>
+      <li><span class="anno">1927</span><p>Nasce il Telegelato, il gelato da portar via tenuto freddo con il ghiaccio secco.<sup><a href="#fonti">1</a></sup></p></li>
+      <li><span class="anno">1928</span><p>Giovanni Fassi inaugura il Palazzo del Freddo all'Esquilino, in una ex scuderia: 700 metri quadrati con laboratorio a vista.<sup><a href="#fonti">1</a></sup></p></li>
+      <li><span class="anno">1944</span><p>La Croce Rossa americana requisisce il palazzo. L'atto è ancora incorniciato nel salone. Dopo la guerra Giovanni rifiuta la produzione industriale.<sup><a href="#fonti">1</a></sup></p></li>
+      <li><span class="anno">2014</span><p>Andrea Fassi, quinta generazione, diventa amministratore delegato. Nello stesso anno la stampa riporta la vendita della società alla coreana Haitai.<sup><a href="#fonti">1</a> <a href="#fonti">4</a></sup></p></li>
+      <li><span class="anno">2023</span><p>In via Piave apre una seconda sede di soli semifreddi da asporto, con pagamento ai totem e codici QR che raccontano i prodotti.<sup><a href="#fonti">3</a> <a href="#fonti">6</a></sup></p></li>
+    </ol>
+    <div class="due">
+      <div class="blocco">
+        <h3>Come si raccontano</h3>
+        <ul class="elenco">
+          <li>La cosa che li distingue, dice Andrea Fassi, è risvegliare la memoria degli adulti e far conoscere ai più giovani i gusti di una volta.<sup><a href="#fonti">2</a></sup></li>
+          <li>Il bisnonno voleva un gelato di alta qualità a un prezzo per tutti. Il prezzo resta un punto di forza.<sup><a href="#fonti">2</a></sup></li>
+          <li>Ricette semplici, pochi ingredienti, nessuna novità gourmet: «per noi il gelato non è moda, ma tradizione».<sup><a href="#fonti">2</a></sup></li>
+          <li>I clienti più fedeli hanno fra i 45 e gli 80 anni.<sup><a href="#fonti">2</a></sup></li>
+          <li>I prodotti più richiesti restano quelli della casa: Ninetto, Caterinetta, Sanpietrino.<sup><a href="#fonti">2</a></sup></li>
+        </ul>
+      </div>
+      <div class="blocco">
+        <h3>Che cosa dicono le recensioni</h3>
+        <ul class="elenco">
+          <li>Un salone grande, con molti posti a sedere e i soffitti alti, dove sembra di tornare indietro nel tempo.<sup><a href="#fonti">7</a> <a href="#fonti">8</a></sup></li>
+          <li>Porzioni abbondanti e prezzi giudicati onesti. Romani che attraversano la città per venirci.<sup><a href="#fonti">8</a></sup></li>
+          <li>Fra le critiche: qualche gusto dalla consistenza ghiacciata, un servizio non sempre uguale, il locale spesso affollato.<sup><a href="#fonti">7</a> <a href="#fonti">8</a></sup></li>
+          <li>Al bancone si incontrano romani affezionati e turisti.<sup><a href="#fonti">7</a> <a href="#fonti">8</a></sup></li>
+        </ul>
+      </div>
+    </div>
+    <div class="lettura">
+      <p class="occhiello">La mia lettura</p>
+      <p>La memoria c'è già, e sta in chi ha fra i 45 e gli 80 anni. Quello che serve è farla arrivare a chi ne ha meno di 45, e può farlo solo chi quella memoria ce l'ha.</p>
+    </div>
+  </section>
+
+  <section class="sezione" id="causa">
+    <div class="capo">
+      <p class="occhiello">01 · La causa</p>
+      <h2>Quando il gelato diventa una gara di novità</h2>
+      <p class="sotto">Ogni estate arrivano il gusto del mese, il gusto che gira sui social e la classifica delle migliori gelaterie dell'anno.</p>
+    </div>
+    <div class="citazione">
+      <p class="occhiello">La scena da cui partirei</p>
+      <p>«Trenta gusti nuovi e una classifica da seguire. Io volevo solo crema e cioccolato.»</p>
+    </div>
+    <p class="testo-corrente">La scena è immaginata. Mette a fuoco il punto su cui Fassi ha già preso posizione: non insegue le novità. Finora lo ha detto parlando di sé. Diventa una causa quando lo dice dalla parte di chi è in fila.</p>
+    <div class="punti">
+      <div class="punto">
+        <p class="etichetta">01 · Contro</p>
+        <div class="corpo">
+          <h3>L'idea che un gelato valga solo finché è una novità</h3>
+          <p>Il gusto del momento dura una stagione e a chi lo ha mangiato lascia poco. Ci si schiera contro un'abitudine, mai contro altre gelaterie.</p>
+          <p class="origine"><b>Da dove viene</b>È la posizione che Andrea Fassi dichiara già nelle interviste.</p>
+        </div>
+      </div>
+      <div class="punto">
+        <p class="etichetta">02 · Per</p>
+        <div class="corpo">
+          <h3>Un gusto diventa tuo quando qualcuno te lo fa assaggiare</h3>
+          <p>Quasi nessuno ha scelto da solo il suo gusto di sempre: c'è stato un padre, una nonna, un'amica. È la memoria di cui parla la gelateria, guardata nel momento in cui passa da una persona all'altra.</p>
+          <p class="origine"><b>Da dove viene</b>Dall'idea di gelato per tutti e dalla domenica in famiglia che i Fassi raccontano. Che valga per i clienti va verificato con loro.</p>
+        </div>
+      </div>
+      <div class="punto">
+        <p class="etichetta">03 · Il gesto</p>
+        <div class="corpo">
+          <h3>Passa il tuo solito</h3>
+          <p>Porta al Palazzo del Freddo una persona che non c'è mai stata e falle assaggiare quello che prendi tu da sempre. Chi è lontano da Roma può fare lo stesso nella gelateria sotto casa, o raccontare il suo solito: i gusti, l'anno, chi glieli ha fatti conoscere.</p>
+          <p class="origine"><b>Dal metodo</b>Alla domanda «come ci si unisce?» la risposta non è «compra». Si partecipa anche senza passare dalla cassa di Fassi.</p>
+        </div>
+      </div>
+    </div>
+    <p class="piccolo">Ipotesi di posizionamento da verificare con la gelateria e con i suoi clienti.</p>
+  </section>
+
+  <section class="sezione" id="frase">
+    <div class="capo">
+      <p class="occhiello">02 · La frase</p>
+      <p class="piccolo">La frase che testerei per prima</p>
+      <h2 class="frase-grande" style="font-size:clamp(2.6rem,9vw,5rem)"><em>Il solito,</em><span>dal 1880.</span></h2>
+      <p class="attacco">«Il solito» è quello che si dice al bancone quando un posto è diventato tuo. La data aggiunge che anche la casa fa le stesse cose da allora, e fa sì che la frase possa firmarla solo Fassi.</p>
+    </div>
+    <div class="riquadro crema lancio">
+      <p class="occhiello">Come la presenterei</p>
+      <p class="riga"><b>Palazzo del Freddo Giovanni Fassi</b> / <i>Il solito, dal 1880.</i></p>
+      <p class="testo-corrente">A Roma, a pochi minuti da Termini, c'è un palazzo intero fatto per il gelato. Crema, cioccolato, zabaione, pistacchio: i gusti che qualcuno ti ha fatto assaggiare da piccolo, pronti per la persona che porti tu.</p>
+    </div>
+    <div class="capo">
+      <h3>Tre frasi a confronto</h3>
+      <p class="sotto">Le valuterei per riconoscibilità, chiarezza e legame con il gesto.</p>
+    </div>
+    <ul class="confronto">
+      <li>
+        <div class="nome"><strong>Il solito, dal 1880.</strong><span class="ruolo">Firma di marca</span></div>
+        <p>Tiene insieme il cliente e la casa. A chi non conosce il posto può suonare come «sempre la stessa cosa». La metterei sempre accanto a una persona che ordina.</p>
+      </li>
+      <li>
+        <div class="nome"><strong>Il gelato non è una moda.</strong><span class="ruolo">Presa di posizione</span></div>
+        <p>Dice subito contro che cosa ci si schiera, con parole che la gelateria usa già. Definisce però Fassi per negazione e può sembrare una frecciata ai colleghi. La userei nei testi lunghi.</p>
+      </li>
+      <li>
+        <div class="nome"><strong>Portaci qualcuno.</strong><span class="ruolo">Invito al gesto</span></div>
+        <p>È l'azione della campagna in due parole e funziona su un cartello o in un post di Google. Da sola non dice chi parla né perché.</p>
+      </li>
+    </ul>
+    <p class="piccolo">Il punto da verificare è se, per chi ha meno di 35 anni, «il solito» fa pensare a un'abitudine cara o a una cosa vecchia.</p>
+  </section>
+
+  <section class="sezione" id="campagna">
+    <div class="capo">
+      <p class="occhiello">03 · La campagna</p>
+      <h2>La domenica del solito</h2>
+      <p class="sotto">La prima domenica del mese si viene in due: chi ha un solito e chi al Palazzo del Freddo non è mai stato. La domenica è il giorno che Andrea Fassi lega al gelato in famiglia.<sup><a href="#fonti">2</a></sup></p>
+    </div>
+    <div class="cartoncino">
+      <p class="testa">Esempio di cartoncino · nomi e date inventati</p>
+      <dl>
+        <div><dt>Il mio solito</dt><dd>Crema e cioccolato, con la panna.</dd></div>
+        <div><dt>Dal</dt><dd>1974</dd></div>
+        <div><dt>Me l'ha fatto assaggiare</dt><dd>Mio padre, la domenica.</dd></div>
+        <div><dt>Oggi lo passo a</dt><dd>Mia nipote, alla sua prima volta.</dd></div>
+      </dl>
+    </div>
+    <p class="testo-corrente">Il cartoncino fa quello che nel video dei tavoli faceva il nome dell'ora di cena: dà al gesto una forma che si può ripetere e mostrare. Quattro righe bastano per dire da dove arriva un gusto e a chi sta andando.</p>
+    <div class="riquadro">
+      <p class="occhiello">Come si partecipa</p>
+      <ol class="passi-campagna">
+        <li><span class="numero">01</span><strong>In gelateria</strong><span>Chi porta qualcuno per la prima volta lo dice in cassa e riceve il cartoncino. Lo compilano in due e lo appendono nel salone.</span></li>
+        <li><span class="numero">02</span><strong>Su Instagram</strong><span>Ogni settimana Fassi racconta un solito: i gusti, l'anno, chi li ha passati. Nei commenti ognuno scrive il suo.</span></li>
+        <li><span class="numero">03</span><strong>Da lontano</strong><span>Vale anche la gelateria sotto casa. Conta il passaggio da una persona all'altra.</span></li>
+      </ol>
+      <p class="piccolo">Chi partecipa decide che cosa mostrare. Sul muro e nei post vanno solo il nome e i gusti, e solo se la persona è d'accordo.</p>
+    </div>
+    <p class="nota"><b>Come la valuterei</b> · Conterei i cartoncini compilati e quanti dicono «prima volta», più delle visualizzazioni. Il segnale buono è chi torna il mese dopo con un'altra persona.</p>
+  </section>
+
+  <section class="sezione" id="reel">
+    <div class="capo">
+      <p class="occhiello">04 · Il primo reel</p>
+      <h2>Qual è il tuo solito?</h2>
+      <p class="sotto">Formato verticale, 33 secondi, girato al bancone e nel salone con clienti veri. Gli schizzi indicano l'inquadratura e la scritta a schermo.</p>
+    </div>
+    <ol class="tempi" aria-label="Le sei scene e la loro durata">
+      <li style="--d:3"><span class="sec">00 – 03 s</span><span class="nome">La domanda</span></li>
+      <li style="--d:6"><span class="sec">03 – 09 s</span><span class="nome">Il solito</span></li>
+      <li style="--d:6"><span class="sec">09 – 15 s</span><span class="nome">Da quando</span></li>
+      <li style="--d:7"><span class="sec">15 – 22 s</span><span class="nome">Il passaggio</span></li>
+      <li style="--d:6"><span class="sec">22 – 28 s</span><span class="nome">L'assaggio</span></li>
+      <li style="--d:5"><span class="sec">28 – 33 s</span><span class="nome">L'invito</span></li>
+    </ol>
+
+    <div class="scene">
+
+      <article class="scena">
+        <div class="quadro">
+          <svg viewBox="0 0 180 320" role="img" aria-label="Schizzo: un cono in primo piano davanti alle vaschette del bancone">
+            <rect y="170" width="180" height="150" class="banco"/>
+            <path d="M0 170H180" class="filo"/>
+            <rect x="14" y="188" width="44" height="34" rx="6" class="g-crema"/>
+            <rect x="68" y="188" width="44" height="34" rx="6" class="g-ciocco"/>
+            <rect x="122" y="188" width="44" height="34" rx="6" class="g-latte"/>
+            <rect x="14" y="234" width="44" height="34" rx="6" class="g-frutta"/>
+            <rect x="68" y="234" width="44" height="34" rx="6" class="g-latte"/>
+            <rect x="122" y="234" width="44" height="34" rx="6" class="g-crema"/>
+            <use href="#cono" x="66" y="78" width="48" height="90"/>
+          </svg>
+          <p class="scritta alta">Ogni estate un gusto nuovo. E il tuo solito, qual è?</p>
+        </div>
+        <div class="battute-scena">
+          <p class="tempo"><span class="quando">00 – 03 s</span><span class="quale">Scena 1 di 6</span></p>
+          <h3>La domanda</h3>
+          <dl class="battute">
+            <div><dt>Inquadratura</dt><dd>Il bancone del Palazzo del Freddo, le vaschette in primo piano. Chi riprende ferma un cliente di lunga data appena servito.</dd></div>
+            <div><dt>Voce</dt><dd class="voce">«Qual è il tuo solito?»</dd></div>
+            <div><dt>A schermo</dt><dd>«Ogni estate un gusto nuovo. E il tuo solito, qual è?»</dd></div>
+          </dl>
+          <p class="nota"><b>Dal metodo</b> · Nel video dei tavoli il tavolo entrava in scena subito. Qui entra subito il bancone, e la scritta mostra contro che cosa ci si schiera.</p>
+        </div>
+      </article>
+
+      <article class="scena">
+        <div class="quadro">
+          <svg viewBox="0 0 180 320" role="img" aria-label="Schizzo: primo piano di un cliente con gli occhiali e il cono in mano">
+            <use href="#persona" x="14" y="124" width="152" height="182"/>
+            <g class="filo" stroke-width="2.2">
+              <circle cx="76" cy="190" r="9"/>
+              <circle cx="104" cy="190" r="9"/>
+              <path d="M85 190H95"/>
+            </g>
+            <use href="#cono" x="124" y="158" width="46" height="86"/>
+          </svg>
+          <p class="scritta">Crema e cioccolato.</p>
+        </div>
+        <div class="battute-scena">
+          <p class="tempo"><span class="quando">03 – 09 s</span><span class="quale">Scena 2 di 6</span></p>
+          <h3>Il solito</h3>
+          <dl class="battute">
+            <div><dt>Inquadratura</dt><dd>Primo piano del cliente con il cono in mano. Risponde senza pensarci.</dd></div>
+            <div><dt>Voce</dt><dd class="voce">«Crema e cioccolato. Con la panna.»</dd></div>
+            <div><dt>A schermo</dt><dd>«Crema e cioccolato.»</dd></div>
+          </dl>
+          <p class="nota"><b>Chi parla</b> · Una persona fra i 45 e gli 80 anni, la fascia che la gelateria indica come la più fedele.</p>
+        </div>
+      </article>
+
+      <article class="scena">
+        <div class="quadro">
+          <svg viewBox="0 0 180 320" role="img" aria-label="Schizzo: il salone con gli archi alti, un documento incorniciato e i tavolini">
+            <rect y="238" width="180" height="82" class="banco"/>
+            <path d="M22 238V96Q22 62 52 62Q82 62 82 96V238M98 238V96Q98 62 128 62Q158 62 158 96V238" class="filo"/>
+            <rect x="40" y="112" width="24" height="30" class="bianco"/>
+            <path d="M46 122H58M46 130H56" class="filo" stroke-width="1.6" opacity=".5"/>
+            <path d="M0 238H180" class="filo"/>
+            <use href="#tavolino" x="10" y="232" width="66" height="57"/>
+            <use href="#tavolino" x="104" y="246" width="66" height="57"/>
+            <use href="#coppetta" x="30" y="214" width="28" height="28"/>
+          </svg>
+          <p class="scritta alta">Dal 1974.</p>
+        </div>
+        <div class="battute-scena">
+          <p class="tempo"><span class="quando">09 – 15 s</span><span class="quale">Scena 3 di 6</span></p>
+          <h3>Da quando</h3>
+          <dl class="battute">
+            <div><dt>Inquadratura</dt><dd>Stacco sul salone: i soffitti alti, i tavolini, un documento incorniciato alla parete.</dd></div>
+            <div><dt>Voce</dt><dd class="voce">«Dal '74. La domenica mi ci portava mio padre.»</dd></div>
+            <div><dt>A schermo</dt><dd>«Dal 1974.»</dd></div>
+          </dl>
+          <p class="nota"><b>Il luogo</b> · Il salone è quello che le recensioni ricordano di più. Qui fa da prova: è un posto dove ci si siede da generazioni.</p>
+        </div>
+      </article>
+
+      <article class="scena">
+        <div class="quadro">
+          <svg viewBox="0 0 180 320" role="img" aria-label="Schizzo: il cliente passa la coppetta alla persona più giovane accanto a lui">
+            <use href="#persona" x="-10" y="178" width="110" height="132"/>
+            <g class="filo" stroke-width="2.2">
+              <circle cx="36" cy="225" r="7"/>
+              <circle cx="56" cy="225" r="7"/>
+              <path d="M43 225H49"/>
+            </g>
+            <use href="#persona" x="86" y="190" width="100" height="120"/>
+            <path d="M107 236Q104 200 136 202Q168 200 165 236" class="filo" stroke-width="2.2"/>
+            <use href="#coppetta" x="62" y="116" width="54" height="54"/>
+            <path d="M52 104Q90 78 128 104M118 96L128 104L116 108" class="filo"/>
+          </svg>
+          <p class="scritta alta">Oggi lo passa a lei.</p>
+        </div>
+        <div class="battute-scena">
+          <p class="tempo"><span class="quando">15 – 22 s</span><span class="quale">Scena 4 di 6</span></p>
+          <h3>Il passaggio</h3>
+          <dl class="battute">
+            <div><dt>Inquadratura</dt><dd>Accanto a lui c'è la persona che ha portato oggi. Le passa la coppetta.</dd></div>
+            <div><dt>Voce</dt><dd class="voce">«Oggi tocca a lei. È la sua prima volta qui.»</dd></div>
+            <div><dt>A schermo</dt><dd>«Oggi lo passa a lei.»</dd></div>
+          </dl>
+          <p class="nota"><b>Il gesto</b> · È la scena che la campagna chiede di rifare ogni prima domenica del mese.</p>
+        </div>
+      </article>
+
+      <article class="scena">
+        <div class="quadro">
+          <svg viewBox="0 0 180 320" role="img" aria-label="Schizzo: primo piano della persona più giovane che assaggia dalla coppetta">
+            <use href="#persona" x="14" y="124" width="152" height="182"/>
+            <path d="M46 196Q42 140 90 143Q138 140 134 196" class="filo" stroke-width="2.2"/>
+            <path d="M98 210L128 226" class="filo"/>
+            <ellipse cx="96" cy="209" rx="6" ry="4" class="bianco" stroke-width="2"/>
+            <use href="#coppetta" x="112" y="214" width="52" height="52"/>
+          </svg>
+          <p class="scritta">Adesso è anche il suo.</p>
+        </div>
+        <div class="battute-scena">
+          <p class="tempo"><span class="quando">22 – 28 s</span><span class="quale">Scena 5 di 6</span></p>
+          <h3>L'assaggio</h3>
+          <dl class="battute">
+            <div><dt>Inquadratura</dt><dd>Lei assaggia. Reazione vera, senza copione.</dd></div>
+            <div><dt>Voce</dt><dd class="voce">Quello che dice lei, così com'è.</dd></div>
+            <div><dt>A schermo</dt><dd>«Adesso è anche il suo.»</dd></div>
+          </dl>
+          <p class="nota"><b>Onestà</b> · La scritta si usa solo se il gusto le è piaciuto. Se preferisce altro, il reel finisce con la sua scelta: è nato un solito nuovo.</p>
+        </div>
+      </article>
+
+      <article class="scena">
+        <div class="quadro notte">
+          <div class="firma" role="img" aria-label="Chiusura sulla frase: Il solito, dal 1880. Palazzo del Freddo, Roma.">
+            <span class="f1">Il solito,</span>
+            <span class="f2">dal 1880.</span>
+            <span class="f3">Palazzo del Freddo · Roma</span>
+          </div>
+        </div>
+        <div class="battute-scena">
+          <p class="tempo"><span class="quando">28 – 33 s</span><span class="quale">Scena 6 di 6</span></p>
+          <h3>L'invito</h3>
+          <dl class="battute">
+            <div><dt>Inquadratura</dt><dd>L'ingresso del palazzo visto da fuori. Chiusura sulla frase.</dd></div>
+            <div><dt>Voce</dt><dd class="voce">«E il tuo solito qual è? Domenica portaci qualcuno.»</dd></div>
+            <div><dt>A schermo</dt><dd>«Il solito, dal 1880.»</dd></div>
+          </dl>
+          <p class="nota"><b>La chiusura</b> · Apre i commenti e dà appuntamento alla prima domenica del mese.</p>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="riquadro crema">
+      <h3>Prima di girare</h3>
+      <ol class="controlli">
+        <li><span class="numero">01</span><strong>Le risposte sono vere.</strong><span>Gusti, anni e parentele del copione sono esempi. Nel reel vanno le parole dei clienti ripresi quel giorno.</span></li>
+        <li><span class="numero">02</span><strong>Si chiede il permesso.</strong><span>Ogni persona firma una liberatoria prima delle riprese. Per i minori firmano i genitori; nel dubbio, la persona alla prima volta è un adulto.</span></li>
+        <li><span class="numero">03</span><strong>Nessun confronto con altri.</strong><span>La scritta iniziale parla di un'abitudine. Non si nominano e non si mostrano altre gelaterie.</span></li>
+      </ol>
+    </div>
+
+    <div class="riquadro didascalia">
+      <p class="occhiello">Didascalia del post</p>
+      <q>«Qual è il tuo solito? Scrivilo qui sotto: i gusti, l'anno, e chi te li ha fatti assaggiare.»</q>
+      <p class="invito">La prima domenica del mese, portaci qualcuno.</p>
+    </div>
+  </section>
+
+  <section class="sezione" id="messaggi">
+    <div class="capo">
+      <p class="occhiello">05 · I messaggi per canale</p>
+      <h2>La stessa idea, dal bancone a Google</h2>
+      <p class="sotto">Ogni canale ripete la stessa cosa con le parole adatte al posto: un gusto, una data, una persona che lo passa.</p>
+    </div>
+    <div class="scorri">
+      <table>
+        <thead>
+          <tr><th scope="col">Canale</th><th scope="col">Da dove si parte</th><th scope="col">Testo che proporrei</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="chiave">Instagram</td>
+            <td class="oggi" data-voce="Da dove si parte">Il profilo è @fassi_1880.<sup><a href="#fonti">1</a></sup> Non sono riuscito a leggerlo: tono e rubriche di oggi sono da vedere con loro.</td>
+            <td class="forte" data-voce="Testo che proporrei">«Qual è il tuo solito? Gusti, anno, e chi te li ha fatti assaggiare.»<span class="invito">Guarda il primo solito</span></td>
+          </tr>
+          <tr>
+            <td class="chiave">Scheda Google</td>
+            <td class="oggi" data-voce="Da dove si parte">Testo di oggi non verificato. Chi recensisce parla di salone, porzioni e prezzi.<sup><a href="#fonti">8</a></sup></td>
+            <td class="forte" data-voce="Testo che proporrei">«Il Palazzo del Freddo, la gelateria dei Fassi a Roma dal 1880. Gelato e semifreddi della casa, in un salone dove ci si siede. Vieni con qualcuno che non c'è mai stato.»<span class="invito">Più un post per ogni prima domenica del mese</span></td>
+          </tr>
+          <tr>
+            <td class="chiave">In negozio</td>
+            <td class="oggi" data-voce="Da dove si parte">Cassa, bancone e salone. Alle pareti c'è già la storia della casa, compreso l'atto del 1944.<sup><a href="#fonti">1</a></sup></td>
+            <td class="forte" data-voce="Testo che proporrei">«È la prima volta di qualcuno? Diccelo in cassa.»<span class="invito">Cartello alla cassa e cartoncino da compilare</span></td>
+          </tr>
+          <tr>
+            <td class="chiave">Sito</td>
+            <td class="oggi" data-voce="Da dove si parte">Il titolo di oggi mette avanti l'anno di nascita, Roma e il nome del palazzo.<sup><a href="#fonti">6</a></sup></td>
+            <td class="forte" data-voce="Testo che proporrei">«Il solito, dal 1880. La gelateria dei Fassi a Roma, al Palazzo del Freddo.»<span class="invito">Titolo e prima riga della pagina iniziale</span></td>
+          </tr>
+          <tr>
+            <td class="chiave">Asporto</td>
+            <td class="oggi" data-voce="Da dove si parte">Il gelato viaggia con il ghiaccio secco dal 1927, e in via Piave i prodotti si raccontano già con un codice QR.<sup><a href="#fonti">1</a> <a href="#fonti">6</a></sup></td>
+            <td class="forte" data-voce="Testo che proporrei">«Stai portando a casa il solito di qualcuno.»<span class="invito">Sulla confezione da asporto</span></td>
+          </tr>
+          <tr>
+            <td class="chiave">Fassi Tour</td>
+            <td class="oggi" data-voce="Da dove si parte">La visita guidata esiste già e finisce con una degustazione di tre gusti.<sup><a href="#fonti">6</a></sup></td>
+            <td class="forte" data-voce="Testo che proporrei">«Dei tre gusti che assaggi, uno diventa il tuo solito.»<span class="invito">Frase di chiusura della visita</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="capo">
+      <h3>Come sceglierei la versione finale</h3>
+    </div>
+    <p class="testo-corrente"><strong>Prima, la comprensione.</strong> Mostrerei a due gruppi di romani, sotto i 35 e sopra i 55 anni, una sola versione a testa: «Il solito, dal 1880.» oppure «Il gelato non è una moda.», con la stessa foto. Poi chiederei «Che posto è?» e «Chi ci porteresti?».</p>
+    <p class="testo-corrente"><strong>Poi, il gesto.</strong> Per un mese di domeniche conterei i cartoncini compilati e quanti dicono «prima volta». Se «il solito» viene letto come «sempre la stessa cosa», cambierei la frase prima di stampare qualunque materiale.</p>
+  </section>
+
+  <section class="sezione" id="da-verificare">
+    <div class="capo">
+      <p class="occhiello">Prima di andare avanti</p>
+      <h2>Da verificare con la gelateria</h2>
+    </div>
+    <ul class="verifiche">
+      <li><strong>Chi decide la comunicazione.</strong><span>Nel 2014 la stampa ha riportato la vendita della società alla coreana Haitai, con Andrea Fassi amministratore delegato.<sup><a href="#fonti">4</a> <a href="#fonti">5</a></sup> Non ho trovato conferme sull'assetto di oggi.</span></li>
+      <li><strong>Prezzi e panna.</strong><span>Non compaiono in nessun testo: le fonti sono vecchie o non concordano.</span></li>
+      <li><strong>La prima bottega.</strong><span>Turismo Roma mette la bottega del 1880 in via IV Novembre, con Giacomo. Dissapore indica via Piave come il posto dove ha cominciato Giovanni.<sup><a href="#fonti">1</a> <a href="#fonti">3</a></sup> Vale la versione della famiglia.</span></li>
+      <li><strong>Chi viene oggi.</strong><span>La fascia 45–80 anni è una loro dichiarazione del 2025. Servono i numeri veri, e quanti clienti sono turisti.</span></li>
+      <li><strong>Riprese e cartoncini.</strong><span>Se nel salone si può girare e se c'è una parete per appendere i cartoncini.</span></li>
+      <li><strong>Instagram e scheda Google.</strong><span>Non li ho letti: i testi di partenza vanno controllati insieme.</span></li>
+      <li><strong>La domenica.</strong><span>Se la prima domenica del mese regge il lavoro del bancone o se serve un altro giorno.</span></li>
+      <li><strong>Via Piave.</strong><span>Se la campagna vale anche per la sede di soli semifreddi, dove il personale è ridotto al minimo.<sup><a href="#fonti">3</a></sup></span></li>
+    </ul>
+  </section>
+
+  <section class="sezione" id="fonti">
+    <div class="capo">
+      <p class="occhiello">Metodo e fonti</p>
+      <h3>Da dove viene il metodo</h3>
+      <p class="sotto">Dai due video di @storytelling_in_business riassunti nel documento «Endoplan Storyboard e strategia»: prima contro che cosa ci si schiera, poi in che cosa si crede, poi un gesto che le persone possono fare insieme. La frase nasce dall'ostacolo di chi compra.</p>
+    </div>
+    <ol class="fonti">
+      <li>Turismo Roma, scheda del Palazzo del Freddo di Giovanni Fassi. <a href="https://www.turismoroma.it/it/accoglienza/palazzo-del-freddo-di-giovanni-fassi">turismoroma.it</a></li>
+      <li>Fortune Italia, intervista ad Andrea Fassi, 17 agosto 2025. <a href="https://www.fortuneita.com/2025/08/17/gelateria-fassi-il-gelato-italiano-non-e-una-moda-ma-memoria-e-tradizione/">fortuneita.com</a></li>
+      <li>Dissapore, la seconda sede in via Piave, 31 ottobre 2023. <a href="https://www.dissapore.com/notizie/la-gelateria-fassi-apre-una-seconda-sede-a-roma-ma-senza-gelato/">dissapore.com</a></li>
+      <li>Scatti di Gusto, la vendita della società, 9 luglio 2014. <a href="https://www.scattidigusto.it/2014/07/09/gelateria-fassi-ai-coreani/">scattidigusto.it</a></li>
+      <li>MarketScreener, l'accordo con Haitai, luglio 2014. <a href="https://ca.marketscreener.com/quote/stock/HAITAI-CONFECTIONERY-FOOD-64304222/news/Haitai-Confectionery-and-Foods-Co-Ltd-agreed-to-acquire-Palazzo-del-Freddo-Giovanni-Fassi-S-R-L-38673995/">marketscreener.com</a></li>
+      <li>Sito della gelateria, pagine sulla sede di via Piave e sul Fassi Tour. <a href="https://www.gelateriafassi.com/via-piave/">gelateriafassi.com/via-piave</a> · <a href="https://www.gelateriafassi.com/fassi-tour-palazzo-del-freddo/">gelateriafassi.com/fassi-tour-palazzo-del-freddo</a></li>
+      <li>Wanderlog, sintesi delle recensioni dei visitatori. <a href="https://wanderlog.com/place/details/1061456">wanderlog.com</a></li>
+      <li>Mapstr, commenti dei visitatori. <a href="https://mapstr.com/place/aopjQ3AGQhg">mapstr.com</a></li>
+    </ol>
+    <p class="piccolo">Le fonti 1, 2, 3 e 6 le ho lette per intero. Le fonti 4, 5, 7 e 8 le conosco dai riassunti della ricerca e vanno rilette prima di citarle a qualcuno. L'unica frase riportata alla lettera è quella di Andrea Fassi sulla moda, dalla fonte 2.</p>
+  </section>
+
+  <footer class="piede">
+    <span>Gelateria Fassi · Proposta di strategia</span>
+    <span>15 dicembre 2026</span>
+  </footer>
+
+</div>
+</body>
+</html>
