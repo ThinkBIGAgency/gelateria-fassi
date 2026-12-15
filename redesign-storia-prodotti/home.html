@@ -903,7 +903,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     ombra = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShadowMaterial({ opacity: .13 }));
     ombra.receiveShadow = true; scena.add(ombra);
 
-    texCanvas = d.createElement('canvas'); texCanvas.width = 2048; texCanvas.height = 256;
+    texCanvas = d.createElement('canvas'); texCanvas.width = 3072; texCanvas.height = 256;
     tex = new THREE.CanvasTexture(texCanvas);
     tex.wrapS = THREE.RepeatWrapping; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
     stampa();
@@ -943,15 +943,16 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     c.fillStyle = 'rgba(0,0,0,.10)'; c.fillRect(0, 10, Wt, 3); c.fillRect(0, Ht - 13, Wt, 3);
     c.fillStyle = INCHIOSTRO; c.textAlign = 'center'; c.textBaseline = 'middle';
     var parole = testo.split('\n'), fs = Ht * .5;
-    for (var i = 0; i < 2; i++) {
+    var nP = Math.min(2, parole.length);   /* di norma una scritta sola; con la storia del cartoncino, due */
+    for (var i = 0; i < nP; i++) {
       /* corpo pieno, ridotto solo quanto basta perché la scritta stia nella sua metà */
-      var p = parole[i % parole.length], f = fs, lw = Wt / 2 - 90;
+      var p = parole[i % parole.length], f = fs, lw = Math.min(1024, Wt / nP) - 90;
       for (var t = 0; t < 6; t++) {
         c.font = '600 ' + f + 'px "Cormorant Garamond",Garamond,serif';
         if ('letterSpacing' in c) c.letterSpacing = (f * .14) + 'px';
         var mw = c.measureText(p).width; if (mw <= lw) break; f *= lw / mw;
       }
-      c.fillText(p, Wt * (i + .5) / 2, Ht * .54, Wt / 2 - 60);
+      c.fillText(p, Wt * (i + .5) / nP, Ht * .54, Wt / nP - 60);
     }
     if (tex) tex.needsUpdate = true;
   }
@@ -1015,7 +1016,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       /* «su» senza la componente lungo il nastro, poi ruotato piano attorno al nastro: il raso si torce come uno vero */
       Wv.copy(up).addScaledVector(T, -up.dot(T)).normalize().applyAxisAngle(T, .6 * Math.sin(s / 620 + 1) + .25 * Math.sin(s / 260)).multiplyScalar(L / 2);
       pos.set([PX[i] + Wv.x, PY[i] + Wv.y, PZ[i] + Wv.z, PX[i] - Wv.x, PY[i] - Wv.y, PZ[i] - Wv.z], i * 6);
-      var u = s / (L * 8);   /* la tessera è lunga 8 volte la larghezza */
+      var u = s / (L * 12);   /* la tessera è lunga 12 volte la larghezza: una scritta sola per tessera */
       uv.set([u, 1, u, 0], i * 4);
       if (i < n - 1) { var k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
     }
