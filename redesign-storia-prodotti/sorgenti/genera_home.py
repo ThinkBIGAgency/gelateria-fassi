@@ -31,7 +31,6 @@ def home():
     MAPPA = "https://www.google.com/maps/search/?api=1&query=Palazzo+del+Freddo+Giovanni+Fassi+Via+Principe+Eugenio+65+Roma"
 
     corpo = f'''<section class="hh">
-  <p class="hh__kick cap" data-r>Palazzo del Freddo <i></i> Roma</p>
   <h1 data-r style="--d:.08s"><span class="w2">Gelateria</span><span class="w1" data-avvolgi="b .45">Fassi</span></h1>
   <p class="hh__pay" data-r style="--d:.18s">Il solito,<br>dal 1880.</p>
   <figure class="hh__pic" data-avvolgi="f .5"><img src="{hu}" alt="La facciata del Palazzo del Freddo Giovanni Fassi, a Roma" width="{hw}" height="{hh}" fetchpriority="high"></figure>

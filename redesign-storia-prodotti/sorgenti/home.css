@@ -9,8 +9,6 @@
 
 /* ---------- apertura ---------- */
 .hh{position:relative;min-height:calc(100svh - var(--hh));padding:clamp(28px,7vh,84px) var(--pad) 0;text-align:center}
-.hh__kick{display:inline-flex;margin-bottom:clamp(14px,2.4vh,26px);color:var(--ink2)}
-.hh__kick.cap::before{background:var(--arancio)}
 .hh h1{--hero:"Cormorant Garamond",var(--serif);font:600 clamp(50px,11vw,196px)/.86 var(--hero);letter-spacing:-.005em;text-transform:uppercase;color:var(--dark)}
 .hh h1 span{display:block}
 .hh h1 .w2{font-size:.36em;letter-spacing:.42em;margin-right:-.42em;margin-bottom:.2em;font-weight:600}
