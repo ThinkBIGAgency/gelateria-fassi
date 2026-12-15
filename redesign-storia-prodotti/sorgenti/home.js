@@ -1,8 +1,8 @@
 /* Gelateria Fassi — home (esplorazione): il nastro del logo come filo della pagina.
    Un solo nastro scende per tutta la pagina e avvolge gli elementi segnati con data-avvolgi:
    passa davanti e dietro, in raso lucido arancio con FASSI stampato; dove si gira mostra il rovescio scuro, come nel logo.
-   Due canvas fissi: uno sotto i contenuti, uno sopra. Il nastro si srotola mentre si scorre,
-   la scritta scorre con la pagina, la velocità dello scorrimento lo fa ondeggiare e girare.
+   Due canvas fissi: uno sotto i contenuti, uno sopra. Si muove solo con lo scorrimento della pagina (niente mouse, niente animazioni a tempo):
+   si srotola, ondeggia, gira i riflessi e fa scorrere la scritta in base a quanto si è scorso.
    data-avvolgi="f- .2 .5 | b .5 .85": passaggi, ognuno davanti/dietro (f/b; con «-» si vede il rovescio, con «!» niente scritta)
    e l'altezza d'ingresso e d'uscita, in frazioni dell'elemento o in px dal suo bordo alto. Con «riduci movimento» non ondeggia. */
 (function () {
@@ -14,8 +14,7 @@
 
   var dietro, davanti, cb, cf, W = 0, H = 0, DPR = 1, L = 60;
   var MU = [], X0 = [], Y0 = [], NX = [], NY = [], S = [], TH = [], Z = [], YMAX = [], n = 0;
-  var t = 0, scrollV = 0, lastY = 0, mostra = 0, intro = calmo ? 1 : 0, testo = TESTO, cacheW = {}, cacheF = '';
-  var px = -1e4, py = -1e4, pk = 0, pkT = 0;
+  var t = 0, lento = null, sporco = true, mostra = -1, testo = TESTO, cacheW = {}, cacheF = '';
 
   function rettangolo(el) { var r = el.getBoundingClientRect(), y = w.scrollY; return { l: r.left, r: r.right, t: r.top + y, b: r.bottom + y, w: r.width, h: r.height }; }
 
@@ -38,12 +37,9 @@
         var a = p.trim().split(/\s+/), z = a[0][0], y0 = r.t + alto(a[1], r.h), y1 = r.t + alto(a[2], r.h);
         var faccia = a[0].indexOf('-') > 0 ? -1 : 1, muto = a[0].indexOf('!') > 0;
         var s0 = z === 'f' ? -1 : side;                 /* davanti si va sempre da sinistra a destra: la scritta resta dritta */
-        /* un punto d'appoggio prima e dopo, alla stessa altezza: il nastro attraversa quasi in orizzontale */
-        pts.push({ x: xs(s0) + s0 * L * 1.6, y: y0 - L * .2, z: 'b', f: 1 });
         pts.push({ x: xs(s0), y: y0, z: z, f: faccia, muto: muto });
         pts.push({ x: (r.l + r.r) / 2, y: (y0 + y1) / 2 + Math.min(r.h * .04, 18), z: z, f: faccia, muto: muto });
         pts.push({ x: xs(-s0), y: y1, z: 'b', f: 1 });
-        pts.push({ x: xs(-s0) - s0 * L * 1.6, y: y1 + L * .2, z: 'b', f: 1 });
         side = -s0;
       });
     });
@@ -64,6 +60,7 @@
       }
     }
     var ul = pts[pts.length - 1]; X0.push(ul.x); Y0.push(ul.y); Z.push(ul.z); F.push(ul.f); MU.push(false);
+    liscia(F);
     n = X0.length; NX = []; NY = []; S = [0]; YMAX = [];
     for (i = 0; i < n; i++) {
       var a = Math.max(i - 1, 0), c = Math.min(i + 1, n - 1), tx = X0[c] - X0[a], ty = Y0[c] - Y0[a], mm = Math.hypot(tx, ty) || 1;
@@ -72,13 +69,37 @@
       YMAX[i] = Math.max(i ? YMAX[i - 1] : -1e9, Y0[i]);
     }
     /* torsione di base: 0 sul diritto, π sul rovescio, con un passaggio morbido (il nastro si gira e si assottiglia) */
-    var R = 9; TH = [];
+    var R = 12; TH = [];
     for (i = 0; i < n; i++) {
       var sum = 0, cnt = 0;
       for (j = Math.max(0, i - R); j <= Math.min(n - 1, i + R); j++) { sum += F[j] < 0 ? Math.PI : 0; cnt++; }
       TH[i] = sum / cnt;
     }
-    misura();
+    misura(); sporco = true;
+  }
+
+  /* ricampiona ogni 6 px e liscia la curva (media gaussiana ripetuta): niente spigoli, un'unica linea fluida */
+  function liscia(F) {
+    var cum = [0], i, k;
+    for (i = 1; i < X0.length; i++) cum[i] = cum[i - 1] + Math.hypot(X0[i] - X0[i - 1], Y0[i] - Y0[i - 1]);
+    var passo = 6, tot = cum[cum.length - 1], nx = [], ny = [], nz = [], nf = [], nm = [];
+    for (var sx = 0, j = 0; sx <= tot; sx += passo) {
+      while (j < cum.length - 2 && cum[j + 1] < sx) j++;
+      var f = (sx - cum[j]) / ((cum[j + 1] - cum[j]) || 1);
+      nx.push(X0[j] + (X0[j + 1] - X0[j]) * f); ny.push(Y0[j] + (Y0[j + 1] - Y0[j]) * f);
+      nz.push(Z[j]); nf.push(F[j]); nm.push(MU[j]);
+    }
+    var rag = Math.round(L * 1.4 / passo), pesi = [], sp = 0;
+    for (k = -rag; k <= rag; k++) { var g = Math.exp(-(k * k) / (2 * (rag / 2) * (rag / 2))); pesi.push(g); sp += g; }
+    for (var giro = 0; giro < 3; giro++) {
+      var ax = nx.slice(), ay = ny.slice();
+      for (i = 0; i < nx.length; i++) {
+        var sx2 = 0, sy2 = 0;
+        for (k = -rag; k <= rag; k++) { var q = Math.min(nx.length - 1, Math.max(0, i + k)); sx2 += ax[q] * pesi[k + rag]; sy2 += ay[q] * pesi[k + rag]; }
+        nx[i] = sx2 / sp; ny[i] = sy2 / sp;
+      }
+    }
+    X0 = nx; Y0 = ny; Z = nz; MU = nm; F.length = 0; Array.prototype.push.apply(F, nf);
   }
 
   function misura() {
@@ -91,29 +112,27 @@
   var X = [], Y = [], T = [], R = [];
   function disegna(dt) {
     if (!n) return;
-    var sy = w.scrollY, v = Math.max(-80, Math.min(80, scrollV));
-    if (!calmo) t += dt;
-    if (intro < 1) intro = Math.min(1, intro + dt / 2.2);
-    pk += (pkT - pk) * Math.min(1, dt * 4);
+    /* niente tempo e niente mouse: tutto dipende solo da quanto si è scorso */
+    var sy = w.scrollY;
+    /* lo scorrimento «morbido»: insegue quello vero con un'inerzia, così onde, riflessi e scritta scivolano */
+    lento = lento == null || calmo || !dt ? sy : lento + (sy - lento) * Math.min(1, dt * 5);
+    t = calmo ? 0 : lento / 150;
     /* quanto nastro è srotolato: fino a poco sopra il fondo dello schermo */
-    var lim = sy + H * .9, k = 0, lo = 0, hi = n - 1;
+    var lim = lento + H * .9, k = 0, lo = 0, hi = n - 1;
     while (lo < hi) { k = (lo + hi) >> 1; if (YMAX[k] < lim) lo = k + 1; else hi = k; }
-    var meta = lo, ein = 1 - Math.pow(1 - intro, 3);
-    if (intro < 1) meta = Math.round(meta * ein);
-    mostra += (meta - mostra) * (calmo || !dt ? 1 : Math.min(1, dt * 6));
+    var meta = lo;
+    mostra = mostra < 0 || calmo || !dt ? meta : mostra + (meta - mostra) * Math.min(1, dt * 8);
     var fine = Math.min(n - 1, Math.round(mostra));
-    var amp = calmo ? 0 : 7 + Math.abs(v) * .35, gir = calmo ? 0 : .18 + Math.abs(v) * .012;
+    var amp = calmo ? 0 : 6, gir = calmo ? 0 : .14;
 
     cb.clearRect(0, 0, W, H); cf.clearRect(0, 0, W, H);
     var y0 = sy - L * 3, y1 = sy + H + L * 3;
     for (var i = 0; i <= fine; i++) {
-      var s = S[i], o = amp * Math.sin(s / 210 - t * 1.3) + amp * .5 * Math.sin(s / 97 + t * .8);
-      var dx = X0[i] - px, dy = Y0[i] - sy - py;
-      o += pk * 30 * Math.exp(-(dx * dx + dy * dy) / 26000) * (dy > 0 ? 1 : -1);
+      var s = S[i], o = amp * Math.sin(s / 320 - t * 1.1);
       X[i] = X0[i] + NX[i] * o; Y[i] = Y0[i] + NY[i] * o - sy;
-      T[i] = TH[i] + gir * Math.sin(s / 340 + t * .9) * (TH[i] < .1 || TH[i] > 3.04 ? 1 : 0);
+      T[i] = TH[i] + gir * Math.sin(s / 520 + t * .8) * (TH[i] < .1 || TH[i] > 3.04 ? 1 : 0);
       /* inclinazione lungo il nastro: fa scorrere i riflessi quando si scorre la pagina */
-      R[i] = calmo ? .25 * Math.sin(s / 190) : .42 * Math.sin(s / 170 - t * 1.4 - sy * .006);
+      R[i] = calmo ? .25 * Math.sin(s / 260) : .4 * Math.sin(s / 260 - t * 2);
     }
     var vis = function (k) { return !((Y0[k] < y0 && Y0[k + 1] < y0) || (Y0[k] > y1 && Y0[k + 1] > y1)); };
     var quad = function (ctx, k) {
@@ -168,7 +187,7 @@
     /* il motivo si divide in parole: ogni parola si scrive nel verso in cui si legge dritta */
     var par = testo.split(/(\s+)/).filter(Boolean), lw = par.map(function (p) { var x = 0; for (var c = 0; c < p.length; c++) x += cw(p[c]) + sp; return x; });
     var tot = lw.reduce(function (x, y) { return x + y; }, 0);
-    var off = sy * .55 + t * 22, ss = -(((off % tot) + tot) % tot), j = 0, kq = 0, sFine = S[fine];
+    var off = lento * .55, ss = -(((off % tot) + tot) % tot), j = 0, kq = 0, sFine = S[fine];
     cb.fillStyle = cf.fillStyle = INCHIOSTRO; cb.textAlign = cf.textAlign = 'center'; cb.textBaseline = cf.textBaseline = 'middle';
     var at = function (pos) { while (j < fine && S[j + 1] < pos) j++; while (j > 0 && S[j] > pos) j--; return j; };
     for (; ss < sFine; kq++) {
@@ -221,43 +240,40 @@
     dietro.setAttribute('aria-hidden', 'true'); davanti.setAttribute('aria-hidden', 'true');
     var main = d.getElementById('content'); main.insertBefore(dietro, main.firstChild); main.appendChild(davanti);
     cb = dietro.getContext('2d'); cf = davanti.getContext('2d');
-    lastY = w.scrollY;
     costruisci();
     var rz; w.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { costruisci(); disegna(0); }, 100); });
     w.addEventListener('load', function () { costruisci(); });
     if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { costruisci(); });
-    w.addEventListener('pointermove', function (e) { px = e.clientX; py = e.clientY; pkT = 1; }, { passive: true });
-    d.documentElement.addEventListener('pointerleave', function () { pkT = 0; });
-    var prima = performance.now();
+    var prima = performance.now(), lastY = NaN, ultimo = -9;
     function giro(ora) {
       var dt = Math.min(.05, Math.max(0, (ora - prima) / 1000)); prima = ora;
-      var y = w.scrollY; scrollV += ((y - lastY) - scrollV) * .18; lastY = y;
-      disegna(dt);
+      /* si ridisegna solo se la pagina si è mossa o il nastro sta ancora finendo di srotolarsi */
+      var y = w.scrollY; if (sporco || y !== lastY || Math.abs(mostra - ultimo) > .5 || Math.abs(lento - y) > .3) { sporco = false; disegna(dt); ultimo = mostra; } lastY = y;
       w.requestAnimationFrame(giro);
     }
     w.requestAnimationFrame(giro);
     /* solo per le prove: fermare il tempo e saltare l'apertura */
-    w.__nastro = { ridisegna: function () { disegna(0); }, costruisci: costruisci, tempo: function (x) { t = x; }, intro: function () { intro = 1; } };
+    w.__nastro = { ridisegna: function () { disegna(0); }, costruisci: costruisci, intro: function () {} };
   }
 
-  /* cartoncino «Il mio solito»: quello che si scrive finisce sul nastro di tutta la pagina */
+  /* cartoncino «La mia storia con Fassi»: quello che si scrive finisce sul nastro di tutta la pagina */
   function cartoncino() {
     var f = d.querySelector('[data-cartoncino]'); if (!f) return;
     var campi = f.querySelectorAll('input');
     function aggiorna() {
       var v = {}; campi.forEach(function (c) { v[c.name] = c.value.trim(); });
       var pezzi = [];
-      if (v.solito) pezzi.push(v.solito);
       if (v.dal) pezzi.push('dal ' + v.dal);
-      if (v.chi) pezzi.push('me l’ha fatto assaggiare ' + v.chi);
-      if (v.a) pezzi.push('oggi lo passo a ' + v.a);
+      if (v.chi) pezzi.push('con ' + v.chi);
+      if (v.solito) pezzi.push(v.solito);
+      if (v.a) pezzi.push('oggi con ' + v.a);
       testo = pezzi.length ? TESTO + (pezzi.join('   \u2022   ') + '   \u2022   ').toUpperCase() : TESTO;
     }
     campi.forEach(function (c) { c.addEventListener('input', aggiorna); });
     f.addEventListener('submit', function (e) {
       e.preventDefault(); aggiorna();
       var t2 = d.querySelector('.toast'); if (!t2) return;
-      t2.textContent = 'Il tuo solito ora corre sul nastro. Prova grafica: sul sito vero il cartoncino si condivide o si stampa.';
+      t2.textContent = 'La tua storia ora corre sul nastro. Prova grafica: sul sito vero il cartoncino si condivide o si stampa.';
       t2.classList.add('on'); setTimeout(function () { t2.classList.remove('on'); }, 3800);
     });
   }

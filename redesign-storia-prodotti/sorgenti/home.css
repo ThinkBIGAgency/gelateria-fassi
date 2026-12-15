@@ -73,7 +73,7 @@
 .solito h2 em{display:block;text-transform:none;color:var(--bordeaux)}
 .solito__in > div > p{margin-top:22px;max-width:44ch}
 .solito__in .lab{margin-top:30px;color:var(--ink2)}
-.card{position:relative;background:var(--crema);padding:clamp(150px,13vw,160px) clamp(26px,3.4vw,48px) clamp(26px,3.4vw,48px);box-shadow:0 30px 60px -30px rgba(47,43,36,.35);transform:rotate(-1.2deg)}
+.card{position:relative;background:var(--crema);padding:clamp(26px,3.4vw,48px);box-shadow:0 30px 60px -30px rgba(47,43,36,.35);transform:rotate(-1.2deg)}
 .card::before{content:"";position:absolute;left:50%;top:-9px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--bordeaux)}
 .card h3{font:italic 400 clamp(28px,2.6vw,40px)/1 var(--serif);color:var(--bordeaux);margin-bottom:12px}
 .card label{display:block;padding:14px 0 6px;border-bottom:1px solid rgba(47,43,36,.35)}
