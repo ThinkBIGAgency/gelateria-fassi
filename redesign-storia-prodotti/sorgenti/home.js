@@ -205,7 +205,8 @@
     /* il capo segue lo scroll alla lettera: nessun ritardo, così il nastro non «oscilla» su e giù */
     lento = sy;
     /* il nastro nasce mentre si scorre: il capo avanza fino a poco sotto la metà dello schermo */
-    var lim = -(lento + H * .62), lo = 0, hi = NV - 1;
+    /* all'apertura il nastro è già disteso nella hero, con il capo che si arriccia sotto il payoff; poi avanza con lo scroll */
+    var lim = -Math.max(lento + H * .62, H * .8), lo = 0, hi = NV - 1;
     while (lo < hi) { var k = (lo + hi) >> 1; if (PY[k] > lim) lo = k + 1; else hi = k; }
     var meta = calmo ? NV - 1 : lo;
     mostra = meta;
