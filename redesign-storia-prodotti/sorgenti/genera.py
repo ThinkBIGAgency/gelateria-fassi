@@ -55,7 +55,7 @@ _CAR = []
 def caratteri():
     if _CAR: return _CAR[0]
     out = []
-    for fam, f, st, wt in (("Bodoni Moda", "bodoni.woff2", "normal", "400 900"), ("Bodoni Moda", "bodoni-i.woff2", "italic", "400 900"), ("Jost", "jost.woff2", "normal", "300 800"), ("Jost", "jost-i.woff2", "italic", "300 800")):
+    for fam, f, st, wt in (("Cormorant Garamond", "cormorant.woff2", "normal", "300 700"), ("Cormorant Garamond", "cormorant-i.woff2", "italic", "300 700"), ("Jost", "jost.woff2", "normal", "300 800"), ("Jost", "jost-i.woff2", "italic", "300 800")):
         out.append('@font-face{font-family:"%s";font-style:%s;font-weight:%s;font-display:swap;src:url(%s) format("woff2")}' % (fam, st, wt, uri(open(os.path.join(QUI, "fonts", f), "rb").read(), "font/woff2")))
     _CAR.append("\n".join(out)); return _CAR[0]
 
