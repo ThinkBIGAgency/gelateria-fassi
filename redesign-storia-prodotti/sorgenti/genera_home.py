@@ -32,7 +32,7 @@ def home():
 
     corpo = f'''<section class="hh">
   <p class="hh__kick cap" data-r>Palazzo del Freddo <i></i> Roma</p>
-  <h1 data-r style="--d:.08s"><span class="w2">Gelateria</span><span class="w1" data-avvolgi="b .5 .62">Fassi</span></h1>
+  <h1 data-r style="--d:.08s"><span class="w2">Gelateria</span><span class="w1" data-avvolgi="b! .5 .62">Fassi</span></h1>
   <p class="hh__pay" data-r style="--d:.18s">Il solito,<br>dal 1880.</p>
   <figure class="hh__pic" data-avvolgi="f .2 .4 | b- .4 .74"><img src="{hu}" alt="La facciata del Palazzo del Freddo Giovanni Fassi, a Roma" width="{hw}" height="{hh}" fetchpriority="high"></figure>
   <p class="hh__cue cap">Scorri</p>
@@ -40,7 +40,7 @@ def home():
 </section>
 
 <section class="causa">
-  <p class="causa__q" data-r data-avvolgi="b .45 .6">«Il solito» è quello che si dice al bancone quando un posto è diventato <em>tuo</em>.</p>
+  <p class="causa__q" data-r data-avvolgi="b! .45 .6">«Il solito» è quello che si dice al bancone quando un posto è diventato <em>tuo</em>.</p>
   <div class="tre">
     <article data-r><p class="lab">Contro</p><h3>Il gusto del momento</h3><p>Dura una stagione e a chi lo ha mangiato lascia poco. Per noi il gelato non è moda, ma tradizione.</p></article>
     <article data-r style="--d:.08s"><p class="lab">Per</p><h3>Un gusto che passa di mano</h3><p>Quasi nessuno ha scelto da solo il suo gusto di sempre: c'è stato un padre, una nonna, un'amica.</p></article>
