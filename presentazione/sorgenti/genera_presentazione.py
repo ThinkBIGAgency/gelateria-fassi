@@ -197,8 +197,8 @@ def pagina():
 <section class="sez bord pay" id="payoff">
   <p class="lab" data-r>Il payoff</p>
   <p class="pay__big" data-r data-avvolgi="b .47 .53"><span>Il solito,</span><span>dal 1880.</span></p>
-  <p class="pay__spiega" data-r>«Il solito» è quello che si dice al bancone quando un posto è diventato tuo.</p>
-  <p data-r>Due parole che tengono insieme abitudine, fiducia e famiglia. «Dal 1880» aggiunge la storia senza primati da dimostrare, e fa sì che la frase possa firmarla solo Fassi. Prende il posto dei tre payoff di oggi.</p>
+  <p class="pay__spiega" data-r>«Il solito» è la tradizione: le stesse ricette, gli stessi gesti, lo stesso palazzo, da cinque generazioni.</p>
+  <p data-r>Mentre gli altri inseguono la novità, Fassi rivendica la continuità: Sanpietrino, Caterinetta e Telegelato si fanno come allora. «Dal 1880» dà la misura di questa storia senza primati da dimostrare, e fa sì che la frase possa firmarla solo Fassi. Prende il posto dei tre payoff di oggi.</p>
   <div class="tre">
     <article data-r><p class="lab">Contro</p><h3>Il gusto del momento</h3><p>Dura una stagione e a chi lo ha mangiato lascia poco. Per Fassi il gelato non è moda, ma tradizione.</p></article>
     <article data-r style="--d:.08s"><p class="lab">Per</p><h3>Un gusto che passa di mano</h3><p>Quasi nessuno ha scelto da solo il suo gusto di sempre: c'è stato un padre, una nonna, un'amica.</p></article>
@@ -207,8 +207,8 @@ def pagina():
   <div class="ovunque">
     <figure data-r data-avvolgi="f .25 .45 | b- .5 .85">{img(copp, "Una coppetta di gelato Fassi con la scritta «dove il gelato è tradizione»")}</figure>
     <div>
-      <h3 data-r>Funziona anche lontano da Roma</h3>
-      <p data-r style="margin-top:12px">A Roma, a Milano o a Seoul, al bancone si dice sempre «il solito». Per questo la frase regge la crescita: ogni nuovo negozio diventa il solito di qualcuno.</p>
+      <h3 data-r>La tradizione viaggia</h3>
+      <p data-r style="margin-top:12px">Ogni nuovo negozio porta con sé le stesse ricette e la stessa storia. Per questo la frase regge la crescita: dove apre Fassi, a Roma o lontano, arriva il solito, dal 1880.</p>
       <form class="card" data-cartoncino data-r>
         <h3>Qual è il tuo solito?</h3>
         <label><span>Il mio solito</span><input name="solito" placeholder="Crema e cioccolato, con la panna" autocomplete="off"></label>
