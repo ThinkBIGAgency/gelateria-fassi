@@ -135,7 +135,7 @@ def pagina():
     <p class="lab" data-r>Il punto</p>
     <h2 data-r>La storia più forte. <em>Raccontata meno di tutti.</em></h2>
     <p class="lead" data-r>Fra i marchi storici del gelato italiano Fassi è il più antico: nasce nel 1880, prima di Pepino, Giolitti, Vivoli e La Romana. Chi è cresciuto però ha fatto una cosa che Fassi non ha ancora fatto: ha trasformato la storia in un marchio.</p>
-    <ol class="anni" data-r data-avvolgi="b .1 .9" aria-label="Anni di attività al 2026">{anni}</ol>
+    <ol class="anni" data-r aria-label="Anni di attività al 2026">{anni}</ol>
     <ul class="freni">{freni}</ul>
     <p class="nota">Dati al 15 dicembre 2026, da sito, Google, Instagram e Libreria inserzioni di Meta.</p>
   </div>
@@ -150,7 +150,7 @@ def pagina():
     <div class="vetrine">
       <div class="vetrine__top"><h3 data-r>E i loro siti? Guardali.</h3><div class="frecce"><button type="button" data-v="-1" aria-label="Precedente">&larr;</button><button type="button" data-v="1" aria-label="Successivo">&rarr;</button></div></div>
       <div class="rullo" tabindex="0" aria-label="Le home dei competitor">{vetrine}</div>
-      <p class="verdetto" data-r data-avvolgi="b .3 .7">Nessuno ha un sito memorabile. La crescita non l'ha fatta la vetrina: l'ha fatta il metodo.</p>
+      <p class="verdetto" data-r>Nessuno ha un sito memorabile. La crescita non l'ha fatta la vetrina: l'ha fatta il metodo.</p>
     </div>
   </div>
 </section>
@@ -175,7 +175,7 @@ def pagina():
 <section class="sez" id="posizionamento">
   <div class="in">
     <p class="lab" data-r>Il posizionamento</p>
-    <p class="pos__frase" data-r data-avvolgi="b .35 .65">Non la gelateria più antica. <em>Quella dove si torna.</em></p>
+    <p class="pos__frase" data-r>Non la gelateria più antica. <em>Quella dove si torna.</em></p>
     <p class="lead" data-r>Fassi non deve vincere la gara dei primati, che altri contestano. Deve essere il posto dove si torna e dove si porta qualcuno per la prima volta.</p>
     <div class="sedi">
       <article data-r><h3>Il Palazzo del Freddo</h3><p class="chi">Via Principe Eugenio, vicino a Termini</p><p>Il posto dove il gelato si vive: il salone, il laboratorio, il tour. Chi entra, anche solo per un cono, vive un pezzo di storia.</p></article>
@@ -196,7 +196,7 @@ def pagina():
 
 <section class="sez bord pay" id="payoff">
   <p class="lab" data-r>Il payoff</p>
-  <p class="pay__big" data-r data-avvolgi="b .47 .53"><span>Il solito,</span><span>dal 1880.</span></p>
+  <p class="pay__big" data-r><span>Il solito,</span><span>dal 1880.</span></p>
   <p class="pay__spiega" data-r>«Il solito» è la tradizione: le stesse ricette, gli stessi gesti, lo stesso palazzo, da cinque generazioni.</p>
   <p data-r>Mentre gli altri inseguono la novità, Fassi rivendica la continuità: Sanpietrino, Caterinetta e Telegelato si fanno come allora. «Dal 1880» dà la misura di questa storia senza primati da dimostrare, e fa sì che la frase possa firmarla solo Fassi. Prende il posto dei tre payoff di oggi.</p>
   <div class="tre">
@@ -210,10 +210,11 @@ def pagina():
       <h3 data-r>La tradizione viaggia</h3>
       <p data-r style="margin-top:12px">Ogni nuovo negozio porta con sé le stesse ricette e la stessa storia. Per questo la frase regge la crescita: dove apre Fassi, a Roma o lontano, arriva il solito, dal 1880.</p>
       <form class="card" data-cartoncino data-r>
-        <h3>Qual è il tuo solito?</h3>
-        <label><span>Il mio solito</span><input name="solito" placeholder="Crema e cioccolato, con la panna" autocomplete="off"></label>
-        <label><span>Me l'ha fatto assaggiare</span><input name="chi" placeholder="Mio padre, la domenica" autocomplete="off"></label>
-        <button type="submit">Mettilo sul nastro</button>
+        <h3>La tua storia con Fassi</h3>
+        <label><span>Dal</span><input name="dal" placeholder="1974" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+        <label><span>Mi ci ha portato</span><input name="chi" placeholder="Mio padre, la domenica" autocomplete="off"></label>
+        <label><span>Il gusto di allora</span><input name="solito" placeholder="Crema e cioccolato, con la panna" autocomplete="off"></label>
+        <button type="submit">Mettila sul nastro</button>
       </form>
     </div>
   </div>
