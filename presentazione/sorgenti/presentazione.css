@@ -21,7 +21,8 @@ button,input{font:inherit;color:inherit}
 .scuro :focus-visible,.bord :focus-visible{outline-color:var(--crema)}
 
 /* nastro: strati come nella home */
-.nastro{position:fixed;left:0;top:0;display:block;pointer-events:none}
+#content{position:relative}
+.nastro{position:absolute;left:0;top:0;display:block;pointer-events:none;will-change:transform}
 .nastro--dietro{z-index:1}.nastro--davanti{z-index:3}
 :where(#content > section > *, #content > footer > *){position:relative;z-index:2}
 
