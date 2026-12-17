@@ -158,7 +158,7 @@ def pagina():
     <div class="vetrine">
       <div class="vetrine__top"><h3 data-r>E i loro siti? Eccoli.</h3><div class="frecce"><button type="button" data-v="-1" aria-label="Precedente">&larr;</button><button type="button" data-v="1" aria-label="Successivo">&rarr;</button></div></div>
       <div class="rullo" tabindex="0" aria-label="Le home dei competitor">{vetrine}</div>
-      <p class="verdetto" data-r>Sono siti nella media, qualcuno anche meno. Non è la vetrina che li ha fatti crescere, è il metodo.</p>
+      <p class="verdetto" data-r>Siti esteticamente nella media. Non è la vetrina che li ha fatti crescere, è il metodo.</p>
     </div>
   </div>
 </section>
