@@ -104,7 +104,7 @@
       /* corpo pieno, ridotto solo quanto basta perché la scritta stia nella sua metà */
       var p = parole[i % parole.length], f = fs, lw = Math.min(1024, Wt / nP) - 90;
       for (var t = 0; t < 6; t++) {
-        c.font = '600 ' + f + 'px "Cormorant Garamond",Garamond,serif';
+        c.font = '400 ' + f + 'px "Libre Caslon Display","Libre Caslon Text",Georgia,serif';
         if ('letterSpacing' in c) c.letterSpacing = (f * .14) + 'px';
         var mw = c.measureText(p).width; if (mw <= lw) break; f *= lw / mw;
       }
@@ -305,7 +305,7 @@
       }, 120);
     });
     w.addEventListener('load', costruisci);
-    if (d.fonts && d.fonts.load) d.fonts.load('600 100px "Cormorant Garamond"').then(function () { stampa(); sporco = true; });
+    if (d.fonts && d.fonts.load) d.fonts.load('400 100px "Libre Caslon Display"').then(function () { stampa(); sporco = true; });
     var prima = performance.now(), lastY = NaN, ult = -9;
     function giro(ora) {
       var dt = Math.min(.05, Math.max(0, (ora - prima) / 1000)); prima = ora;

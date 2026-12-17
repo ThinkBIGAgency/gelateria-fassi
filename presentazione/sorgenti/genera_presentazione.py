@@ -2,7 +2,7 @@
 # Uso:  python genera_presentazione.py   (dalla cartella presentazione/sorgenti/)
 # Contenuti: dall'analisi «Gelateria Fassi: analisi digitale, competitor e SWOT» (dati al 15 dicembre 2026)
 # e dal payoff «Il solito, dal 1880.» della home (redesign-storia-prodotti, PR #1).
-# Carattere: Cormorant Garamond ovunque (fonts/). Logo e foto del Palazzo vengono da ../../redesign-storia-prodotti/sorgenti/ (genera.py);
+# Carattere: Libre Caslon Text e Display (fonts/). Logo e foto del Palazzo vengono da ../../redesign-storia-prodotti/sorgenti/ (genera.py);
 # le home dei competitor sono le schermate dell'analisi, in img/. Il nastro è nastro.js (copia di home.js della home, in 3D con three.js r158 in vendor/).
 import os, sys, io
 from PIL import Image
@@ -21,11 +21,12 @@ def schermata(nome, maxw=1100, q=78):
     return G.uri(b.getvalue(), "image/jpeg"), im.size[0], im.size[1]
 
 def cormorant():
-    """Cormorant Garamond per tutta la pagina (scelta di Andrea del 15/12: un solo carattere in tutti i file).
-    File variabili (gli stessi del redesign), sottoinsieme latino, pesi 300-700, OFL (fonts/cormorant-OFL.txt)."""
+    """Libre Caslon (Text per il corrente e i corsivi, Display per i titoli grandi): un Caslon da tipografia,
+    meno visto del Cormorant (Andrea, 17/12). Sottoinsieme latino, OFL (fonts/caslon-OFL.txt)."""
     out = []
-    for f, st in (("cormorant.woff2", "normal"), ("cormorant-i.woff2", "italic")):
-        out.append('@font-face{font-family:"Cormorant Garamond";font-style:%s;font-weight:300 700;font-display:swap;src:url(%s) format("woff2")}' % (st, G.uri(open(os.path.join(QUI, "fonts", f), "rb").read(), "font/woff2")))
+    for fam, f, st, wt in (("Libre Caslon Text", "caslon-text.woff2", "normal", "400"), ("Libre Caslon Text", "caslon-text-bold.woff2", "normal", "700"),
+                           ("Libre Caslon Text", "caslon-text-italic.woff2", "italic", "400"), ("Libre Caslon Display", "caslon-display.woff2", "normal", "400")):
+        out.append('@font-face{font-family:"%s";font-style:%s;font-weight:%s;font-display:swap;src:url(%s) format("woff2")}' % (fam, st, wt, G.uri(open(os.path.join(QUI, "fonts", f), "rb").read(), "font/woff2")))
     return "\n".join(out)
 
 def img(u_w_h, alt, extra=""):
@@ -72,7 +73,7 @@ PERS = [("Il pubblico principale", "Il viaggiatore", "Cerca qualcosa da racconta
         ("Il pubblico del cuore", "Il romano che torna", "Vuole ritrovare un pezzo della sua storia e farlo vedere a qualcuno. Ha paura che non sia più come una volta."),
         ("Il pubblico di tutti i giorni", "Chi porta il dolce", "Vuole fare bella figura a cena. Si preoccupa che si sciolga, della fila e del parcheggio.")]
 
-CINQUE = [("Il freddo", "Innovazione", "Vetro, ghiaccio e luce chiara: la «Grande gelateria elettrica» di Giovanni, oggi."),
+CINQUE = [("Il freddo", "Mestiere", "Le macchine d'epoca in sala e il banco di marmo: il gelato fatto come dal 1880, sotto gli occhi di chi entra."),
           ("Il palazzo", "Storicità", "Gli archi del logo tornano in cornici, insegne, menù e ingressi."),
           ("Il laboratorio", "Qualità", "Un punto da cui guardare i maestri al lavoro, con il loro nome."),
           ("Le strade di Roma", "Italianità", "Il sanpietrino su espositori e tavoli: un tratto di strada romana."),
@@ -177,6 +178,16 @@ def pagina():
     <h3>Lo spazio libero</h3>
     <p style="margin-top:8px;color:var(--ink2)">Cose che non abbiamo trovato in nessuno dei competitor:</p>
     <ul><li>un tour del laboratorio con museo e degustazione, prenotabile online in più lingue;</li><li>gelato e semifreddi storici spediti a casa dal proprio sito;</li><li>un archivio digitale di manifesti, macchinari e ricette d'epoca.</li></ul>
+    <div class="vuoto__dove">
+      <h4>Dove ci porta</h4>
+      <p>Sono tre strade per crescere fuori dal Palazzo senza perdere il Palazzo.</p>
+      <ol>
+        <li><strong>Il tour</strong> Fa del Palazzo la casa madre: lo si visita, se ne parla al ritorno. Così ogni nuovo negozio, a Roma o fuori, rimanda a un posto vero, cosa che Venchi e La Romana non hanno.</li>
+        <li><strong>La spedizione</strong> Porta il gelato dove Fassi ancora non c'è. Gli ordini dicono in quali città aprire, prima di firmare un affitto.</li>
+        <li><strong>L'archivio</strong> È la materia del manuale: ogni sede nuova nasce già con la sua storia, i suoi manifesti e le sue ricette.</li>
+      </ol>
+      <p class="vuoto__fine">Per crescere Fassi non deve diventare una catena come le altre. Può allargarsi mettendo il Palazzo al centro, perché lì c'è quello che gli altri non possono copiare.</p>
+    </div>
   </div>
 </section>
 
